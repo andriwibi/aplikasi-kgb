@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KGB V16 - Download DOCX Bisa Diedit</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"></script>
+<script src="https://unpkg.com/docx@9.1.0/build/index.js"></script>
 <style>
 @page{size:A4;margin:15mm 18mm 12mm 18mm}
 @media print{ .no-print{display:none!important} body{background:white!important;padding:0!important} .surat{box-shadow:none!important;margin:0!important;width:100%!important;padding:0!important;font-size:12.5px!important;line-height:1.32!important} }
@@ -243,7 +243,9 @@ if(!d.gajiBaru){autoHitung(); d=getFormData();}
 let p=pejabatData[d.pejabatTTD]||pejabatData['KABKD'];
 let tglNoLama = d.tglSuratLama ? tglIndo(d.tglSuratLama)+' / '+(d.noSuratLama||'') : (d.noSuratLama||'-');
 try{
-const {Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, AlignmentType, BorderStyle, WidthType} = docx;
+cconst lib = window.docx || docx;
+if(!lib){ alert('Library DOCX belum ke-load ngab, cek internet lu terus refresh sekali lagi ya.'); return; }
+const {Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, AlignmentType, BorderStyle, WidthType} = lib;
 const F='Times New Roman', SZ=24; // 12pt
 const noB={style:BorderStyle.NONE, size:0, space:0, color:'FFFFFF'};
 const cellB={top:noB,left:noB,bottom:noB,right:noB};
