@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KGB V18 - Mode Aman Terkunci</title>
+<title>KGB V18.1 - Mata Merem Melek</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/docx@9.1.0/build/index.js"></script>
 <style>
@@ -44,33 +44,34 @@ input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px 
 #lockScreen{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#0b3d91,#1e40af,#0ea5e9);display:flex;align-items:center;justify-content:center;padding:16px}
 .shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#btnMata{transition:transform .2s}
+#btnMata:active{transform:scale(.9)}
+.kedip{animation:kedip .2s}
+@keyframes kedip{0%{transform:scaleY(1)}50%{transform:scaleY(.1)}100%{transform:scaleY(1)}}
 </style>
 </head>
 <body class="bg-[#eef2f7] p-3 pb-10">
-
-<!-- ===== V18: LAYAR KUNCI ===== -->
 <div id="lockScreen">
 <div class="bg-white rounded-3xl shadow-2xl p-6 w-full max-w-sm text-center">
 <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-3xl mx-auto">🏛️</div>
 <h1 class="font-extrabold text-xl mt-3 text-slate-800">Sistem KGB - BKD Kalsel</h1>
 <p class="text-xs text-slate-500 mt-1">Aplikasi Terkunci 🔒<br>Khusus Petugas Kepegawaian</p>
 <div class="mt-5 text-left"><label class="text-xs">🔑 Masukkan Password</label>
-<div class="flex gap-2 mt-1"><input id="inputPass" type="password" placeholder="Password..." class="flex-1 border rounded-xl p-3 font-bold tracking-widest" onkeydown="if(event.key==='Enter') cekPassword()"><button onclick="toggleLihatPass()" class="bg-slate-100 px-3 rounded-xl text-lg">👁️</button></div>
+<div class="flex gap-2 mt-1"><input id="inputPass" type="password" placeholder="Password..." class="flex-1 border rounded-xl p-3 font-bold tracking-widest" onkeydown="if(event.key==='Enter') cekPassword()"><button onclick="toggleLihatPass()" id="btnMata" class="bg-slate-100 px-3 rounded-xl text-2xl">🙈</button></div>
 <p id="pesanPass" class="text-xs font-bold mt-2 text-red-500 hidden">❌ Password salah ngab! Coba lagi.</p>
-<p class="text-[11px] text-slate-400 mt-2">💡 Petunjuk: Password-nya yang udah lu setting. Huruf besar / kecil ngaruh ya!</p>
+<p class="text-[11px] text-slate-400 mt-2">💡 Matanya lagi merem 🙈, klik buat ngintip 👁️</p>
 </div>
 <button onclick="cekPassword()" class="w-full bg-blue-600 text-white font-extrabold py-3.5 rounded-xl mt-4 shadow">🔓 Buka Aplikasi</button>
 <p class="text-[11px] text-slate-400 mt-3">Jika 3x salah, tunggu 30 detik. • Data aman di perangkat ini.</p>
 </div>
 </div>
-
 <div class="max-w-4xl mx-auto" id="mainApp">
 <div class="no-print bg-white rounded-2xl shadow overflow-hidden">
 <div class="bg-gradient-to-r from-[#0b3d91] via-blue-700 to-sky-500 text-white p-6 flex items-center gap-4">
 <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-2xl shrink-0">🏛️</div>
 <div><p class="text-[11px] tracking-widest opacity-80">PEMERINTAH PROVINSI KALIMANTAN SELATAN</p>
 <h1 class="text-xl md:text-2xl font-extrabold leading-tight">Sistem Kenaikan Gaji Berkala</h1>
-<p class="text-xs opacity-90">Badan Kepegawaian Daerah • V18 - Mode Aman 🔒</p></div>
+<p class="text-xs opacity-90">Badan Kepegawaian Daerah • V18.1 - Mata Merem Melek 🙈</p></div>
 <div class="ml-auto flex flex-col items-end gap-2 shrink-0">
 <div class="flex gap-1"><button onclick="toggleDark()" id="btnDark" class="bg-white/20 hover:bg-white/30 text-white text-xs px-3 py-2 rounded-full font-bold border border-white/30">🌙 Dark</button><button onclick="kunciAplikasi()" class="bg-red-500 text-white text-xs px-3 py-2 rounded-full font-bold">🔒 Kunci</button></div>
 <p class="text-[11px] opacity-80 hidden md:block">Total: <b id="totalHeader">0</b> • <span id="statusKunci">🔓 Terbuka</span></p>
@@ -78,7 +79,6 @@ input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px 
 </div>
 <div class="flex gap-2 p-3 bg-slate-50 text-[12px] font-bold text-slate-600 flex-wrap"><span class="bg-green-100 text-green-700 border border-green-300 px-3 py-1 rounded-full">🔒 Mode Aman Aktif</span><span class="px-3 py-1">🚨 Pengingat KGB</span><span class="px-3 py-1">🖨️ Cetak Rekap</span><span class="px-3 py-1">📄 DOCX</span></div>
 </div>
-
 <div class="no-print bg-white rounded-2xl p-5 mt-4 shadow">
 <div class="flex items-center justify-between mb-3"><h2 class="font-extrabold text-slate-800 text-lg">🚨 Dashboard Pengingat KGB - Biar Gak Kelewat!</h2><span id="tglHariIni" class="text-xs bg-slate-100 px-3 py-1 rounded-full font-bold"></span></div>
 <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -107,7 +107,6 @@ input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px 
 </div>
 <p id="infoFilter" class="text-xs text-slate-500 mt-2 font-bold">💡 Tips: Klik KGB 2027 buat liat siapa aja yang KGB tahun depan. Klik ⏰ buat liat yang mepet.</p>
 </div>
-
 <div class="no-print bg-white rounded-2xl p-5 md:p-6 mt-4 shadow">
 <div class="flex items-center justify-between mb-4"><h2 class="font-extrabold text-slate-800 text-lg">📋 Form Pengajuan KGB</h2><button onclick="resetSemua()" class="text-xs bg-slate-100 px-3 py-1.5 rounded-full font-bold">🔄 Kosongkan Form</button></div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -166,7 +165,6 @@ input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px 
 </div>
 <script>
 // ===== V18: KUNCI KEAMANAN =====
-// Password disimpan sebagai kode angka, bukan tulisan jelas: Bkd2027 = [66,107,100,50,48,50,55]
 const KODE_PASS=[66,107,100,50,48,50,55];
 function getPassAsli(){return String.fromCharCode(...KODE_PASS);}
 let gagal=0, terkunciSampai=0, timerAutoKunci;
@@ -189,7 +187,24 @@ let box=document.querySelector('#lockScreen > div'); box.classList.remove('shake
 if(gagal>=3){terkunciSampai=Date.now()+30000; gagal=0; el.innerText='⛔ Kebanyakan salah! Tunggu 30 detik.';}
 }
 }
-function toggleLihatPass(){let i=document.getElementById('inputPass'); i.type=i.type==='password'?'text':'password';}
+// ===== MATA MEREM MELEK 🙈👁️ =====
+function toggleLihatPass(){
+let i=document.getElementById('inputPass');
+let mata=document.getElementById('btnMata');
+if(i.type==='password'){ i.type='text'; mata.innerText='👁️'; mata.classList.add('kedip'); setTimeout(()=>mata.classList.remove('kedip'),250); }
+else { i.type='password'; mata.innerText='🙈'; mata.classList.add('kedip'); setTimeout(()=>mata.classList.remove('kedip'),250); }
+}
+setInterval(()=>{
+let mata=document.getElementById('btnMata');
+let inp=document.getElementById('inputPass');
+if(!mata||!inp) return;
+if(document.getElementById('lockScreen').style.display==='none') return;
+if(inp.type==='password'){
+mata.classList.add('kedip');
+mata.innerText='😴';
+setTimeout(()=>{ if(document.getElementById('inputPass').type==='password'){ mata.innerText='🙈'; mata.classList.remove('kedip'); } }, 220);
+}
+}, 3000);
 function kunciAplikasi(){
 sessionStorage.removeItem('kgb_unlocked');
 document.getElementById('lockScreen').style.display='flex';
@@ -198,9 +213,7 @@ document.getElementById('statusKunci').innerText='🔒 Terkunci';
 }
 function resetTimerKunci(){clearTimeout(timerAutoKunci); timerAutoKunci=setTimeout(()=>{if(sessionStorage.getItem('kgb_unlocked')==='1'){alert('⏰ 15 menit gak ada aktivitas, aplikasi dikunci otomatis demi keamanan.'); kunciAplikasi();}}, 15*60*1000);}
 ['click','keydown','touchstart'].forEach(e=>document.addEventListener(e, ()=>{if(sessionStorage.getItem('kgb_unlocked')==='1') resetTimerKunci();}));
-// Saat load: cek sudah unlock belum
 if(sessionStorage.getItem('kgb_unlocked')==='1'){document.getElementById('lockScreen').style.display='none';} else {document.getElementById('lockScreen').style.display='flex'; document.getElementById('mainApp').style.display='none';}
-
 function toggleDark(){let isDark=document.documentElement.classList.toggle('dark');localStorage.setItem('kgb_dark', isDark?'1':'0');updateDarkBtn();}
 function updateDarkBtn(){let isDark=document.documentElement.classList.contains('dark');let b=document.getElementById('btnDark');if(b) b.innerText=isDark?'☀️ Light':'🌙 Dark';}
 if(localStorage.getItem('kgb_dark')==='1'){document.documentElement.classList.add('dark');}
