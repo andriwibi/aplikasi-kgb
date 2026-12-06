@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KGB V17.2 - Cetak Rekap Per Tahun</title>
+<title>KGB V18 - Mode Aman Terkunci</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/docx@9.1.0/build/index.js"></script>
 <style>
 @page{size:A4 landscape;margin:12mm 12mm 10mm 12mm}
-@media print{ .no-print{display:none!important} body{background:white!important;padding:0!important} .surat{box-shadow:none!important;margin:0!important;width:100%!important;padding:0!important;font-size:12.5px!important;line-height:1.32!important} .dark .surat{background:white!important;color:#000!important} }
+@media print{ .no-print{display:none!important} body{background:white!important;padding:0!important} .surat{box-shadow:none!important;margin:0!important;width:100%!important;padding:0!important;font-size:12.5px!important;line-height:1.32!important} .dark .surat{background:white!important;color:#000!important} #lockScreen{display:none!important} }
 .surat{font-family:'Times New Roman',serif;font-size:13px;line-height:1.38;color:#000}
 .surat p.isi{text-align:justify;text-indent:35px}
 .surat table.data td{vertical-align:top;padding:0.5px 0}
@@ -41,22 +41,42 @@ input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px 
 .dark input::placeholder{color:#64748b}
 .dark .border{border-color:#334155!important}
 .dark .shadow{box-shadow:0 4px 20px rgba(0,0,0,.5)!important}
+#lockScreen{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#0b3d91,#1e40af,#0ea5e9);display:flex;align-items:center;justify-content:center;padding:16px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
 </head>
 <body class="bg-[#eef2f7] p-3 pb-10">
-<div class="max-w-4xl mx-auto">
+
+<!-- ===== V18: LAYAR KUNCI ===== -->
+<div id="lockScreen">
+<div class="bg-white rounded-3xl shadow-2xl p-6 w-full max-w-sm text-center">
+<div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-3xl mx-auto">🏛️</div>
+<h1 class="font-extrabold text-xl mt-3 text-slate-800">Sistem KGB - BKD Kalsel</h1>
+<p class="text-xs text-slate-500 mt-1">Aplikasi Terkunci 🔒<br>Khusus Petugas Kepegawaian</p>
+<div class="mt-5 text-left"><label class="text-xs">🔑 Masukkan Password</label>
+<div class="flex gap-2 mt-1"><input id="inputPass" type="password" placeholder="Password..." class="flex-1 border rounded-xl p-3 font-bold tracking-widest" onkeydown="if(event.key==='Enter') cekPassword()"><button onclick="toggleLihatPass()" class="bg-slate-100 px-3 rounded-xl text-lg">👁️</button></div>
+<p id="pesanPass" class="text-xs font-bold mt-2 text-red-500 hidden">❌ Password salah ngab! Coba lagi.</p>
+<p class="text-[11px] text-slate-400 mt-2">💡 Petunjuk: Password-nya yang udah lu setting. Huruf besar / kecil ngaruh ya!</p>
+</div>
+<button onclick="cekPassword()" class="w-full bg-blue-600 text-white font-extrabold py-3.5 rounded-xl mt-4 shadow">🔓 Buka Aplikasi</button>
+<p class="text-[11px] text-slate-400 mt-3">Jika 3x salah, tunggu 30 detik. • Data aman di perangkat ini.</p>
+</div>
+</div>
+
+<div class="max-w-4xl mx-auto" id="mainApp">
 <div class="no-print bg-white rounded-2xl shadow overflow-hidden">
 <div class="bg-gradient-to-r from-[#0b3d91] via-blue-700 to-sky-500 text-white p-6 flex items-center gap-4">
 <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-2xl shrink-0">🏛️</div>
 <div><p class="text-[11px] tracking-widest opacity-80">PEMERINTAH PROVINSI KALIMANTAN SELATAN</p>
 <h1 class="text-xl md:text-2xl font-extrabold leading-tight">Sistem Kenaikan Gaji Berkala</h1>
-<p class="text-xs opacity-90">Badan Kepegawaian Daerah • V17.2 - Cetak Rekap Per Tahun</p></div>
+<p class="text-xs opacity-90">Badan Kepegawaian Daerah • V18 - Mode Aman 🔒</p></div>
 <div class="ml-auto flex flex-col items-end gap-2 shrink-0">
-<button onclick="toggleDark()" id="btnDark" class="bg-white/20 hover:bg-white/30 text-white text-xs px-3 py-2 rounded-full font-bold border border-white/30">🌙 Dark Mode</button>
-<p class="text-[11px] opacity-80 hidden md:block">Total: <b id="totalHeader">0</b></p>
+<div class="flex gap-1"><button onclick="toggleDark()" id="btnDark" class="bg-white/20 hover:bg-white/30 text-white text-xs px-3 py-2 rounded-full font-bold border border-white/30">🌙 Dark</button><button onclick="kunciAplikasi()" class="bg-red-500 text-white text-xs px-3 py-2 rounded-full font-bold">🔒 Kunci</button></div>
+<p class="text-[11px] opacity-80 hidden md:block">Total: <b id="totalHeader">0</b> • <span id="statusKunci">🔓 Terbuka</span></p>
 </div>
 </div>
-<div class="flex gap-2 p-3 bg-slate-50 text-[12px] font-bold text-slate-600 flex-wrap"><span class="bg-white border px-3 py-1 rounded-full">📝 Form KGB</span><span class="px-3 py-1">🚨 Pengingat KGB</span><span class="px-3 py-1">🖨️ Cetak Rekap</span><span class="px-3 py-1">📄 DOCX</span></div>
+<div class="flex gap-2 p-3 bg-slate-50 text-[12px] font-bold text-slate-600 flex-wrap"><span class="bg-green-100 text-green-700 border border-green-300 px-3 py-1 rounded-full">🔒 Mode Aman Aktif</span><span class="px-3 py-1">🚨 Pengingat KGB</span><span class="px-3 py-1">🖨️ Cetak Rekap</span><span class="px-3 py-1">📄 DOCX</span></div>
 </div>
 
 <div class="no-print bg-white rounded-2xl p-5 mt-4 shadow">
@@ -80,7 +100,6 @@ input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px 
 <button onclick="filterTahunCepat('2030')" class="bg-orange-100 text-orange-700 text-xs px-3 py-1.5 rounded-full font-bold">KGB 2030</button>
 <button onclick="resetFilterDashboard()" class="bg-red-100 text-red-600 text-xs px-3 py-1.5 rounded-full font-bold">❌ Reset Filter</button>
 </div>
-<!-- BARU V17.2: CETAK REKAP -->
 <div class="mt-4 bg-slate-900 rounded-2xl p-4 flex flex-col md:flex-row items-center gap-3">
 <div class="flex-1 text-left"><p class="text-white font-extrabold text-sm">🖨️ Cetak Rekap KGB Per Tahun</p><p class="text-white/70 text-xs">Pilih tahun dulu di atas, terus klik cetak. Langsung jadi laporan rapi buat atasan.</p></div>
 <button onclick="cetakRekapTahun()" class="bg-white text-slate-900 font-extrabold px-5 py-3 rounded-xl text-sm w-full md:w-auto">🖨️ Cetak Rekap Tahun Ini</button>
@@ -146,8 +165,44 @@ input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px 
 </div>
 </div>
 <script>
+// ===== V18: KUNCI KEAMANAN =====
+// Password disimpan sebagai kode angka, bukan tulisan jelas: Bkd2027 = [66,107,100,50,48,50,55]
+const KODE_PASS=[66,107,100,50,48,50,55];
+function getPassAsli(){return String.fromCharCode(...KODE_PASS);}
+let gagal=0, terkunciSampai=0, timerAutoKunci;
+function cekPassword(){
+let now=Date.now();
+if(now<terkunciSampai){alert('Kebanyakan salah! Tunggu ' + Math.ceil((terkunciSampai-now)/1000) + ' detik lagi ngab.'); return;}
+let v=document.getElementById('inputPass').value;
+if(v===getPassAsli()){
+document.getElementById('lockScreen').style.display='none';
+document.getElementById('mainApp').style.display='block';
+sessionStorage.setItem('kgb_unlocked','1');
+document.getElementById('statusKunci').innerText='🔓 Terbuka';
+document.getElementById('pesanPass').classList.add('hidden');
+document.getElementById('inputPass').value='';
+resetTimerKunci();
+}else{
+gagal++;
+let el=document.getElementById('pesanPass'); el.classList.remove('hidden'); el.innerText='❌ Password salah! Percobaan ke-'+gagal+' / 3';
+let box=document.querySelector('#lockScreen > div'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+if(gagal>=3){terkunciSampai=Date.now()+30000; gagal=0; el.innerText='⛔ Kebanyakan salah! Tunggu 30 detik.';}
+}
+}
+function toggleLihatPass(){let i=document.getElementById('inputPass'); i.type=i.type==='password'?'text':'password';}
+function kunciAplikasi(){
+sessionStorage.removeItem('kgb_unlocked');
+document.getElementById('lockScreen').style.display='flex';
+document.getElementById('mainApp').style.display='none';
+document.getElementById('statusKunci').innerText='🔒 Terkunci';
+}
+function resetTimerKunci(){clearTimeout(timerAutoKunci); timerAutoKunci=setTimeout(()=>{if(sessionStorage.getItem('kgb_unlocked')==='1'){alert('⏰ 15 menit gak ada aktivitas, aplikasi dikunci otomatis demi keamanan.'); kunciAplikasi();}}, 15*60*1000);}
+['click','keydown','touchstart'].forEach(e=>document.addEventListener(e, ()=>{if(sessionStorage.getItem('kgb_unlocked')==='1') resetTimerKunci();}));
+// Saat load: cek sudah unlock belum
+if(sessionStorage.getItem('kgb_unlocked')==='1'){document.getElementById('lockScreen').style.display='none';} else {document.getElementById('lockScreen').style.display='flex'; document.getElementById('mainApp').style.display='none';}
+
 function toggleDark(){let isDark=document.documentElement.classList.toggle('dark');localStorage.setItem('kgb_dark', isDark?'1':'0');updateDarkBtn();}
-function updateDarkBtn(){let isDark=document.documentElement.classList.contains('dark');let b=document.getElementById('btnDark');if(b) b.innerText=isDark?'☀️ Light Mode':'🌙 Dark Mode';}
+function updateDarkBtn(){let isDark=document.documentElement.classList.contains('dark');let b=document.getElementById('btnDark');if(b) b.innerText=isDark?'☀️ Light':'🌙 Dark';}
 if(localStorage.getItem('kgb_dark')==='1'){document.documentElement.classList.add('dark');}
 const pangkatMap={'I/a':'Juru Muda','I/b':'Juru Muda Tingkat I','I/c':'Juru','I/d':'Juru Tingkat I','II/a':'Pengatur Muda','II/b':'Pengatur Muda Tingkat I','II/c':'Pengatur','II/d':'Pengatur Tingkat I','III/a':'Penata Muda','III/b':'Penata Muda Tingkat I','III/c':'Penata','III/d':'Penata Tingkat I','IV/a':'Pembina','IV/b':'Pembina Tingkat I','IV/c':'Pembina Utama Muda','IV/d':'Pembina Utama Madya','IV/e':'Pembina Utama'};
 const pejabatData={'KABKD':{nama:'NORYADI, SE, M.Si',nip:'197301271998031002',pangkat:'Pembina Tk.I',jabatan:'Kepala Badan Kepegawaian Daerah,'},'SEKDA':{nama:'MUHAMMAD SYARIFUDDIN, M.Pd',nip:'196710301994121003',pangkat:'Pembina Utama',jabatan:'Sekretaris Daerah,'}};
@@ -171,34 +226,17 @@ document.getElementById('statTotal').innerText=list.length;document.getElementBy
 let now=new Date(); let opts={day:'numeric',month:'long',year:'numeric'}; document.getElementById('tglHariIni').innerText='📅 Hari ini: '+now.toLocaleDateString('id-ID',opts);
 let tahunSet=new Set(list.map(d=>getTahunKGB(d)).filter(x=>x));let sel=document.getElementById('filterTahun'); let cur=sel.value;let base='<option value="">📅 Semua Tahun KGB</option>';let sorted=[...tahunSet].sort();sel.innerHTML=base+sorted.map(t=>'<option value="'+t+'">KGB Tahun '+t+' ('+list.filter(d=>getTahunKGB(d)===t).length+' orang)</option>').join('');['2026','2027','2028','2029','2030','2031'].forEach(t=>{ if(!tahunSet.has(t)) sel.innerHTML+='<option value="'+t+'">KGB Tahun '+t+' (0 orang)</option>'; });if(cur) sel.value=cur;
 }
-// ===== V17.2: CETAK REKAP PER TAHUN =====
 function cetakRekapTahun(semua=false){
-let list=getData();
-if(!list.length){alert('Data masih kosong ngab, input dulu!');return;}
+let list=getData();if(!list.length){alert('Data masih kosong ngab, input dulu!');return;}
 let tahun=document.getElementById('filterTahun').value;
-let judul='REKAP KENAIKAN GAJI BERKALA (KGB) - SEMUA TAHUN';
-let data=list;
-if(!semua){
-if(!tahun){let t=prompt('Mau cetak rekap tahun berapa ngab? Contoh: 2027','2027'); if(!t) return; tahun=t; document.getElementById('filterTahun').value=tahun; tampilRiwayat();}
-data=list.filter(d=>getTahunKGB(d)===tahun);
-judul='REKAP KENAIKAN GAJI BERKALA (KGB) TAHUN '+tahun;
-if(!data.length){alert('Belum ada yang KGB tahun '+tahun+' ngab!');return;}
-}
-// Urutkan by TMT
+let judul='REKAP KENAIKAN GAJI BERKALA (KGB) - SEMUA TAHUN';let data=list;
+if(!semua){if(!tahun){let t=prompt('Mau cetak rekap tahun berapa ngab? Contoh: 2027','2027'); if(!t) return; tahun=t; document.getElementById('filterTahun').value=tahun; tampilRiwayat();}
+data=list.filter(d=>getTahunKGB(d)===tahun);judul='REKAP KENAIKAN GAJI BERKALA (KGB) TAHUN '+tahun;if(!data.length){alert('Belum ada yang KGB tahun '+tahun+' ngab!');return;}}
 data=[...data].sort((a,b)=> new Date(a.tmtBaru)-new Date(b.tmtBaru));
-let terlewat=data.filter(d=>hitungStatus(d).kode==='TERLEWAT').length;
-let segera=data.filter(d=>hitungStatus(d).kode==='SEGERA').length;
-let aman=data.filter(d=>hitungStatus(d).kode==='AMAN').length;
+let terlewat=data.filter(d=>hitungStatus(d).kode==='TERLEWAT').length;let segera=data.filter(d=>hitungStatus(d).kode==='SEGERA').length;let aman=data.filter(d=>hitungStatus(d).kode==='AMAN').length;
 let rows=data.map((d,i)=>{let s=hitungStatus(d);return '<tr><td style="text-align:center">'+(i+1)+'</td><td><b>'+(d.nama||'')+'</b><br><span style="font-size:9pt;color:#555">NIP. '+(d.nip||'')+'</span></td><td style="text-align:center">'+(d.pangkat||'')+'<br>('+ (d.gol||'')+')</td><td>'+(d.jabatan||'')+'<br><span style="font-size:9pt;color:#555">'+(d.unit||'')+'</span></td><td style="text-align:right">Rp. '+Number(d.gajiLama||0).toLocaleString('id-ID')+'</td><td style="text-align:right"><b>Rp. '+Number(d.gajiBaru||0).toLocaleString('id-ID')+'</b></td><td style="text-align:center">'+tglIndo(d.tmtBaru)+'<br><span style="font-size:9pt">Masa '+(d.masaBaru||'')+' Th</span></td><td style="text-align:center;font-weight:bold">'+s.teks+'</td></tr>';}).join('');
 let tglCetak=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-let html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+judul+'</title><style>body{font-family:"Times New Roman",serif;font-size:11pt;margin:12mm} h2,h3,p{margin:2px 0;text-align:center} table{width:100%;border-collapse:collapse;margin-top:12px} th,td{border:1px solid #000;padding:5px 6px;vertical-align:top;font-size:10.5pt} th{background:#e5e7eb} .kop{border-bottom:3px double #000;padding-bottom:6px;margin-bottom:8px} .info{display:flex;justify-content:space-between;font-size:10pt;margin-top:8px} .ttd{margin-top:22px;display:flex;justify-content:space-between} @media print{button{display:none}} </style></head><body>'
-+'<div class="kop"><h2>PEMERINTAH PROVINSI KALIMANTAN SELATAN</h2><h3>BADAN KEPEGAWAIAN DAERAH</h3><p>Jalan Panglima Antasari Nomor 5 Banjarbaru - Telp (0511) 4772059</p></div>'
-+'<h3 style="margin-top:10px">'+judul+'</h3><p>Periode: '+(semua?'Semua Tahun':('Tahun '+tahun))+' | Dicetak: '+tglCetak+'</p>'
-+'<div class="info"><span>Total: <b>'+data.length+' orang</b></span><span>🔴 Terlewat: <b>'+terlewat+'</b> | 🟡 Segera: <b>'+segera+'</b> | 🟢 Aman: <b>'+aman+'</b></span></div>'
-+'<table><thead><tr><th style="width:30px">No</th><th>Nama / NIP</th><th style="width:110px">Pangkat / Gol</th><th>Jabatan / Unit</th><th style="width:110px">Gaji Lama</th><th style="width:110px">Gaji Baru</th><th style="width:110px">TMT KGB</th><th style="width:75px">Status</th></tr></thead><tbody>'+rows+'</tbody></table>'
-+'<div class="ttd"><div><p>Mengetahui,</p><p>Kepala Badan Kepegawaian Daerah</p><br><br><br><p><b><u>NORYADI, SE, M.Si</u></b></p><p>Pembina Tk.I - NIP 197301271998031002</p></div><div style="text-align:left"><p>Banjarbaru, '+tglCetak+'</p><p>Petugas Kepegawaian,</p><br><br><br><p><b><u>________________________</u></b></p><p>NIP. __________________</p></div></div>'
-+'<br><button onclick="window.print()" style="padding:10px 20px;font-size:14px;font-weight:bold;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer">🖨️ PRINT / SAVE PDF</button>'
-+'<script>window.onload=function(){window.print();}<\/script></body></html>';
+let html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+judul+'</title><style>body{font-family:"Times New Roman",serif;font-size:11pt;margin:12mm} h2,h3,p{margin:2px 0;text-align:center} table{width:100%;border-collapse:collapse;margin-top:12px} th,td{border:1px solid #000;padding:5px 6px;vertical-align:top;font-size:10.5pt} th{background:#e5e7eb} .kop{border-bottom:3px double #000;padding-bottom:6px;margin-bottom:8px} .info{display:flex;justify-content:space-between;font-size:10pt;margin-top:8px} .ttd{margin-top:22px;display:flex;justify-content:space-between} @media print{button{display:none}} </style></head><body><div class="kop"><h2>PEMERINTAH PROVINSI KALIMANTAN SELATAN</h2><h3>BADAN KEPEGAWAIAN DAERAH</h3><p>Jalan Panglima Antasari Nomor 5 Banjarbaru - Telp (0511) 4772059</p></div><h3 style="margin-top:10px">'+judul+'</h3><p>Periode: '+(semua?'Semua Tahun':('Tahun '+tahun))+' | Dicetak: '+tglCetak+'</p><div class="info"><span>Total: <b>'+data.length+' orang</b></span><span>Terlewat: <b>'+terlewat+'</b> | Segera: <b>'+segera+'</b> | Aman: <b>'+aman+'</b></span></div><table><thead><tr><th style="width:30px">No</th><th>Nama / NIP</th><th style="width:110px">Pangkat / Gol</th><th>Jabatan / Unit</th><th style="width:110px">Gaji Lama</th><th style="width:110px">Gaji Baru</th><th style="width:110px">TMT KGB</th><th style="width:75px">Status</th></tr></thead><tbody>'+rows+'</tbody></table><div class="ttd"><div><p>Mengetahui,</p><p>Kepala Badan Kepegawaian Daerah</p><br><br><br><p><b><u>NORYADI, SE, M.Si</u></b></p><p>Pembina Tk.I - NIP 197301271998031002</p></div><div style="text-align:left"><p>Banjarbaru, '+tglCetak+'</p><p>Petugas Kepegawaian,</p><br><br><br><p><b><u>________________________</u></b></p><p>NIP. __________________</p></div></div><br><button onclick="window.print()" style="padding:10px 20px;font-size:14px;font-weight:bold;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer">PRINT / SAVE PDF</button><script>window.onload=function(){window.print();}<\/script></body></html>';
 let w=window.open('','_blank'); w.document.write(html); w.document.close();
 }
 function filterCepat(status){document.getElementById('filterStatus').value=status; document.getElementById('filterTahun').value=''; tampilRiwayat();}
