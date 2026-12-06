@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KGB V14 - Perbaikan 3 Titik</title>
+<title>KGB V15 - 7 Perbaikan FINAL</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-@media print{ .no-print{display:none!important} body{background:white!important;padding:0!important} .surat{box-shadow:none!important;margin:0!important;width:100%!important;padding:22px 36px!important} }
-.surat{font-family:'Times New Roman',serif;font-size:13.5px;line-height:1.45;color:#000}
+@page{size:A4;margin:15mm 18mm 12mm 18mm}
+@media print{ .no-print{display:none!important} body{background:white!important;padding:0!important} .surat{box-shadow:none!important;margin:0!important;width:100%!important;padding:0!important;font-size:12.5px!important;line-height:1.32!important} }
+.surat{font-family:'Times New Roman',serif;font-size:13px;line-height:1.38;color:#000}
 .surat p.isi{text-align:justify;text-indent:35px}
-.surat table.data td{vertical-align:top;padding:1px 0}
+.surat table.data td{vertical-align:top;padding:0.5px 0}
 label{font-size:12px;font-weight:700;color:#334155}
 input,select{font-size:14px}
 input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px #bfdbfe}
@@ -24,10 +25,10 @@ input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px 
 <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-2xl shrink-0">🏛️</div>
 <div><p class="text-[11px] tracking-widest opacity-80">PEMERINTAH PROVINSI KALIMANTAN SELATAN</p>
 <h1 class="text-xl md:text-2xl font-extrabold leading-tight">Sistem Kenaikan Gaji Berkala</h1>
-<p class="text-xs opacity-90">Badan Kepegawaian Daerah • V14 - Perbaikan Nomor, Kepada & TTD</p></div>
-<div class="ml-auto hidden md:block text-right"><p class="text-[11px] bg-white/20 px-3 py-1 rounded-full">V14 FIX 3 TITIK</p><p class="text-[11px] mt-1 opacity-80">Total: <b id="totalHeader">0</b></p></div>
+<p class="text-xs opacity-90">Badan Kepegawaian Daerah • V15 - Kop Logo + 7 Perbaikan</p></div>
+<div class="ml-auto hidden md:block text-right"><p class="text-[11px] bg-white/20 px-3 py-1 rounded-full">V15 FINAL 7 FIX</p><p class="text-[11px] mt-1 opacity-80">Total: <b id="totalHeader">0</b></p></div>
 </div>
-<div class="flex gap-2 p-3 bg-slate-50 text-[12px] font-bold text-slate-600"><span class="bg-white border px-3 py-1 rounded-full">📝 Form KGB</span><span class="px-3 py-1">✍️ TTD 2 Pilihan</span><span class="px-3 py-1">📚 Riwayat</span><span class="px-3 py-1">📄 Kop BKD Asli</span></div>
+<div class="flex gap-2 p-3 bg-slate-50 text-[12px] font-bold text-slate-600"><span class="bg-white border px-3 py-1 rounded-full">📝 Form KGB</span><span class="px-3 py-1">✍️ TTD 2 Pilihan</span><span class="px-3 py-1">📚 Riwayat</span><span class="px-3 py-1">📄 Kop Logo + Garis Double</span></div>
 </div>
 
 <div class="no-print bg-white rounded-2xl p-5 md:p-6 mt-4 shadow">
@@ -44,7 +45,9 @@ input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px 
 <div><label>Masa Kerja Golongan Lama (Tahun)</label><input id="masaLama" type="number" placeholder="Contoh: 12" class="w-full border rounded-xl p-3 mt-1" oninput="autoHitung()"></div>
 <div class="md:col-span-2"><label>Tanggal Mulai Berlakunya Gaji Lama</label><input id="tmtLama" type="date" class="w-full border rounded-xl p-3 mt-1" onchange="autoHitung()"></div>
 <div><label>Oleh Pejabat (Surat Lama)</label><input id="pejabatLama" placeholder="Gubernur Kalimantan Selatan" class="w-full border rounded-xl p-3 mt-1"></div>
-<div><label>Tanggal / Nomor Surat Lama</label><input id="noSuratLama" placeholder="Contoh: 31 Oktober 2023 / 800.1.11.13/178/BKD/2023" class="w-full border rounded-xl p-3 mt-1"></div>
+<!-- FIX 6: PISAH TANGGAL & NOMOR SURAT LAMA -->
+<div><label>📅 Tanggal Surat Lama • BARU DIPISAH</label><input id="tglSuratLama" type="date" class="w-full border rounded-xl p-3 mt-1"></div>
+<div><label>🔢 Nomor Surat Lama • BARU DIPISAH</label><input id="noSuratLama" placeholder="Contoh: 800.1.11.13/178/BKD/2023" class="w-full border rounded-xl p-3 mt-1"></div>
 <div class="md:col-span-2"><label>Surat Ditujukan Kepada</label><input id="kepada" placeholder="Kepala Badan Pengelolaan Keuangan dan Aset Daerah Provinsi Kalsel." class="w-full border rounded-xl p-3 mt-1"></div>
 <div class="md:col-span-2"><label>u.p.</label><input id="up" placeholder="Kepala Bidang Perbendaharaan, Akuntansi dan Pelaporan Keuangan Daerah" class="w-full border rounded-xl p-3 mt-1"></div>
 <div><label>Nomor Surat Baru</label><input id="noSurat" placeholder="Contoh: 800.1.11.13/41/BKD/2025" class="w-full border rounded-xl p-3 mt-1"></div>
@@ -77,7 +80,7 @@ input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px 
 <div class="flex flex-col md:flex-row gap-2 mt-5"><button onclick="buatSurat()" class="flex-1 bg-blue-600 text-white font-bold py-3.5 rounded-xl shadow">👁️ Buat & Simpan ke Riwayat</button><button onclick="window.print()" class="bg-slate-800 text-white px-6 py-3.5 rounded-xl font-bold">🖨️ Cetak / PDF</button></div>
 </div>
 
-<div id="hasil" class="bg-white rounded-2xl p-8 mt-4 shadow surat hidden"></div>
+<div id="hasil" class="bg-white rounded-2xl p-6 mt-4 shadow surat hidden"></div>
 
 <div class="no-print bg-white rounded-2xl p-5 md:p-6 mt-4 shadow">
 <div class="flex flex-wrap items-center justify-between gap-2 mb-3"><h2 class="font-extrabold text-slate-800 text-lg">📚 Riwayat KGB</h2><div class="flex gap-2"><span class="bg-blue-100 text-blue-700 text-xs px-3 py-1.5 rounded-full font-bold">Total: <span id="totalRiwayat">0</span></span><button onclick="downloadCSV()" class="bg-green-600 text-white text-xs px-3 py-1.5 rounded-full font-bold">⬇️ Excel</button><button onclick="hapusSemua()" class="bg-red-100 text-red-600 text-xs px-3 py-1.5 rounded-full font-bold">🗑️ Hapus Semua</button></div></div>
@@ -111,8 +114,8 @@ const tabel={
 'IV/d':[3723000,3840200,3961200,4085900,4214600,4347300,4484300,4625500,4771200,4921700,5076400,5236300,5401200,5571400,5746800,5927800,6114500],
 'IV/e':[3880400,4002700,4128700,4258700,4393000,4531200,4673900,4821100,4973000,5129600,5291200,5457800,5629700,5807000,5989900,6178600,6373200]
 };
-function getData(){return JSON.parse(localStorage.getItem('kgb_v14')||'[]');}
-function saveData(l){localStorage.setItem('kgb_v14',JSON.stringify(l));}
+function getData(){return JSON.parse(localStorage.getItem('kgb_v15')||'[]');}
+function saveData(l){localStorage.setItem('kgb_v15',JSON.stringify(l));}
 function autoTTD(){
 let k=document.getElementById('pejabatTTD').value;
 if(!k){document.getElementById('namaPejabat').value='';document.getElementById('nipPejabat').value='';document.getElementById('pangkatPejabat').value='';return;}
@@ -131,45 +134,51 @@ let gaji=tabel[g]?tabel[g][masaBaru/2]:'';if(gaji) document.getElementById('gaji
 let tmtLama=document.getElementById('tmtLama').value;if(tmtLama){let d=new Date(tmtLama);d.setFullYear(d.getFullYear()+2);document.getElementById('tmtBaru').value=d.toISOString().slice(0,10);}
 document.getElementById('infoHitung').innerText=`✅ Gol ${g} • Masa ${masaLama} → ${masaBaru} • Gaji Baru Rp ${gaji?gaji.toLocaleString('id-ID'):'-'} • TMT ${tmtLama} → ${document.getElementById('tmtBaru').value}`;
 }
-function resetSemua(){['nama','tglLahir','nip','gol','pangkat','jabatan','unit','gajiLama','masaLama','tmtLama','pejabatLama','noSuratLama','kepada','up','noSurat','tglSurat','sifat','lampiran','pejabatTTD','namaPejabat','nipPejabat','pangkatPejabat','gajiBaru','masaBaru','dalamGol','tmtBaru'].forEach(id=>{let e=document.getElementById(id);if(e) e.value='';});document.getElementById('hasil').classList.add('hidden');}
+function resetSemua(){['nama','tglLahir','nip','gol','pangkat','jabatan','unit','gajiLama','masaLama','tmtLama','pejabatLama','tglSuratLama','noSuratLama','kepada','up','noSurat','tglSurat','sifat','lampiran','pejabatTTD','namaPejabat','nipPejabat','pangkatPejabat','gajiBaru','masaBaru','dalamGol','tmtBaru'].forEach(id=>{let e=document.getElementById(id);if(e) e.value='';});document.getElementById('hasil').classList.add('hidden');}
 function rpLama(n){return 'Rp. '+Number(n||0).toLocaleString('id-ID')+',-';}
 function rpBaru(n){return 'Rp. '+Number(n||0).toLocaleString('id-ID');}
-function tglIndo(d){if(!d)return '-';let t=new Date(d);let b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];return String(t.getDate()).padStart(2,'0')+' '+b[t.getMonth()]+' '+t.getFullYear();}
+function tglIndo(d){if(!d)return '';let t=new Date(d);let b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];return String(t.getDate()).padStart(2,'0')+' '+b[t.getMonth()]+' '+t.getFullYear();}
 function renderSurat(d){
 let p=pejabatData[d.pejabatTTD]||pejabatData['KABKD'];
 let h=document.getElementById('hasil');h.classList.remove('hidden');
+let tglNoLama = d.tglSuratLama ? tglIndo(d.tglSuratLama)+' / '+(d.noSuratLama||'') : (d.noSuratLama||'-');
 h.innerHTML=`
-<div style="text-align:center; line-height:1.25">
-<p style="font-weight:bold; font-size:16px">PEMERINTAH PROVINSI KALIMANTAN SELATAN</p>
-<p style="font-weight:bold; font-size:14px">BADAN KEPEGAWAIAN DAERAH</p>
-<p style="font-size:12px">Alamat Kantor : Jalan Panglima Antasari Nomor 5 Banjarbaru</p>
-<p style="font-size:12px">Telp (0511) 4772059 Fax. (0511) 4774970</p>
-<p style="font-size:12px">Website : bkd.kalselprov.go.id - E-mail : bkdprovinsikalsel@gmail.com</p>
+<!-- FIX 7: KOP LOGO + GARIS DOUBLE -->
+<div style="display:flex; align-items:center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Coat_of_arms_of_South_Kalimantan.svg/200px-Coat_of_arms_of_South_Kalimantan.svg.png" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/9/9e/Lambang_Kalimantan_Selatan.png'" style="width:68px; height:auto; flex-shrink:0" alt="Logo Pemprov Kalsel">
+  <div style="flex:1; text-align:center; line-height:1.25; margin-left:8px">
+    <p style="font-weight:bold; font-size:15.5px">PEMERINTAH PROVINSI KALIMANTAN SELATAN</p>
+    <p style="font-weight:bold; font-size:14px">BADAN KEPEGAWAIAN DAERAH</p>
+    <p style="font-size:11.5px">Alamat Kantor : Jalan Panglima Antasari Nomor 5 Banjarbaru</p>
+    <p style="font-size:11.5px">Telp (0511) 4772059 Fax. (0511) 4774970</p>
+    <p style="font-size:11.5px">Website : bkd.kalselprov.go.id - E-mail : bkdprovinsikalsel@gmail.com</p>
+  </div>
+  <div style="width:68px; flex-shrink:0"></div>
 </div>
-<div style="height:18px"></div>
-<p style="text-align:right">Banjarbaru, ${tglIndo(d.tglSurat)}</p>
-<div style="height:6px"></div>
+<div style="border-top:2.8px solid #000; margin-top:6px"></div>
+<div style="border-top:0.8px solid #000; margin-top:1.5px"></div>
 
-<!-- FIX 1 & 2: NOMOR SEJAJAR KEPALA BADAN + KEPADA GESER KANAN DIKIT -->
+<p style="text-align:right; margin-top:8px">Banjarbaru, ${tglIndo(d.tglSurat)}</p>
+<div style="height:4px"></div>
+
+<!-- FIX 1 & 2: NOMOR SEJAJAR KEPALA BADAN + KEPADA GESER KANAN -->
 <div style="display:flex">
-  <!-- KOLOM KIRI: dikasih margin-top 1 baris biar Nomor sejajar sama Kepala Badan -->
   <div style="width:50%; margin-top:19.5px">
     <table class="data"><tr><td style="width:70px">Nomor</td><td>: ${d.noSurat||'................'}</td></tr><tr><td>Sifat</td><td>: ${d.sifat||'Biasa'}</td></tr><tr><td>Lampiran</td><td>: ${d.lampiran||'-'}</td></tr><tr><td>Hal</td><td>: Kenaikan Gaji Berkala PNS a.n :</td></tr><tr><td></td><td>&nbsp;&nbsp;&nbsp;(${d.nama||'nama'})</td></tr></table>
   </div>
-  <!-- KOLOM KANAN: geser kanan dikit, padding-left diperbesar -->
   <div style="width:50%; padding-left:48px">
     <p>Kepada Yth.</p>
     <p>${d.kepada||'Kepala Badan Pengelolaan Keuangan dan Aset Daerah Provinsi Kalsel.'}</p>
     <p>u.p. ${d.up||'Kepala Bidang Perbendaharaan,'}</p>
     <p>Akuntansi dan Pelaporan Keuangan Daerah</p>
-    <p style="margin-top:4px">di –</p>
+    <p style="margin-top:3px">di –</p>
     <p>BANJARBARU.</p>
   </div>
 </div>
 
-<div style="height:10px"></div>
+<div style="height:6px"></div>
 <p class="isi">Dengan ini diberitahukan, bahwa berhubung dengan telah dipenuhinya masa kerja dan syarat lainnya kepada :</p>
-<div style="height:10px"></div>
+<div style="height:6px"></div>
 <table class="data" style="width:100%">
 <tr><td style="width:26px">1.</td><td style="width:235px">Nama dan tanggal lahir</td><td>: &nbsp;${d.nama} (${tglIndo(d.tglLahir)})</td></tr>
 <tr><td>2.</td><td>N I P</td><td>: &nbsp;${d.nip}</td></tr>
@@ -177,38 +186,42 @@ h.innerHTML=`
 <tr><td>4.</td><td>Kantor / Tempat</td><td>: &nbsp;${d.unit||'....................................................'}</td></tr>
 <tr><td>5.</td><td>Gaji pokok lama</td><td>: &nbsp;${rpLama(d.gajiLama)}</td></tr>
 </table>
-<p style="margin:4px 0 2px 0">(atas dasar surat / Keputusan terakhir tentang gaji/pangkat yang ditetapkan)</p>
+<p style="margin:2px 0">(atas dasar surat / Keputusan terakhir tentang gaji/pangkat yang ditetapkan)</p>
 <table class="data" style="width:100%">
 <tr><td style="width:26px">a.</td><td style="width:235px">Oleh Pejabat</td><td>: &nbsp;${d.pejabatLama||'Gubernur Kalimantan Selatan'}</td></tr>
-<tr><td>b.</td><td>Tanggal / Nomor</td><td>: &nbsp;${d.noSuratLama||'-'}</td></tr>
+<!-- FIX 6: TANGGAL + NOMOR -->
+<tr><td>b.</td><td>Tanggal / Nomor</td><td>: &nbsp;${tglNoLama}</td></tr>
 <tr><td>c.</td><td>Tanggal Mulai Berlakunya<br>Gaji Tersebut</td><td>: &nbsp;${tglIndo(d.tmtLama)}</td></tr>
 <tr><td>d.</td><td>Masa Kerja Golongan</td><td>: &nbsp;${d.masaLama} tahun 00 bulan</td></tr>
 </table>
-<div style="height:10px"></div>
-<p>Diberikan kenaikan gaji berkala hingga memperoleh :</p>
 <div style="height:6px"></div>
+<p>Diberikan kenaikan gaji berkala hingga memperoleh :</p>
+<div style="height:4px"></div>
 <table class="data" style="width:100%">
 <tr><td style="width:26px">6.</td><td style="width:235px">Gaji Pokok Baru</td><td>: &nbsp;${rpBaru(d.gajiBaru)}</td></tr>
 <tr><td>7.</td><td>Berdasarkan Masa Kerja</td><td>: &nbsp;${d.masaBaru} tahun 00 bulan</td></tr>
 <tr><td>8.</td><td>Dalam Golongan</td><td>: &nbsp;${d.dalamGol||''}</td></tr>
 <tr><td>9.</td><td>Terhitung Mulai Tanggal</td><td>: &nbsp;${tglIndo(d.tmtBaru)}</td></tr>
 </table>
-<div style="height:10px"></div>
+<div style="height:6px"></div>
 <p class="isi">Diharapkan agar sesuai dengan Peraturan Pemerintah yang berlaku dan Keputusan Presiden berikutnya, maka sesuai Anggaran Pendapatan dan Belanja Daerah tahun yang bersangkutan, kepada pegawai tersebut dapat dibayarkan penghasilannya berdasarkan gaji pokoknya yang baru.</p>
-<div style="height:14px"></div>
+<div style="height:8px"></div>
 
-<!-- FIX 3: TTD RATA KIRI SEMUA, SEJAJAR SAMA GUBERNUR & KEPALA BADAN -->
-<div style="display:flex; justify-content:flex-end"><div style="width:360px; text-align:left">
-<p style="text-align:left">a.n. GUBERNUR KALIMANTAN SELATAN</p>
-<p style="text-align:left">${p.jabatan}</p>
-<div style="height:62px"></div>
-<p style="text-align:left; font-weight:bold">${d.namaPejabat||p.nama}</p>
-<p style="text-align:left">${d.pangkatPejabat||p.pangkat}</p>
-<p style="text-align:left">NIP ${d.nipPejabat||p.nip}</p>
-</div></div>
+<!-- FIX 3 & 4 & 5: TTD RATA KIRI + SEJAJAR KEPADA YTH + DIRAPETIN -->
+<div style="display:flex">
+  <div style="width:50%"></div>
+  <div style="width:50%; padding-left:48px; text-align:left">
+    <p style="text-align:left">a.n. GUBERNUR KALIMANTAN SELATAN</p>
+    <p style="text-align:left">${p.jabatan}</p>
+    <div style="height:38px"></div>
+    <p style="text-align:left; font-weight:bold">${d.namaPejabat||p.nama}</p>
+    <p style="text-align:left">${d.pangkatPejabat||p.pangkat}</p>
+    <p style="text-align:left">NIP ${d.nipPejabat||p.nip}</p>
+  </div>
+</div>
 
-<div style="height:10px"></div>
-<div style="font-size:13px"><p>TEMBUSAN Yth :</p><p>1. &nbsp; Kepala Badan Kepegawaian Daerah di Banjarbaru</p><p>2. &nbsp; Kepala Cabang PT. Taspen Banjarmasin di Banjarmasin</p><p>3. &nbsp; Bendaharawan Gaji PNS yang Bersangkutan</p><p>4. &nbsp; Sdr. ${d.nama}</p></div>
+<div style="height:6px"></div>
+<div style="font-size:12.5px"><p>TEMBUSAN Yth :</p><p>1. &nbsp; Kepala Badan Kepegawaian Daerah di Banjarbaru</p><p>2. &nbsp; Kepala Cabang PT. Taspen Banjarmasin di Banjarmasin</p><p>3. &nbsp; Bendaharawan Gaji PNS yang Bersangkutan</p><p>4. &nbsp; Sdr. ${d.nama}</p></div>
 `;
 window.scrollTo({top:h.offsetTop,behavior:'smooth'});
 }
@@ -216,7 +229,7 @@ function buatSurat(){
 let v=id=>document.getElementById(id).value;
 if(!v('nama')||!v('nip')||!v('gol')){alert('Isi dulu Nama, NIP & Golongan ngab!');return;}
 if(!v('pejabatTTD')){alert('Pilih dulu Pejabat TTD ngab! Kepala BKD atau Sekda?');return;}
-let d={nama:v('nama'),tglLahir:v('tglLahir'),nip:v('nip'),gol:v('gol'),pangkat:v('pangkat'),jabatan:v('jabatan'),unit:v('unit'),gajiLama:v('gajiLama'),masaLama:v('masaLama'),gajiBaru:v('gajiBaru'),masaBaru:v('masaBaru'),dalamGol:v('dalamGol'),tmtLama:v('tmtLama'),tmtBaru:v('tmtBaru'),pejabatLama:v('pejabatLama'),noSuratLama:v('noSuratLama'),kepada:v('kepada'),up:v('up'),noSurat:v('noSurat'),tglSurat:v('tglSurat'),sifat:v('sifat'),lampiran:v('lampiran'),pejabatTTD:v('pejabatTTD'),namaPejabat:v('namaPejabat'),nipPejabat:v('nipPejabat'),pangkatPejabat:v('pangkatPejabat')};
+let d={nama:v('nama'),tglLahir:v('tglLahir'),nip:v('nip'),gol:v('gol'),pangkat:v('pangkat'),jabatan:v('jabatan'),unit:v('unit'),gajiLama:v('gajiLama'),masaLama:v('masaLama'),gajiBaru:v('gajiBaru'),masaBaru:v('masaBaru'),dalamGol:v('dalamGol'),tmtLama:v('tmtLama'),tmtBaru:v('tmtBaru'),pejabatLama:v('pejabatLama'),tglSuratLama:v('tglSuratLama'),noSuratLama:v('noSuratLama'),kepada:v('kepada'),up:v('up'),noSurat:v('noSurat'),tglSurat:v('tglSurat'),sifat:v('sifat'),lampiran:v('lampiran'),pejabatTTD:v('pejabatTTD'),namaPejabat:v('namaPejabat'),nipPejabat:v('nipPejabat'),pangkatPejabat:v('pangkatPejabat')};
 let list=getData();list.unshift(d);saveData(list);renderSurat(d);tampilRiwayat();
 }
 function tampilRiwayat(){
@@ -231,7 +244,7 @@ function lihatSurat(i){let d=getData()[i];if(d) renderSurat(d);}
 function isiUlang(i){let d=getData()[i];if(!d) return;Object.keys(d).forEach(k=>{let e=document.getElementById(k);if(e) e.value=d[k];});autoTTD();renderSurat(d);window.scrollTo({top:0,behavior:'smooth'});}
 function hapusSatu(i){if(!confirm('Hapus?')) return;let l=getData();l.splice(i,1);saveData(l);tampilRiwayat();}
 function hapusSemua(){if(!confirm('Hapus semua?')) return;saveData([]);tampilRiwayat();}
-function downloadCSV(){let list=getData();if(!list.length){alert('Riwayat kosong');return;}let csv='Nama,Tgl Lahir,NIP,Gol,Pangkat,Jabatan,Unit,Gaji Lama,Masa Lama,TMT Lama,Gaji Baru,Masa Baru,Dalam Gol,TMT Baru,TTD\n'+list.map(d=>`"${d.nama}","${d.tglLahir}",${d.nip},${d.gol},"${d.pangkat}","${d.jabatan}","${d.unit}",${d.gajiLama},${d.masaLama},${d.tmtLama},${d.gajiBaru},${d.masaBaru},${d.dalamGol},${d.tmtBaru},"${d.namaPejabat}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Riwayat_KGB.csv';a.click();}
+function downloadCSV(){let list=getData();if(!list.length){alert('Riwayat kosong');return;}let csv='Nama,Tgl Lahir,NIP,Gol,Pangkat,Jabatan,Unit,Gaji Lama,Masa Lama,TMT Lama,Gaji Baru,Masa Baru,Dalam Gol,TMT Baru,Tgl Surat Lama,No Surat Lama,TTD\n'+list.map(d=>`"${d.nama}","${d.tglLahir}",${d.nip},${d.gol},"${d.pangkat}","${d.jabatan}","${d.unit}",${d.gajiLama},${d.masaLama},${d.tmtLama},${d.gajiBaru},${d.masaBaru},${d.dalamGol},${d.tmtBaru},"${d.tglSuratLama||''}","${d.noSuratLama||''}","${d.namaPejabat}"`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Riwayat_KGB.csv';a.click();}
 tampilRiwayat();
 </script>
 </body>
