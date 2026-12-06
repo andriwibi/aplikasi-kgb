@@ -3,62 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aplikasi KGB - Kalimantan Selatan</title>
+<title>Aplikasi KGB PRO - Kalimantan Selatan</title>
 <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-blue-50 min-h-screen p-4">
-<div class="max-w-3xl mx-auto">
-<div class="bg-gradient-to-r from-blue-600 to-sky-500 text-white rounded-2xl p-5 text-center shadow-lg">
-<h1 class="text-2xl font-bold">Aplikasi KGB</h1>
+<body class="bg-slate-100 min-h-screen p-3 pb-10">
+<div class="max-w-4xl mx-auto">
+<div class="bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 text-white rounded-2xl p-6 text-center shadow-xl">
+<h1 class="text-3xl font-extrabold tracking-tight">Aplikasi KGB PRO</h1>
 <p class="text-sm opacity-90">Kenaikan Gaji Berkala</p>
-<p class="text-xs mt-1 bg-white/20 inline-block px-3 py-1 rounded-full">Provinsi Kalimantan Selatan</p>
+<p class="text-xs mt-2 bg-white/20 px-3 py-1 rounded-full inline-block">Provinsi Kalimantan Selatan • v2.0</p>
+<div class="flex justify-center gap-2 mt-4 text-xs">
+<div class="bg-white/20 rounded-lg px-3 py-2">Total: <b id="statTotal">0</b></div>
+<div class="bg-white/20 rounded-lg px-3 py-2">Jatuh Tempo Bulan Ini: <b id="statJatuh">0</b></div>
+</div>
 </div>
 
 <div class="bg-white rounded-2xl p-5 mt-4 shadow">
-<h2 class="font-bold text-blue-700 mb-3">📝 Form KGB</h2>
-<input id="nama" placeholder="Nama Lengkap" class="w-full border rounded-lg p-2.5 mb-2">
-<input id="nip" placeholder="NIP (18 digit)" class="w-full border rounded-lg p-2.5 mb-2">
+<h2 class="font-bold text-blue-700 mb-3" id="formTitle">📝 Form KGB</h2>
+<input id="nama" placeholder="Nama Lengkap" class="w-full border rounded-xl p-2.5 mb-2">
+<input id="nip" placeholder="NIP (18 digit)" class="w-full border rounded-xl p-2.5 mb-2">
+<input id="unit" placeholder="Unit Kerja - contoh: Dinas Pendidikan, BKD, RSUD, dll" class="w-full border rounded-xl p-2.5 mb-2">
 <div class="grid grid-cols-2 gap-2">
-<input id="tmt" type="date" class="border rounded-lg p-2.5">
-<input id="gaji" type="number" placeholder="Gaji Lama (Rp)" class="border rounded-lg p-2.5">
+<input id="tmt" type="date" class="border rounded-xl p-2.5">
+<input id="gaji" type="number" placeholder="Gaji Lama (Rp)" class="border rounded-xl p-2.5">
 </div>
-<select id="gol" class="w-full border rounded-lg p-2.5 mt-2">
-<option value="II/a">II/a</option><option value="II/b">II/b</option><option value="II/c">II/c</option><option value="II/d">II/d</option>
-<option value="III/a">III/a</option><option value="III/b">III/b</option><option value="III/c">III/c</option><option value="III/d">III/d</option>
-<option value="IV/a">IV/a</option><option value="IV/b">IV/b</option><option value="IV/c">IV/c</option><option value="IV/d">IV/d</option><option value="IV/e">IV/e</option>
+<select id="gol" class="w-full border rounded-xl p-2.5 mt-2">
+<option>II/a</option><option>II/b</option><option>II/c</option><option>II/d</option>
+<option>III/a</option><option>III/b</option><option>III/c</option><option>III/d</option>
+<option>IV/a</option><option>IV/b</option><option>IV/c</option><option>IV/d</option><option>IV/e</option>
 </select>
-<button onclick="hitung()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl mt-3">+ HITUNG & SIMPAN</button>
+<div class="flex gap-2 mt-3">
+<button onclick="simpan()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl" id="btnSimpan">+ SIMPAN</button>
+<button onclick="resetForm()" class="bg-gray-200 px-4 rounded-xl font-bold">Batal</button>
+</div>
 </div>
 
 <div class="bg-white rounded-2xl p-5 mt-4 shadow">
-<h2 class="font-bold text-blue-700 mb-3">📋 Daftar KGB</h2>
-<div id="list" class="text-sm text-gray-500 text-center py-4">Belum ada data</div>
+<div class="flex flex-wrap gap-2 mb-3">
+<input id="cari" oninput="tampil()" placeholder="🔍 Cari Nama / NIP..." class="flex-1 min-w-[180px] border rounded-xl p-2.5">
+<select id="filterUnit" onchange="tampil()" class="border rounded-xl p-2.5"><option value="">Semua Unit Kerja</option></select>
+<button onclick="window.print()" class="bg-slate-800 text-white px-4 py-2.5 rounded-xl font-bold text-sm">🖨️ Cetak</button>
+<button onclick="downloadCSV()" class="bg-green-600 text-white px-4 py-2.5 rounded-xl font-bold text-sm">⬇️ Download Excel</button>
+</div>
+<div id="list"></div>
+<p class="text-center text-xs text-gray-400 mt-3">Tips: Klik Edit untuk ubah data. Print akan mencetak tabel di bawah ini.</p>
 </div>
 </div>
+
 <script>
-let data = JSON.parse(localStorage.getItem('kgb')||'[]');
-function tampil(){
-let el=document.getElementById('list');
-if(data.length==0){el.innerHTML='Belum ada data';return;}
-el.innerHTML=data.map((d,i)=>{
-let tmt=new Date(d.tmt); tmt.setFullYear(tmt.getFullYear()+2);
-let tmtStr=tmt.toISOString().slice(0,10);
-let gajiBaru=Math.round(d.gaji*1.08);
-return `<div class="border rounded-xl p-3 mb-2 text-left"><b>${d.nama}</b> - ${d.nip}<br>Gol: ${d.gol} | TMT Lama: ${d.tmt} | TMT Berikutnya: ${tmtStr}<br>Gaji Lama: Rp ${Number(d.gaji).toLocaleString('id-ID')} → Gaji Baru: <b class="text-blue-600">Rp ${gajiBaru.toLocaleString('id-ID')}</b><br><button onclick="hapus(${i})" class="text-red-500 text-xs mt-1">Hapus</button></div>`
-}).join('');
-}
-function hitung(){
-let nama=document.getElementById('nama').value;
-let nip=document.getElementById('nip').value;
+let data=JSON.parse(localStorage.getItem('kgb_pro')||'[]');
+let editIndex=-1;
+function hitungTMT(tmt){let d=new Date(tmt);d.setFullYear(d.getFullYear()+2);return d.toISOString().slice(0,10);}
+function simpan(){
+let nama=document.getElementById('nama').value.trim();
+let nip=document.getElementById('nip').value.trim();
+let unit=document.getElementById('unit').value.trim()||'-';
 let tmt=document.getElementById('tmt').value;
 let gaji=document.getElementById('gaji').value;
 let gol=document.getElementById('gol').value;
 if(!nama||!nip||!tmt||!gaji){alert('Lengkapi dulu ngab!');return;}
-data.push({nama,nip,tmt,gaji,gol});
-localStorage.setItem('kgb',JSON.stringify(data));
-tampil(); alert('Berhasil disimpan!');
+let obj={nama,nip,unit,tmt,gaji,gol};
+if(editIndex>=0){data[editIndex]=obj;editIndex=-1;document.getElementById('formTitle').innerText='📝 Form KGB';document.getElementById('btnSimpan').innerText='+ SIMPAN';}
+else data.push(obj);
+localStorage.setItem('kgb_pro',JSON.stringify(data));
+resetForm();tampil();alert('Berhasil disimpan!');
 }
-function hapus(i){data.splice(i,1);localStorage.setItem('kgb',JSON.stringify(data));tampil();}
+function resetForm(){['nama','nip','unit','tmt','gaji'].forEach(id=>document.getElementById(id).value='');editIndex=-1;document.getElementById('formTitle').innerText='📝 Form KGB';document.getElementById('btnSimpan').innerText='+ SIMPAN';}
+function editData(i){
+let d=data[i];editIndex=i;
+document.getElementById('nama').value=d.nama;document.getElementById('nip').value=d.nip;document.getElementById('unit').value=d.unit;document.getElementById('tmt').value=d.tmt;document.getElementById('gaji').value=d.gaji;document.getElementById('gol').value=d.gol;
+document.getElementById('formTitle').innerText='✏️ Edit Data - '+d.nama;document.getElementById('btnSimpan').innerText='💾 UPDATE DATA';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function hapus(i){if(confirm('Hapus data ini?')){data.splice(i,1);localStorage.setItem('kgb_pro',JSON.stringify(data));tampil();}}
+function tampil(){
+let cari=document.getElementById('cari').value.toLowerCase();
+let fUnit=document.getElementById('filterUnit').value;
+let units=[...new Set(data.map(d=>d.unit))];
+let sel=document.getElementById('filterUnit');
+let cur=sel.value; sel.innerHTML='<option value="">Semua Unit Kerja</option>'+units.map(u=>`<option>${u}</option>`).join(''); sel.value=cur;
+let filtered=data.map((d,i)=>({...d,idx:i})).filter(d=>(!fUnit||d.unit==fUnit)&&(d.nama.toLowerCase().includes(cari)||d.nip.includes(cari)||d.unit.toLowerCase().includes(cari)));
+document.getElementById('statTotal').innerText=data.length;
+let now=new Date();let jt=data.filter(d=>{let t=new Date(hitungTMT(d.tmt));return t.getMonth()==now.getMonth()&&t.getFullYear()==now.getFullYear();}).length;
+document.getElementById('statJatuh').innerText=jt;
+let el=document.getElementById('list');
+if(filtered.length==0){el.innerHTML='<p class="text-center text-gray-400 py-6">Belum ada data / tidak ditemukan</p>';return;}
+el.innerHTML=filtered.map(d=>{
+let tmtBaru=hitungTMT(d.tmt);let gajiBaru=Math.round(d.gaji*1.08);
+return `<div class="border rounded-xl p-3 mb-2"><div class="flex justify-between"><b>${d.nama}</b><span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">${d.unit}</span></div><div class="text-sm text-gray-600 mt-1">NIP: ${d.nip} | Gol: ${d.gol}<br>TMT Lama: ${d.tmt} → TMT Berikutnya: <b class="text-blue-600">${tmtBaru}</b><br>Gaji: Rp ${Number(d.gaji).toLocaleString('id-ID')} → <b>Rp ${gajiBaru.toLocaleString('id-ID')}</b></div><div class="flex gap-2 mt-2"><button onclick="editData(${d.idx})" class="bg-amber-400 px-3 py-1 rounded-lg text-xs font-bold">✏️ Edit</button><button onclick="hapus(${d.idx})" class="bg-red-100 text-red-600 px-3 py-1 rounded-lg text-xs font-bold">🗑️ Hapus</button></div></div>`
+}).join('');
+}
+function downloadCSV(){
+if(data.length==0){alert('Belum ada data');return;}
+let csv='Nama,NIP,Unit Kerja,Gol,TMT Lama,TMT Berikutnya,Gaji Lama,Gaji Baru\n'+data.map(d=>`${d.nama},${d.nip},${d.unit},${d.gol},${d.tmt},${hitungTMT(d.tmt)},${d.gaji},${Math.round(d.gaji*1.08)}`).join('\n');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Data_KGB_Kalsel.csv';a.click();
+}
 tampil();
 </script>
 </body>
