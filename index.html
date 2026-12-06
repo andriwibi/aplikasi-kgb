@@ -3,59 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KGB Surat V5 - BKD Kalsel</title>
+<title>KGB V6 FIX - BKD Kalsel</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
 @media print{ .no-print{display:none!important} body{background:white!important;padding:0!important} .surat{box-shadow:none!important;margin:0!important;width:100%!important} }
 .surat{font-family:'Times New Roman',serif;font-size:14px;line-height:1.45;color:#000}
+.auto{background:#dbeafe!important;font-weight:bold;color:#1e40af}
 </style>
 </head>
 <body class="bg-slate-100 p-3 pb-10">
 <div class="max-w-4xl mx-auto">
 <div class="no-print bg-gradient-to-r from-blue-700 to-sky-500 text-white rounded-2xl p-5 text-center shadow">
-<h1 class="text-2xl font-extrabold">KGB Surat V5 - BKD Kalsel</h1>
-<p class="text-sm opacity-90">Isi Sedikit • Sisanya Otomatis • Format Persis Surat Asli</p>
+<h1 class="text-2xl font-extrabold">KGB V6 FIX - BKD Kalsel</h1><p class="text-sm opacity-90">Kolom 1,2,4 Otomatis Terkunci • Kolom 3 Pilihan Golongan</p>
 </div>
 
 <div class="no-print bg-white rounded-2xl p-5 mt-4 shadow">
-<h2 class="font-bold text-blue-700 mb-1">📝 FORM YANG DIISI USER</h2>
-<p class="text-xs text-gray-500 mb-3">Isi yang putih aja, yang biru otomatis dari sistem.</p>
+<h2 class="font-bold text-blue-700 mb-3">📝 FORM YANG DIISI USER</h2>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
 <input id="nama" placeholder="Nama Lengkap + Gelar" class="border rounded-lg p-2.5 col-span-2" value="BAMBANG ANDRIYATNO WIBISONO, A.Md">
 <input id="nip" placeholder="NIP" class="border rounded-lg p-2.5 col-span-2" value="198202012010011012">
-
-<label class="text-xs font-bold text-gray-600 mt-1">Golongan Ruang:</label>
+<label class="text-xs font-bold text-gray-600">Golongan Ruang (untuk Pangkat):</label>
 <select id="gol" onchange="autoPangkat();autoHitung()" class="border rounded-lg p-2.5">
-<option>II/a</option><option>II/b</option><option>II/c</option><option>II/d</option><option>III/a</option><option>III/b</option><option selected>III/c</option><option>III/d</option><option>IV/a</option><option>IV/b</option><option>IV/c</option><option>IV/d</option><option>IV/e</option>
+<option>I/a</option><option>I/b</option><option>I/c</option><option>I/d</option><option>II/a</option><option>II/b</option><option>II/c</option><option>II/d</option><option>III/a</option><option>III/b</option><option selected>III/c</option><option>III/d</option><option>IV/a</option><option>IV/b</option><option>IV/c</option><option>IV/d</option><option>IV/e</option>
 </select>
-<label class="text-xs font-bold text-blue-600 mt-1">Pangkat - OTOMATIS dari Golongan:</label>
+<label class="text-xs font-bold text-blue-600">Pangkat - OTOMATIS:</label>
 <input id="pangkat" readonly class="border rounded-lg p-2.5 bg-blue-50 font-bold text-blue-700">
-
 <input id="jabatan" placeholder="Jabatan" class="border rounded-lg p-2.5 col-span-2" value="Pranata Komputer Penyelia">
 <input id="unit" placeholder="Kantor / Tempat Bekerja" class="border rounded-lg p-2.5 col-span-2" value="Badan Kepegawaian Daerah Provinsi Kalimantan Selatan">
-
-<input id="gajiLama" type="number" placeholder="Gaji Pokok Lama (Rp)" class="border rounded-lg p-2.5" value="3375300" oninput="autoHitung()">
-<input id="masaLama" type="number" placeholder="Masa Kerja Golongan Lama (Tahun) - ex: 12" class="border rounded-lg p-2.5" value="12" oninput="autoHitung()">
-
-<label class="text-xs font-bold text-gray-600 mt-1 md:col-span-2">Tanggal Mulai Berlakunya Gaji Lama (TMT Lama):</label>
+<input id="gajiLama" type="number" placeholder="Gaji Pokok Lama (Rp)" class="border rounded-lg p-2.5" value="3375300">
+<input id="masaLama" type="number" placeholder="Masa Kerja Golongan Lama - ex: 12" class="border rounded-lg p-2.5" value="12" oninput="autoHitung()">
+<label class="text-xs font-bold text-gray-600 md:col-span-2">Tanggal Mulai Berlakunya Gaji Lama (TMT Lama):</label>
 <input id="tmtLama" type="date" class="border rounded-lg p-2.5 md:col-span-2" value="2024-01-01" onchange="autoHitung()">
-
-<input id="pejabat" placeholder="Oleh Pejabat - ex: Gubernur Kalimantan Selatan" class="border rounded-lg p-2.5 col-span-2" value="Gubernur Kalimantan Selatan">
+<input id="pejabat" placeholder="Oleh Pejabat" class="border rounded-lg p-2.5 col-span-2" value="Gubernur Kalimantan Selatan">
 <input id="tglSurat" type="date" class="border rounded-lg p-2.5" value="2025-12-19">
-<input id="noSurat" placeholder="Nomor Surat - ex: 800.1.11.1/..." class="border rounded-lg p-2.5" value="800.1.11.1/.........../BKD">
+<input id="noSurat" placeholder="Nomor Surat" class="border rounded-lg p-2.5" value="800.1.11.1/.........../BKD">
 <input id="namaPejabat" placeholder="Nama Pejabat Penandatangan" class="border rounded-lg p-2.5">
-<input id="nipPejabat" placeholder="NIP Pejabat Penandatangan" class="border rounded-lg p-2.5">
+<input id="nipPejabat" placeholder="NIP Pejabat" class="border rounded-lg p-2.5">
 </div>
 
 <div class="mt-4 bg-blue-50 border border-blue-200 rounded-xl p-3">
-<p class="text-xs font-bold text-blue-700 mb-2">⚙️ HASIL OTOMATIS SISTEM (Bisa diedit kalau kurang tepat):</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-<div><label class="text-xs text-gray-600">Gaji Pokok Baru - OTOMATIS dari Tabel PP 5/2024:</label><input id="gajiBaru" type="number" class="border rounded-lg p-2.5 w-full bg-white"></div>
-<div><label class="text-xs text-gray-600">Berdasarkan Masa Kerja (Baru) - OTOMATIS +2 Tahun:</label><input id="masaBaru" type="number" class="border rounded-lg p-2.5 w-full bg-white"></div>
-<div><label class="text-xs text-gray-600">Dalam Golongan - INPUT MANUAL User:</label><input id="dalamGol" type="number" placeholder="Isi manual - ex: 14" class="border rounded-lg p-2.5 w-full bg-amber-50" value="14"><p class="text-[11px] text-amber-600">* Ini manual sesuai permintaan lu, buat penyesuaian masa kerja dalam golongan.</p></div>
-<div><label class="text-xs text-gray-600">Terhitung Mulai Tanggal - OTOMATIS +2 Tahun KGB:</label><input id="tmtBaru" type="date" class="border rounded-lg p-2.5 w-full bg-white"></div>
+<p class="font-bold text-blue-700 text-sm mb-2">⚙️ HASIL OTOMATIS SISTEM - FIX SESUAI FOTO LU:</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div><label class="text-xs font-bold">Kolom 2 - Gaji Pokok Baru - OTOMATIS Tabel PP 5/2024:</label><input id="gajiBaru" readonly class="border rounded-lg p-2.5 w-full auto"></div>
+<div><label class="text-xs font-bold">Kolom 1 - Berdasarkan Masa Kerja (Baru) - OTOMATIS 12+2=14:</label><input id="masaBaru" readonly class="border rounded-lg p-2.5 w-full auto"></div>
+<div><label class="text-xs font-bold">Kolom 3 - Dalam Golongan - PILIHAN Golongan/Ruang:</label><select id="dalamGol" class="border rounded-lg p-2.5 w-full bg-amber-50 font-bold"><option>I/a</option><option>I/b</option><option>I/c</option><option>I/d</option><option>II/a</option><option>II/b</option><option>II/c</option><option>II/d</option><option>III/a</option><option>III/b</option><option selected>III/c</option><option>III/d</option><option>IV/a</option><option>IV/b</option><option>IV/c</option><option>IV/d</option><option>IV/e</option></select><p class="text-[11px] text-amber-600">* Pilih golongan, contoh: III/c. Bukan angka lagi ya ngab.</p></div>
+<div><label class="text-xs font-bold">Kolom 4 - Terhitung Mulai Tanggal - OTOMATIS +2 Tahun:</label><input id="tmtBaru" readonly type="date" class="border rounded-lg p-2.5 w-full auto"></div>
 </div>
-<p id="infoHitung" class="text-xs text-blue-600 mt-2"></p>
+<p id="infoHitung" class="text-xs text-blue-700 mt-2 font-bold"></p>
 </div>
 
 <div class="flex gap-2 mt-4">
@@ -64,13 +58,16 @@
 <button onclick="downloadCSV()" class="bg-green-600 text-white px-5 rounded-xl font-bold">⬇️ Excel</button>
 </div>
 </div>
-
 <div id="hasil" class="bg-white rounded-2xl p-8 mt-4 shadow surat"></div>
 </div>
 
 <script>
-const pangkatMap={'II/a':'Pengatur Muda','II/b':'Pengatur Muda Tingkat I','II/c':'Pengatur','II/d':'Pengatur Tingkat I','III/a':'Penata Muda','III/b':'Penata Muda Tingkat I','III/c':'Penata','III/d':'Penata Tingkat I','IV/a':'Pembina','IV/b':'Pembina Tingkat I','IV/c':'Pembina Utama Muda','IV/d':'Pembina Utama Madya','IV/e':'Pembina Utama'};
+const pangkatMap={'I/a':'Juru Muda','I/b':'Juru Muda Tingkat I','I/c':'Juru','I/d':'Juru Tingkat I','II/a':'Pengatur Muda','II/b':'Pengatur Muda Tingkat I','II/c':'Pengatur','II/d':'Pengatur Tingkat I','III/a':'Penata Muda','III/b':'Penata Muda Tingkat I','III/c':'Penata','III/d':'Penata Tingkat I','IV/a':'Pembina','IV/b':'Pembina Tingkat I','IV/c':'Pembina Utama Muda','IV/d':'Pembina Utama Madya','IV/e':'Pembina Utama'};
 const tabel={
+'I/a':[1685700,1743800,1803900,1866200,1930500,1997000,2065900,2137000,2210600,2286800,2365500,2446800,2530900,2618100,2708200,2801500,2897800],
+'I/b':[1840100,1903800,1969300,2037400,2107800,2180500,2255400,2333000,2413300,2496300,2582300,2671100,2763100,2858000,2956100,3057700,3162600],
+'I/c':[1907900,1973800,2042000,2112400,2185200,2260500,2338300,2418900,2502300,2588600,2677900,2770300,2865800,2964100,3066100,3171600,3280900],
+'I/d':[1986600,2055300,2126300,2199800,2275600,2354100,2435200,2519100,2606100,2696200,2789300,2885500,2985100,3088100,3194700,3305000,3418900],
 'II/a':[2032300,2102400,2175000,2249900,2327700,2408000,2490900,2576600,2665300,2757000,2851800,2950100,3051600,3156600,3265300,3377700,3493900],
 'II/b':[2221300,2298200,2377300,2459200,2544200,2631800,2722600,2816600,2913900,3014500,3118600,3226200,3337500,3452600,3571400,3694300,3821500],
 'II/c':[2321900,2402000,2484900,2570400,2658900,2750300,2844800,2942900,3044200,3149000,3257400,3369300,3485200,3604800,3728600,3856900,3989900],
@@ -85,37 +82,41 @@ const tabel={
 'IV/d':[3940100,4075900,4216500,4359400,4509900,4665800,4826600,4992600,5164500,5342700,5526600,5717000,5913900,6117600,6328500,6546800,6772700],
 'IV/e':[4114800,4256600,4403300,4555200,4712400,4875100,5043100,5216800,5396600,5582800,5775700,5974700,6180300,6392900,6612800,6840300,7075600]
 };
-function autoPangkat(){document.getElementById('pangkat').value=pangkatMap[document.getElementById('gol').value]||'';}
+function autoPangkat(){
+document.getElementById('pangkat').value=pangkatMap[document.getElementById('gol').value]||'';
+// Dalam Golongan ngikutin Golongan utama, tapi tetap bisa diganti manual
+document.getElementById('dalamGol').value=document.getElementById('gol').value;
+}
 function autoHitung(){
 let g=document.getElementById('gol').value;
 let masaLama=parseInt(document.getElementById('masaLama').value||0);
-let masaBaru=masaLama+2;
+let masaBaru=masaLama+2; // FIX: Kolom 1 harus 14
 document.getElementById('masaBaru').value=masaBaru;
-document.getElementById('dalamGol').value=masaBaru;
+// FIX: Gaji Baru ambil dari Masa Baru (14), bukan Masa Lama
 let gaji=tabel[g]?tabel[g][masaBaru/2]:'';
 if(gaji) document.getElementById('gajiBaru').value=gaji;
 let tmtLama=document.getElementById('tmtLama').value;
 if(tmtLama){let d=new Date(tmtLama);d.setFullYear(d.getFullYear()+2);document.getElementById('tmtBaru').value=d.toISOString().slice(0,10);}
-document.getElementById('infoHitung').innerText=`Sistem: Masa ${masaLama} th → ${masaBaru} th | Gol ${g} → Gaji Baru Rp ${gaji?gaji.toLocaleString('id-ID'):'-'} | TMT ${tmtLama} → ${document.getElementById('tmtBaru').value} (KGB +2 tahun). Kalau beda, edit aja kotak biru di atas.`;
+document.getElementById('infoHitung').innerText=`✅ CEK: Masa Lama ${masaLama} → Kolom 1 = ${masaBaru} | Kolom 2 Gol ${g} Masa ${masaBaru} = Rp ${gaji?gaji.toLocaleString('id-ID'):'-'} | Kolom 3 = ${document.getElementById('dalamGol').value} (pilihan) | Kolom 4 = ${document.getElementById('tmtBaru').value}`;
 }
 function rp(n){return 'Rp. '+Number(n||0).toLocaleString('id-ID')+',-';}
 function tglIndo(d){if(!d)return '-';let t=new Date(d);let b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];return String(t.getDate()).padStart(2,'0')+' '+b[t.getMonth()]+' '+t.getFullYear();}
 function buatSurat(){
 let v=id=>document.getElementById(id).value;
 let d={nama:v('nama'),nip:v('nip'),gol:v('gol'),pangkat:v('pangkat'),jabatan:v('jabatan'),unit:v('unit'),gajiLama:v('gajiLama'),masaLama:v('masaLama'),gajiBaru:v('gajiBaru'),masaBaru:v('masaBaru'),dalamGol:v('dalamGol'),tmtLama:v('tmtLama'),tmtBaru:v('tmtBaru'),pejabat:v('pejabat'),tglSurat:v('tglSurat'),noSurat:v('noSurat'),namaPejabat:v('namaPejabat'),nipPejabat:v('nipPejabat')};
-let list=JSON.parse(localStorage.getItem('kgb_v5')||'[]');list.push(d);localStorage.setItem('kgb_v5',JSON.stringify(list));
+let list=JSON.parse(localStorage.getItem('kgb_v6')||'[]');list.push(d);localStorage.setItem('kgb_v6',JSON.stringify(list));
 document.getElementById('hasil').innerHTML=`
 <div class="text-center leading-tight"><p class="font-bold">PEMERINTAH PROVINSI KALIMANTAN SELATAN</p><p class="font-bold text-lg">BADAN KEPEGAWAIAN DAERAH</p><p class="text-xs">Jalan Dharma Praja Raya Nomor 1 Telp. (0511) 6701000 Banjarbaru 70711</p><hr class="border-[1.5px] border-black my-2"><p class="text-xs">Email : bkd@kalselprov.go.id &nbsp; Website : bkd.kalselprov.go.id</p></div>
 <p class="text-right mt-4">Banjarbaru, ${tglIndo(d.tglSurat)}</p>
 <table class="w-full"><tr><td class="w-[80px]">Nomor</td><td>: ${d.noSurat}</td><td class="text-right">Kepada Yth.</td></tr><tr><td>Lampiran</td><td>: -</td><td class="text-right">Sdr. ${d.nama.split(',')[0]}</td></tr><tr><td>Perihal</td><td>: <b>Kenaikan Gaji Berkala</b></td><td class="text-right">di -</td></tr><tr><td></td><td></td><td class="text-right font-bold">Tempat</td></tr></table>
 <p class="mt-4 text-justify">Dengan ini diberitahukan bahwa berhubung telah dipenuhinya masa kerja dan syarat-syarat lainnya untuk kenaikan gaji berkala, maka gaji Saudara terhitung mulai tanggal <b>${tglIndo(d.tmtBaru)}</b> dinaikkan menjadi gaji pokok yang baru.</p>
 <p class="text-center font-bold mt-4 underline">PETIKAN KEPUTUSAN ${d.pejabat.toUpperCase()}</p><p class="text-center">Nomor : ${d.noSurat}</p>
-<table class="w-full mt-3"><tr><td class="w-[30px]">1.</td><td class="w-[260px]">Nama</td><td>: <b>${d.nama}</b></td></tr><tr><td>2.</td><td>NIP</td><td>: ${d.nip}</td></tr><tr><td>3.</td><td>Pangkat / Golongan Ruang</td><td>: ${d.pangkat} / ${d.gol}</td></tr><tr><td>4.</td><td>Jabatan</td><td>: ${d.jabatan}</td></tr><tr><td>5.</td><td>Kantor / Tempat Bekerja</td><td>: ${d.unit}</td></tr><tr><td>6.</td><td>Gaji Pokok Lama</td><td>: ${rp(d.gajiLama)}</td></tr><tr><td>7.</td><td>Masa Kerja Golongan</td><td>: ${d.masaLama} Tahun 00 Bulan</td></tr><tr><td>8.</td><td>Tanggal Mulai Berlakunya Gaji Lama</td><td>: ${tglIndo(d.tmtLama)}</td></tr><tr><td>9.</td><td>Gaji Pokok Baru</td><td>: <b>${rp(d.gajiBaru)}</b></td></tr><tr><td>10.</td><td>Berdasarkan Masa Kerja</td><td>: <b>${d.masaBaru} Tahun 00 Bulan</b></td></tr><tr><td>11.</td><td>Dalam Golongan</td><td>: ${d.dalamGol} Tahun 00 Bulan</td></tr><tr><td>12.</td><td>Terhitung Mulai Tanggal</td><td>: <b>${tglIndo(d.tmtBaru)}</b></td></tr><tr><td>13.</td><td>Keputusan ini diberikan berdasarkan</td><td>: Peraturan Pemerintah Nomor 5 Tahun 2024</td></tr></table>
+<table class="w-full mt-3"><tr><td class="w-[30px]">1.</td><td class="w-[260px]">Nama</td><td>: <b>${d.nama}</b></td></tr><tr><td>2.</td><td>NIP</td><td>: ${d.nip}</td></tr><tr><td>3.</td><td>Pangkat / Golongan Ruang</td><td>: ${d.pangkat} / ${d.gol}</td></tr><tr><td>4.</td><td>Jabatan</td><td>: ${d.jabatan}</td></tr><tr><td>5.</td><td>Kantor / Tempat Bekerja</td><td>: ${d.unit}</td></tr><tr><td>6.</td><td>Gaji Pokok Lama</td><td>: ${rp(d.gajiLama)}</td></tr><tr><td>7.</td><td>Masa Kerja Golongan</td><td>: ${d.masaLama} Tahun 00 Bulan</td></tr><tr><td>8.</td><td>Tanggal Mulai Berlakunya Gaji Lama</td><td>: ${tglIndo(d.tmtLama)}</td></tr><tr><td>9.</td><td>Gaji Pokok Baru</td><td>: <b>${rp(d.gajiBaru)}</b></td></tr><tr><td>10.</td><td>Berdasarkan Masa Kerja</td><td>: <b>${d.masaBaru} Tahun 00 Bulan</b></td></tr><tr><td>11.</td><td>Dalam Golongan</td><td>: ${d.dalamGol}</td></tr><tr><td>12.</td><td>Terhitung Mulai Tanggal</td><td>: <b>${tglIndo(d.tmtBaru)}</b></td></tr><tr><td>13.</td><td>Keputusan ini diberikan berdasarkan</td><td>: Peraturan Pemerintah Nomor 5 Tahun 2024</td></tr></table>
 <p class="mt-4">Ditetapkan di Banjarbaru pada tanggal ${tglIndo(d.tglSurat)}<br><b>An. ${d.pejabat.toUpperCase()}</b></p><div class="mt-14"><p class="font-bold underline">${d.namaPejabat||'__________________________'}</p><p>NIP. ${d.nipPejabat||'__________________'}</p></div>
 <p class="mt-4 text-xs"><b>Tembusan:</b><br>1. Kepala BKD Prov. Kalsel<br>2. Kepala Kantor Pelayanan Perbendaharaan Negara<br>3. Yang bersangkutan<br>4. Arsip</p>`;
 window.scrollTo({top:document.getElementById('hasil').offsetTop,behavior:'smooth'});
 }
-function downloadCSV(){let list=JSON.parse(localStorage.getItem('kgb_v5')||'[]');if(!list.length){alert('Buat surat dulu');return;}let csv='Nama,NIP,Gol,Pangkat,Jabatan,Unit,Gaji Lama,Masa Lama,TMT Lama,Gaji Baru,Masa Baru,Dalam Gol,TMT Baru\n'+list.map(d=>`"${d.nama}",${d.nip},${d.gol},"${d.pangkat}","${d.jabatan}","${d.unit}",${d.gajiLama},${d.masaLama},${d.tmtLama},${d.gajiBaru},${d.masaBaru},${d.dalamGol},${d.tmtBaru}`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='KGB_Kalsel_V5.csv';a.click();}
+function downloadCSV(){let list=JSON.parse(localStorage.getItem('kgb_v6')||'[]');if(!list.length){alert('Buat surat dulu');return;}let csv='Nama,NIP,Gol,Pangkat,Jabatan,Unit,Gaji Lama,Masa Lama,TMT Lama,Gaji Baru,Masa Baru,Dalam Gol,TMT Baru\n'+list.map(d=>`"${d.nama}",${d.nip},${d.gol},"${d.pangkat}","${d.jabatan}","${d.unit}",${d.gajiLama},${d.masaLama},${d.tmtLama},${d.gajiBaru},${d.masaBaru},${d.dalamGol},${d.tmtBaru}`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='KGB_Kalsel_V6.csv';a.click();}
 autoPangkat();autoHitung();buatSurat();
 </script>
 </body>
