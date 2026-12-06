@@ -3,109 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aplikasi KGB - Palangka Raya</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f1f5f9;padding:12px}
-.container{max-width:900px;margin:auto;background:white;padding:18px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-h1{text-align:center;color:#0f766e;margin:0}
-p.sub{text-align:center;color:#64748b;margin:6px 0 20px}
-label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
-input,select{width:100%;padding:10px;margin-top:4px;border:1px solid #cbd5e1;border-radius:8px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{width:100%;padding:12px;border:0;border-radius:8px;background:#0f766e;color:white;font-weight:bold;margin-top:16px;font-size:15px}
-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:13px}
-th,td{border:1px solid #e2e8f0;padding:8px;text-align:left}
-th{background:#0f766e;color:white}
-.hapus{background:#dc2626;padding:6px 10px;width:auto;margin:0;font-size:12px}
-.top{display:flex;gap:8px}
-.top button{background:#334155}
-@media(max-width:600px){.row{grid-template-columns:1fr}}
-</style>
+<title>Aplikasi KGB - Kalimantan Selatan</title>
+<script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-<div class="container">
-<h1>📋 Aplikasi KGB</h1>
-<p class="sub">Kenaikan Gaji Berkala - Kota Palangka Raya</p>
-
-<label>Nama Pegawai</label>
-<input id="nama" placeholder="Contoh: Andriyatno">
-
-<div class="row">
-<div><label>NIP</label><input id="nip" placeholder="199xxxxx"></div>
-<div><label>Golongan</label>
-<select id="gol">
-<option value="I/a">I/a - Juru Muda</option>
-<option value="I/b">I/b - Juru Muda Tk.I</option>
-<option value="I/c">I/c - Juru</option>
-<option value="I/d">I/d - Juru Tk.I</option>
-<option value="II/a">II/a - Pengatur Muda</option>
-<option value="II/b">II/b - Pengatur Muda Tk.I</option>
-<option value="II/c">II/c - Pengatur</option>
-<option value="II/d">II/d - Pengatur Tk.I</option>
-<option value="III/a">III/a - Penata Muda</option>
-<option value="III/b">III/b - Penata Muda Tk.I</option>
-<option value="III/c">III/c - Penata</option>
-<option value="III/d">III/d - Penata Tk.I</option>
-<option value="IV/a">IV/a - Pembina</option>
-<option value="IV/b">IV/b - Pembina Tk.I</option>
-<option value="IV/c">IV/c - Pembina Utama Muda</option>
-<option value="IV/d">IV/d - Pembina Utama Madya</option>
-<option value="IV/e">IV/e - Pembina Utama</option>
-</select></div>
+<body class="bg-blue-50 min-h-screen p-4">
+<div class="max-w-3xl mx-auto">
+<div class="bg-gradient-to-r from-blue-600 to-sky-500 text-white rounded-2xl p-5 text-center shadow-lg">
+<h1 class="text-2xl font-bold">Aplikasi KGB</h1>
+<p class="text-sm opacity-90">Kenaikan Gaji Berkala</p>
+<p class="text-xs mt-1 bg-white/20 inline-block px-3 py-1 rounded-full">Provinsi Kalimantan Selatan</p>
 </div>
 
-<div class="row">
-<div><label>TMT KGB Terakhir</label><input type="date" id="tmt"></div>
-<div><label>Gaji Pokok Lama (Rp)</label><input type="number" id="gaji" placeholder="Contoh: 3500000"></div>
+<div class="bg-white rounded-2xl p-5 mt-4 shadow">
+<h2 class="font-bold text-blue-700 mb-3">📝 Form KGB</h2>
+<input id="nama" placeholder="Nama Lengkap" class="w-full border rounded-lg p-2.5 mb-2">
+<input id="nip" placeholder="NIP (18 digit)" class="w-full border rounded-lg p-2.5 mb-2">
+<div class="grid grid-cols-2 gap-2">
+<input id="tmt" type="date" class="border rounded-lg p-2.5">
+<input id="gaji" type="number" placeholder="Gaji Lama (Rp)" class="border rounded-lg p-2.5">
+</div>
+<select id="gol" class="w-full border rounded-lg p-2.5 mt-2">
+<option value="II/a">II/a</option><option value="II/b">II/b</option><option value="II/c">II/c</option><option value="II/d">II/d</option>
+<option value="III/a">III/a</option><option value="III/b">III/b</option><option value="III/c">III/c</option><option value="III/d">III/d</option>
+<option value="IV/a">IV/a</option><option value="IV/b">IV/b</option><option value="IV/c">IV/c</option><option value="IV/d">IV/d</option><option value="IV/e">IV/e</option>
+</select>
+<button onclick="hitung()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl mt-3">+ HITUNG & SIMPAN</button>
 </div>
 
-<label>Masa Kerja Golongan Saat KGB Berikutnya (Tahun)</label>
-<input type="number" id="mk" placeholder="Contoh: 10" value="10">
-
-<button onclick="hitung()">➕ HITUNG & SIMPAN</button>
-
-<div class="top">
-<button onclick="window.print()">🖨️ Print / Simpan PDF</button>
-<button onclick="hapusSemua()">🗑️ Hapus Semua</button>
+<div class="bg-white rounded-2xl p-5 mt-4 shadow">
+<h2 class="font-bold text-blue-700 mb-3">📋 Daftar KGB</h2>
+<div id="list" class="text-sm text-gray-500 text-center py-4">Belum ada data</div>
 </div>
-
-<table>
-<thead><tr><th>Nama / NIP</th><th>Golongan</th><th>TMT Terakhir</th><th>TMT Berikutnya</th><th>Gaji Lama</th><th>Estimasi Gaji Baru</th><th></th></tr></thead>
-<tbody id="list"></tbody>
-</table>
-<p style="font-size:12px;color:#64748b">* Gaji baru adalah estimasi. Kenaikan dihitung berdasarkan PP Gaji Pokok PNS. TMT berikutnya = TMT terakhir + 2 tahun. Data tersimpan otomatis di HP ini.</p>
 </div>
-
 <script>
 let data = JSON.parse(localStorage.getItem('kgb')||'[]');
-function rupiah(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
-function hitung(){
-  let nama=document.getElementById('nama').value;
-  let nip=document.getElementById('nip').value;
-  let gol=document.getElementById('gol').value;
-  let tmt=document.getElementById('tmt').value;
-  let gaji=Number(document.getElementById('gaji').value);
-  if(!nama||!tmt||!gaji){alert('Lengkapi Nama, TMT, dan Gaji dulu ngab!');return}
-  let d=new Date(tmt); d.setFullYear(d.getFullYear()+2);
-  let tmtBaru=d.toISOString().slice(0,10);
-  // Estimasi kenaikan per 2 tahun, rata-rata 5-7%
-  let gajiBaru=Math.round(gaji*1.06/1000)*1000;
-  data.push({nama,nip,gol,tmt,tmtBaru,gaji,gajiBaru});
-  localStorage.setItem('kgb',JSON.stringify(data));
-  tampil();
-  document.getElementById('nama').value='';document.getElementById('nip').value='';document.getElementById('gaji').value='';
-  alert('Berhasil disimpan! TMT Berikutnya: '+tmtBaru);
-}
 function tampil(){
-  let h='';
-  data.forEach((x,i)=>{
-    h+=`<tr><td><b>${x.nama}</b><br>${x.nip}</td><td>${x.gol}</td><td>${x.tmt}</td><td><b>${x.tmtBaru}</b></td><td>${rupiah(x.gaji)}</td><td><b>${rupiah(x.gajiBaru)}</b></td><td><button class="hapus" onclick="hapus(${i})">Hapus</button></td></tr>`
-  });
-  document.getElementById('list').innerHTML=h||'<tr><td colspan="7" style="text-align:center">Belum ada data. Silakan input di atas.</td></tr>';
+let el=document.getElementById('list');
+if(data.length==0){el.innerHTML='Belum ada data';return;}
+el.innerHTML=data.map((d,i)=>{
+let tmt=new Date(d.tmt); tmt.setFullYear(tmt.getFullYear()+2);
+let tmtStr=tmt.toISOString().slice(0,10);
+let gajiBaru=Math.round(d.gaji*1.08);
+return `<div class="border rounded-xl p-3 mb-2 text-left"><b>${d.nama}</b> - ${d.nip}<br>Gol: ${d.gol} | TMT Lama: ${d.tmt} | TMT Berikutnya: ${tmtStr}<br>Gaji Lama: Rp ${Number(d.gaji).toLocaleString('id-ID')} → Gaji Baru: <b class="text-blue-600">Rp ${gajiBaru.toLocaleString('id-ID')}</b><br><button onclick="hapus(${i})" class="text-red-500 text-xs mt-1">Hapus</button></div>`
+}).join('');
 }
-function hapus(i){if(confirm('Hapus data ini?')){data.splice(i,1);localStorage.setItem('kgb',JSON.stringify(data));tampil()}}
-function hapusSemua(){if(confirm('Hapus semua data?')){data=[];localStorage.removeItem('kgb');tampil()}}
+function hitung(){
+let nama=document.getElementById('nama').value;
+let nip=document.getElementById('nip').value;
+let tmt=document.getElementById('tmt').value;
+let gaji=document.getElementById('gaji').value;
+let gol=document.getElementById('gol').value;
+if(!nama||!nip||!tmt||!gaji){alert('Lengkapi dulu ngab!');return;}
+data.push({nama,nip,tmt,gaji,gol});
+localStorage.setItem('kgb',JSON.stringify(data));
+tampil(); alert('Berhasil disimpan!');
+}
+function hapus(i){data.splice(i,1);localStorage.setItem('kgb',JSON.stringify(data));tampil();}
 tampil();
 </script>
 </body>
