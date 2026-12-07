@@ -53,7 +53,7 @@
 
     .surat {
       font-family: 'Times New Roman', serif;
-      font-size: 23px;
+      font-size: 13px;
       line-height: 1.32;
       color: #000000;
     }
@@ -1331,7 +1331,7 @@
         <div style="display:flex; align-items:center">
           <img
             src="https://bkd.kalselprov.go.id/uploads/settings/1779675170_55fb4b4c7d7e8f25cb29.png"
-            style="width:120px"
+            style="width:60px"
             alt="Logo"
           >
           <div style="flex:1; text-align:center; line-height:1.2; margin-left:8px">
@@ -1368,24 +1368,24 @@
             <p>u.p. ${d.up || 'Kepala Bidang Perbendaharaan,'}</p>
             <p>Akuntansi dan Pelaporan Keuangan Daerah</p>
             <p style="margin-top:2px">di –</p>
-            <p>BANJARBARU.</p>
+            <p style="padding-left: 35px;">BANJARBARU.</p>
           </div>
         </div>
 		</br>
-        <div style="margin-left: 65px;">
+        <div style="margin-left: 35px;">
         <p class="isi" style="margin-top:8px">
           Dengan ini diberitahukan, bahwa berhubung dengan telah dipenuhinya masa kerja dan syarat lainnya kepada :
         </p>
 
         <table class="data" style="width:100%; margin-top:4px">
-          <tr><td style="width:26px">1.</td><td style="width:235px">Nama dan tanggal lahir</td><td>: &nbsp;${d.nama} (${tglIndo(d.tglLahir)})</td></tr>
+          <tr><td style="width:26px">1.</td><td style="width:235px">Nama dan tanggal lahir</td><td>: &nbsp;${d.nama}<br>&nbsp;&nbsp;&nbsp;(${tglIndo(d.tglLahir)})</td></tr>
           <tr><td>2.</td><td>N I P</td><td>: &nbsp;${d.nip}</td></tr>
           <tr><td>3.</td><td>Pangkat (Gol. ruang) / Jabatan</td><td>: &nbsp;${d.pangkat} (${d.gol}) / ${d.jabatan || ''}</td></tr>
           <tr><td>4.</td><td>Kantor / Tempat</td><td>: &nbsp;${d.unit || ''}</td></tr>
           <tr><td>5.</td><td>Gaji pokok lama</td><td>: &nbsp;${rpLama(d.gajiLama)}</td></tr>
         </table>
 
-        <p style="margin:3px 0 2px">(atas dasar surat / Keputusan terakhir tentang gaji/pangkat yang ditetapkan)</p>
+        <p style="margin:3px 0 2px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(atas dasar surat / Keputusan terakhir tentang gaji/pangkat yang ditetapkan)</p>
 
         <table class="data" style="width:100%">
           <tr><td style="width:26px">a.</td><td style="width:235px">Oleh Pejabat</td><td>: &nbsp;${d.pejabatLama || 'Gubernur Kalimantan Selatan'}</td></tr>
@@ -1394,7 +1394,7 @@
           <tr><td>d.</td><td>Masa Kerja Golongan</td><td>: &nbsp;${d.masaLama} tahun 00 bulan</td></tr>
         </table>
 
-        <p style="margin-top:6px">Diberikan kenaikan gaji berkala hingga memperoleh :</p>
+        <p style="margin-top:6px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Diberikan kenaikan gaji berkala hingga memperoleh :</p>
 
         <table class="data" style="width:100%; margin-top:3px">
           <tr><td style="width:26px">6.</td><td style="width:235px">Gaji Pokok Baru</td><td>: &nbsp;${rpBaru(d.gajiBaru)}</td></tr>
@@ -1412,7 +1412,7 @@
           <div style="width:50%"></div>
           <div style="width:50%; padding-left:40px; text-align:left">
             <p>a.n. GUBERNUR KALIMANTAN SELATAN</p>
-            <p>${p.jabatan}</p></br>
+            <p>${p.jabatan}</p>
             <div style="height:26px"></div>
             <p style="font-weight:bold">${d.namaPejabat || p.nama}</p>
             <p>${d.pangkatPejabat || p.pangkat}</p>
