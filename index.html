@@ -1,349 +1,2030 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KGB V18.2 - Backup & Restore</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/docx@9.1.0/build/index.js"></script>
-<style>
-@page{size:A4 landscape;margin:12mm 12mm 10mm 12mm}
-@media print{ .no-print{display:none!important} body{background:white!important;padding:0!important} .surat{box-shadow:none!important;margin:0!important;width:100%!important;padding:0!important;font-size:12.5px!important;line-height:1.32!important} .dark .surat{background:white!important;color:#000!important} #lockScreen{display:none!important} }
-.surat{font-family:'Times New Roman',serif;font-size:13px;line-height:1.38;color:#000}
-.surat p.isi{text-align:justify;text-indent:35px}
-.surat table.data td{vertical-align:top;padding:0.5px 0}
-label{font-size:12px;font-weight:700;color:#334155}
-input,select{font-size:14px}
-input:focus,select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 2px #bfdbfe}
-.auto{background:#eff6ff!important;font-weight:700;color:#1e40af}
-::placeholder{color:#94a3b8}
-.dark body{background:#0f172a!important}
-.dark .bg-white{background:#1e293b!important}
-.dark .bg-slate-50{background:#0f172a!important}
-.dark .bg-blue-50{background:#1e3a5f!important}
-.dark .bg-amber-50{background:#422006!important}
-.dark .bg-green-50{background:#14532d!important}
-.dark .bg-red-50{background:#450a0a!important}
-.dark .bg-amber-100{background:#78350f!important}
-.dark .bg-blue-100{background:#1e40af!important}
-.dark .bg-green-100{background:#166534!important}
-.dark .bg-red-100{background:#7f1d1d!important}
-.dark .bg-purple-100{background:#581c87!important}
-.dark .bg-orange-100{background:#7c2d12!important}
-.dark .bg-slate-100{background:#334155!important}
-.dark h1,.dark h2,.dark h3,.dark p,.dark label,.dark span,.dark div{color:#e2e8f0!important}
-.dark .text-slate-800,.dark .text-slate-600,.dark .text-slate-500,.dark .text-slate-400{color:#cbd5e1!important}
-.dark .text-blue-700,.dark .text-blue-600{color:#93c5fd!important}
-.dark .text-red-600,.dark .text-red-700{color:#fca5a5!important}
-.dark .text-amber-700,.dark .text-amber-600{color:#fcd34d!important}
-.dark .text-green-700,.dark .text-green-600{color:#86efac!important}
-.dark input,.dark select{background:#0f172a!important;color:#f1f5f9!important;border-color:#334155!important}
-.dark input::placeholder{color:#64748b}
-.dark .border{border-color:#334155!important}
-.dark .shadow{box-shadow:0 4px 20px rgba(0,0,0,.5)!important}
-#lockScreen{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#0b3d91,#1e40af,#0ea5e9);display:flex;align-items:center;justify-content:center;padding:16px}
-.shake{animation:shake .4s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-#btnMata{transition:transform .2s}
-#btnMata:active{transform:scale(.9)}
-.kedip{animation:kedip .2s}
-@keyframes kedip{0%{transform:scaleY(1)}50%{transform:scaleY(.1)}100%{transform:scaleY(1)}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KGB V18.2 - Backup &amp; Restore</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/docx@9.1.0/build/index.js"></script>
+  <style>
+    @page {
+      size: 215mm 330mm;
+      margin: 8mm 10mm 8mm 10mm;
+	
+    }
+
+    @media print {
+      .no-print,
+      .toolbar {
+        display: none !important;
+      }
+
+      html,
+      body {
+        width: 215mm;
+        height: auto;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+
+      .surat,
+      .surat-wrap {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        font-size: 14pt !important;
+        line-height: 1.24 !important;
+        page-break-inside: avoid
+        break-inside: avoid;
+      }
+
+      .dark .surat {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      #lockScreen {
+        display: none !important;
+      }
+    }
+
+    .surat {
+      font-family: 'Times New Roman', serif;
+      font-size: 23px;
+      line-height: 1.32;
+      color: #000000;
+    }
+
+    .surat p {
+      margin: 0;
+	  font-size: 14pt !important;
+    }
+
+    .surat p.isi {
+      text-align: justify;
+      text-indent: 35px;
+    }
+
+    .surat table.data {
+      border-collapse: collapse;
+	 
+    }
+
+    .surat table.data td {
+      vertical-align: top;
+      padding: 0.5px 0;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    input,
+    select {
+      font-size: 14px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px #bfdbfe;
+    }
+
+    .auto {
+      background: #eff6ff !important;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    ::placeholder {
+      color: #94a3b8;
+    }
+
+    /* Dark Mode Overrides */
+    .dark body {
+      background: #0f172a !important;
+    }
+
+    .dark .bg-white {
+      background: #1e293b !important;
+    }
+
+    .dark .bg-slate-50 {
+      background: #0f172a !important;
+    }
+
+    .dark .bg-blue-50 {
+      background: #1e3a5f !important;
+    }
+
+    .dark .bg-amber-50 {
+      background: #422006 !important;
+    }
+
+    .dark .bg-green-50 {
+      background: #14532d !important;
+    }
+
+    .dark .bg-red-50 {
+      background: #450a0a !important;
+    }
+
+    .dark .bg-amber-100 {
+      background: #78350f !important;
+    }
+
+    .dark .bg-blue-100 {
+      background: #1e40af !important;
+    }
+
+    .dark .bg-green-100 {
+      background: #166534 !important;
+    }
+
+    .dark .bg-red-100 {
+      background: #7f1d1d !important;
+    }
+
+    .dark .bg-purple-100 {
+      background: #581c87 !important;
+    }
+
+    .dark .bg-orange-100 {
+      background: #7c2d12 !important;
+    }
+
+    .dark .bg-slate-100 {
+      background: #334155 !important;
+    }
+
+    .dark h1,
+    .dark h2,
+    .dark h3,
+    .dark p,
+    .dark label,
+    .dark span,
+    .dark div {
+      color: #e2e8f0 !important;
+    }
+
+    .dark .text-slate-800,
+    .dark .text-slate-600,
+    .dark .text-slate-500,
+    .dark .text-slate-400 {
+      color: #cbd5e1 !important;
+    }
+
+    .dark .text-blue-700,
+    .dark .text-blue-600 {
+      color: #93c5fd !important;
+    }
+
+    .dark .text-red-600,
+    .dark .text-red-700 {
+      color: #fca5a5 !important;
+    }
+
+    .dark .text-amber-700,
+    .dark .text-amber-600 {
+      color: #fcd34d !important;
+    }
+
+    .dark .text-green-700,
+    .dark .text-green-600 {
+      color: #86efac !important;
+    }
+
+    .dark input,
+    .dark select {
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+
+    .dark input::placeholder {
+      color: #64748b;
+    }
+
+    .dark .border {
+      border-color: #334155 !important;
+    }
+
+    .dark .shadow {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    /* Lock Screen & Animations */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #0b3d91, #1e40af, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    #btnMata {
+      transition: transform 0.2s;
+    }
+
+    #btnMata:active {
+      transform: scale(0.9);
+    }
+
+    .kedip {
+      animation: kedip 0.2s;
+    }
+
+    @keyframes kedip {
+      0% { transform: scaleY(1); }
+      50% { transform: scaleY(0.1); }
+      100% { transform: scaleY(1); }
+    }
+  </style>
 </head>
 <body class="bg-[#eef2f7] p-3 pb-10">
-<div id="lockScreen">
-<div class="bg-white rounded-3xl shadow-2xl p-6 w-full max-w-sm text-center">
-<div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-3xl mx-auto">🏛️</div>
-<h1 class="font-extrabold text-xl mt-3 text-slate-800">Sistem KGB - BKD Kalsel</h1>
-<p class="text-xs text-slate-500 mt-1">Aplikasi Terkunci 🔒<br>Khusus Petugas Kepegawaian</p>
-<div class="mt-5 text-left"><label class="text-xs">🔑 Masukkan Password</label>
-<div class="flex gap-2 mt-1"><input id="inputPass" type="password" placeholder="Password..." class="flex-1 border rounded-xl p-3 font-bold tracking-widest" onkeydown="if(event.key==='Enter') cekPassword()"><button onclick="toggleLihatPass()" id="btnMata" class="bg-slate-100 px-3 rounded-xl text-2xl">🙈</button></div>
-<p id="pesanPass" class="text-xs font-bold mt-2 text-red-500 hidden">❌ Password salah ngab! Coba lagi.</p>
-<p class="text-[11px] text-slate-400 mt-2">💡 Matanya lagi merem 🙈, klik buat ngintip 👁️</p>
-</div>
-<button onclick="cekPassword()" class="w-full bg-blue-600 text-white font-extrabold py-3.5 rounded-xl mt-4 shadow">🔓 Buka Aplikasi</button>
-<p class="text-[11px] text-slate-400 mt-3">Jika 3x salah, tunggu 30 detik. • Data aman di perangkat ini.</p>
-</div>
-</div>
-<div class="max-w-4xl mx-auto" id="mainApp">
-<div class="no-print bg-white rounded-2xl shadow overflow-hidden">
-<div class="bg-gradient-to-r from-[#0b3d91] via-blue-700 to-sky-500 text-white p-6 flex items-center gap-4">
-<div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-2xl shrink-0">🏛️</div>
-<div><p class="text-[11px] tracking-widest opacity-80">PEMERINTAH PROVINSI KALIMANTAN SELATAN</p>
-<h1 class="text-xl md:text-2xl font-extrabold leading-tight">Sistem Kenaikan Gaji Berkala</h1>
-<p class="text-xs opacity-90">Badan Kepegawaian Daerah • V18.2 - Backup & Restore 💾</p></div>
-<div class="ml-auto flex flex-col items-end gap-2 shrink-0">
-<div class="flex gap-1"><button onclick="toggleDark()" id="btnDark" class="bg-white/20 hover:bg-white/30 text-white text-xs px-3 py-2 rounded-full font-bold border border-white/30">🌙 Dark</button><button onclick="kunciAplikasi()" class="bg-red-500 text-white text-xs px-3 py-2 rounded-full font-bold">🔒 Kunci</button></div>
-<p class="text-[11px] opacity-80 hidden md:block">Total: <b id="totalHeader">0</b> • <span id="statusKunci">🔓 Terbuka</span></p>
-</div>
-</div>
-<div class="flex gap-2 p-3 bg-slate-50 text-[12px] font-bold text-slate-600 flex-wrap"><span class="bg-green-100 text-green-700 border border-green-300 px-3 py-1 rounded-full">🔒 Mode Aman Aktif</span><span class="px-3 py-1">🚨 Pengingat KGB</span><span class="px-3 py-1">🖨️ Cetak Rekap</span><span class="px-3 py-1">📄 DOCX</span><span class="px-3 py-1">💾 Backup</span></div>
-</div>
-<div class="no-print bg-white rounded-2xl p-5 mt-4 shadow">
-<div class="flex items-center justify-between mb-3"><h2 class="font-extrabold text-slate-800 text-lg">🚨 Dashboard Pengingat KGB - Biar Gak Kelewat!</h2><span id="tglHariIni" class="text-xs bg-slate-100 px-3 py-1 rounded-full font-bold"></span></div>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-<div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center"><p class="text-2xl font-extrabold text-blue-700" id="statTotal">0</p><p class="text-[11px] font-bold text-blue-600">Total Pegawai</p></div>
-<div class="bg-red-50 border border-red-200 rounded-xl p-3 text-center"><p class="text-2xl font-extrabold text-red-600" id="statTerlewat">0</p><p class="text-[11px] font-bold text-red-600">🔴 TERLEWAT! Buruan!</p></div>
-<div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center"><p class="text-2xl font-extrabold text-amber-600" id="statSegera">0</p><p class="text-[11px] font-bold text-amber-600">🟡 ≤ 3 Bulan Lagi</p></div>
-<div class="bg-green-50 border border-green-200 rounded-xl p-3 text-center"><p class="text-2xl font-extrabold text-green-600" id="statAman">0</p><p class="text-[11px] font-bold text-green-600">🟢 Masih Aman</p></div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-4">
-<select id="filterTahun" onchange="tampilRiwayat()" class="border rounded-xl p-3 font-bold bg-blue-50"><option value="">📅 Semua Tahun KGB</option></select>
-<select id="filterStatus" onchange="tampilRiwayat()" class="border rounded-xl p-3 font-bold"><option value="">📊 Semua Status</option><option value="TERLEWAT">🔴 Terlewat Saja</option><option value="SEGERA">🟡 Segera (≤ 3 Bln)</option><option value="AMAN">🟢 Aman Saja</option></select>
-<button onclick="filterCepat('SEGERA')" class="bg-amber-400 font-bold py-3 rounded-xl text-sm">⏰ Lihat Yang Mau KGB 3 Bln Lagi</button>
-</div>
-<div class="flex gap-2 mt-2 flex-wrap">
-<button onclick="filterTahunCepat('2026')" class="bg-slate-100 text-xs px-3 py-1.5 rounded-full font-bold">KGB 2026</button>
-<button onclick="filterTahunCepat('2027')" class="bg-blue-100 text-blue-700 text-xs px-3 py-1.5 rounded-full font-bold">KGB 2027</button>
-<button onclick="filterTahunCepat('2028')" class="bg-purple-100 text-purple-700 text-xs px-3 py-1.5 rounded-full font-bold">KGB 2028</button>
-<button onclick="filterTahunCepat('2029')" class="bg-green-100 text-green-700 text-xs px-3 py-1.5 rounded-full font-bold">KGB 2029</button>
-<button onclick="filterTahunCepat('2030')" class="bg-orange-100 text-orange-700 text-xs px-3 py-1.5 rounded-full font-bold">KGB 2030</button>
-<button onclick="resetFilterDashboard()" class="bg-red-100 text-red-600 text-xs px-3 py-1.5 rounded-full font-bold">❌ Reset Filter</button>
-</div>
-<div class="mt-4 bg-slate-900 rounded-2xl p-4 flex flex-col md:flex-row items-center gap-3">
-<div class="flex-1 text-left"><p class="text-white font-extrabold text-sm">🖨️ Cetak Rekap KGB Per Tahun</p><p class="text-white/70 text-xs">Pilih tahun dulu di atas, terus klik cetak. Langsung jadi laporan rapi buat atasan.</p></div>
-<button onclick="cetakRekapTahun()" class="bg-white text-slate-900 font-extrabold px-5 py-3 rounded-xl text-sm w-full md:w-auto">🖨️ Cetak Rekap Tahun Ini</button>
-<button onclick="cetakRekapTahun(true)" class="bg-green-500 text-white font-extrabold px-5 py-3 rounded-xl text-sm w-full md:w-auto">📄 Rekap Semua Tahun</button>
-</div>
-<p id="infoFilter" class="text-xs text-slate-500 mt-2 font-bold">💡 Tips: Klik KGB 2027 buat liat siapa aja yang KGB tahun depan. Klik ⏰ buat liat yang mepet.</p>
-</div>
-<div class="no-print bg-white rounded-2xl p-5 md:p-6 mt-4 shadow">
-<div class="flex items-center justify-between mb-4"><h2 class="font-extrabold text-slate-800 text-lg">📋 Form Pengajuan KGB</h2><button onclick="resetSemua()" class="text-xs bg-slate-100 px-3 py-1.5 rounded-full font-bold">🔄 Kosongkan Form</button></div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="md:col-span-2"><label>Nama Lengkap & Gelar</label><input id="nama" placeholder="Contoh: BAMBANG ANDRIYATNO WIBISONO, A.Md" class="w-full border rounded-xl p-3 mt-1"></div>
-<div><label>Tanggal Lahir</label><input id="tglLahir" type="date" class="w-full border rounded-xl p-3 mt-1"></div>
-<div><label>NIP</label><input id="nip" placeholder="18 digit" class="w-full border rounded-xl p-3 mt-1"></div>
-<div><label>Golongan Ruang</label><select id="gol" onchange="autoPangkat();autoHitung()" class="w-full border rounded-xl p-3 mt-1 bg-white"><option value="">-- Pilih Golongan --</option><option>I/a</option><option>I/b</option><option>I/c</option><option>I/d</option><option>II/a</option><option>II/b</option><option>II/c</option><option>II/d</option><option>III/a</option><option>III/b</option><option>III/c</option><option>III/d</option><option>IV/a</option><option>IV/b</option><option>IV/c</option><option>IV/d</option><option>IV/e</option></select></div>
-<div><label>Pangkat • Otomatis</label><input id="pangkat" readonly placeholder="Otomatis" class="w-full border rounded-xl p-3 mt-1 bg-blue-50"></div>
-<div class="md:col-span-2"><label>Jabatan</label><input id="jabatan" placeholder="Contoh: Pranata Komputer Penyelia" class="w-full border rounded-xl p-3 mt-1"></div>
-<div class="md:col-span-2"><label>Kantor / Tempat</label><input id="unit" placeholder="Contoh: Badan Kepegawaian Daerah" class="w-full border rounded-xl p-3 mt-1"></div>
-<div><label>Gaji Pokok Lama (Rp)</label><input id="gajiLama" type="number" placeholder="Contoh: 3375300" class="w-full border rounded-xl p-3 mt-1"></div>
-<div><label>Masa Kerja Golongan Lama (Tahun)</label><input id="masaLama" type="number" placeholder="Contoh: 12" class="w-full border rounded-xl p-3 mt-1" oninput="autoHitung()"></div>
-<div class="md:col-span-2"><label>Tanggal Mulai Berlakunya Gaji Lama</label><input id="tmtLama" type="date" class="w-full border rounded-xl p-3 mt-1" onchange="autoHitung()"></div>
-<div><label>Oleh Pejabat (Surat Lama)</label><input id="pejabatLama" placeholder="Gubernur Kalimantan Selatan" class="w-full border rounded-xl p-3 mt-1"></div>
-<div><label>📅 Tanggal Surat Lama</label><input id="tglSuratLama" type="date" class="w-full border rounded-xl p-3 mt-1"></div>
-<div><label>🔢 Nomor Surat Lama</label><input id="noSuratLama" placeholder="Contoh: 800.1.11.13/178/BKD/2023" class="w-full border rounded-xl p-3 mt-1"></div>
-<div class="md:col-span-2"><label>Surat Ditujukan Kepada</label><input id="kepada" placeholder="Kepala Badan Pengelolaan Keuangan dan Aset Daerah Provinsi Kalsel." class="w-full border rounded-xl p-3 mt-1"></div>
-<div class="md:col-span-2"><label>u.p.</label><input id="up" placeholder="Kepala Bidang Perbendaharaan, Akuntansi dan Pelaporan Keuangan Daerah" class="w-full border rounded-xl p-3 mt-1"></div>
-<div><label>Nomor Surat Baru</label><input id="noSurat" placeholder="Contoh: 800.1.11.13/41/BKD/2025" class="w-full border rounded-xl p-3 mt-1"></div>
-<div><label>Tanggal Surat Baru</label><input id="tglSurat" type="date" class="w-full border rounded-xl p-3 mt-1"></div>
-<div><label>Sifat Surat</label><select id="sifat" class="w-full border rounded-xl p-3 mt-1"><option>Biasa</option><option>Segera</option><option>Sangat Segera</option><option>Rahasia</option></select></div>
-<div><label>Lampiran</label><input id="lampiran" placeholder="-" class="w-full border rounded-xl p-3 mt-1"></div>
-</div>
-<div class="mt-5 bg-amber-50 border border-amber-200 rounded-2xl p-4">
-<div class="flex items-center gap-2 mb-3"><span class="bg-amber-500 text-white text-xs px-2 py-1 rounded-full font-bold">✍️ TTD</span><h3 class="font-extrabold text-slate-800 text-sm">Pejabat Penandatangan</h3></div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="md:col-span-2"><label>📌 Pilih Pejabat TTD</label><select id="pejabatTTD" onchange="autoTTD()" class="w-full border rounded-xl p-3 mt-1 bg-white font-bold"><option value="">-- Pilih Pejabat --</option><option value="KABKD">1. KEPALA BADAN KEPEGAWAIAN DAERAH - NORYADI, SE, M.Si</option><option value="SEKDA">2. SEKRETARIS DAERAH PROV. KALSEL - MUHAMMAD SYARIFUDDIN, M.Pd</option></select></div>
-<div><label>Nama Pejabat TTD • Otomatis</label><input id="namaPejabat" readonly placeholder="Otomatis" class="w-full border rounded-xl p-3 mt-1 bg-blue-50 font-bold"></div>
-<div><label>NIP Pejabat TTD • Otomatis</label><input id="nipPejabat" readonly placeholder="Otomatis" class="w-full border rounded-xl p-3 mt-1 bg-blue-50 font-bold"></div>
-<div class="md:col-span-2"><label>Pangkat Pejabat TTD</label><input id="pangkatPejabat" readonly placeholder="Otomatis" class="w-full border rounded-xl p-3 mt-1 bg-blue-50"></div>
-</div>
-<p id="infoTTD" class="text-xs text-amber-700 mt-2 font-bold">ℹ️ Default: Kepala BKD - NORYADI, SE, M.Si - Pembina Tk.I</p>
-</div>
-<div class="mt-5 bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-200 rounded-2xl p-4">
-<div class="flex items-center gap-2 mb-3"><span class="bg-blue-600 text-white text-xs px-2 py-1 rounded-full font-bold">OTOMATIS</span><h3 class="font-extrabold text-slate-800 text-sm">Hasil Perhitungan - PP 5/2024</h3></div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div><label>Gaji Pokok Baru • Otomatis</label><input id="gajiBaru" readonly placeholder="—" class="w-full border rounded-xl p-3 mt-1 auto"></div>
-<div><label>Masa Kerja Baru • Otomatis +2 Th</label><input id="masaBaru" readonly placeholder="—" class="w-full border rounded-xl p-3 mt-1 auto"></div>
-<div><label>Dalam Golongan</label><select id="dalamGol" class="w-full border rounded-xl p-3 mt-1 bg-amber-50 font-bold"><option value="">-- Pilih Golongan --</option><option>I/a</option><option>I/b</option><option>I/c</option><option>I/d</option><option>II/a</option><option>II/b</option><option>II/c</option><option>II/d</option><option>III/a</option><option>III/b</option><option>III/c</option><option>III/d</option><option>IV/a</option><option>IV/b</option><option>IV/c</option><option>IV/d</option><option>IV/e</option></select></div>
-<div><label>Terhitung Mulai Tanggal • Otomatis +2 Th</label><input id="tmtBaru" readonly type="date" class="w-full border rounded-xl p-3 mt-1 auto"></div>
-</div>
-<p id="infoHitung" class="text-xs text-blue-700 mt-3 font-bold bg-white border border-blue-100 rounded-lg p-2.5">ℹ️ Isi Golongan, Masa Kerja Lama & TMT Lama untuk hitung otomatis.</p>
-</div>
-<div class="flex flex-col md:flex-row gap-2 mt-5">
-<button onclick="buatSurat()" class="flex-1 bg-blue-600 text-white font-bold py-3.5 rounded-xl shadow">👁️ Buat & Simpan</button>
-<button onclick="downloadDocx()" class="flex-1 bg-green-600 text-white font-bold py-3.5 rounded-xl shadow">📄 Download DOCX</button>
-<button onclick="window.print()" class="bg-slate-800 text-white px-6 py-3.5 rounded-xl font-bold">🖨️ PDF</button>
-</div>
-</div>
-<div id="hasil" class="bg-white rounded-2xl p-6 mt-4 shadow surat hidden"></div>
-<div class="no-print bg-white rounded-2xl p-5 md:p-6 mt-4 shadow">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-3"><h2 class="font-extrabold text-slate-800 text-lg">📚 Riwayat & Daftar KGB</h2><div class="flex gap-2 flex-wrap"><span class="bg-blue-100 text-blue-700 text-xs px-3 py-1.5 rounded-full font-bold">Total: <span id="totalRiwayat">0</span></span><button onclick="downloadCSV()" class="bg-green-600 text-white text-xs px-3 py-1.5 rounded-full font-bold">⬇️ Excel</button><button onclick="hapusSemua()" class="bg-red-100 text-red-600 text-xs px-3 py-1.5 rounded-full font-bold">🗑️ Hapus Semua</button></div></div>
-<div class="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-3 flex flex-col md:flex-row gap-2 items-center">
-<div class="flex-1 text-left"><p class="font-extrabold text-sm text-blue-800">💾 Backup & Restore - Anti Data Hilang!</p><p class="text-xs text-blue-600">Data tersimpan di HP lu. Wajib backup tiap minggu! Kalau ganti HP / kehapus, tinggal Restore.</p></div>
-<button onclick="backupData()" class="bg-blue-600 text-white font-extrabold px-4 py-2.5 rounded-xl text-sm w-full md:w-auto">💾 Backup Sekarang</button>
-<button onclick="document.getElementById('fileRestore').click()" class="bg-amber-400 font-extrabold px-4 py-2.5 rounded-xl text-sm w-full md:w-auto">📥 Restore Data</button>
-<input type="file" id="fileRestore" accept=".json,.txt" class="hidden" onchange="restoreData(event)">
-</div>
-<div class="flex flex-col md:flex-row gap-2 mb-3"><input id="cariRiwayat" oninput="tampilRiwayat()" placeholder="🔍 Cari Nama / NIP..." class="flex-1 border rounded-xl p-2.5"><select id="filterGol" onchange="tampilRiwayat()" class="border rounded-xl p-2.5"><option value="">Semua Golongan</option><option>I/a</option><option>I/b</option><option>I/c</option><option>I/d</option><option>II/a</option><option>II/b</option><option>II/c</option><option>II/d</option><option>III/a</option><option>III/b</option><option>III/c</option><option>III/d</option><option>IV/a</option><option>IV/b</option><option>IV/c</option><option>IV/d</option><option>IV/e</option></select></div>
-<div id="listRiwayat"></div>
-</div>
-</div>
-<script>
-// ===== V18.2: KUNCI KEAMANAN =====
-const KODE_PASS=[66,107,100,50,48,50,55];
-function getPassAsli(){return String.fromCharCode(...KODE_PASS);}
-let gagal=0, terkunciSampai=0, timerAutoKunci;
-function cekPassword(){
-let now=Date.now();
-if(now<terkunciSampai){alert('Kebanyakan salah! Tunggu ' + Math.ceil((terkunciSampai-now)/1000) + ' detik lagi ngab.'); return;}
-let v=document.getElementById('inputPass').value;
-if(v===getPassAsli()){
-document.getElementById('lockScreen').style.display='none';
-document.getElementById('mainApp').style.display='block';
-sessionStorage.setItem('kgb_unlocked','1');
-document.getElementById('statusKunci').innerText='🔓 Terbuka';
-document.getElementById('pesanPass').classList.add('hidden');
-document.getElementById('inputPass').value='';
-resetTimerKunci();
-}else{
-gagal++;
-let el=document.getElementById('pesanPass'); el.classList.remove('hidden'); el.innerText='❌ Password salah! Percobaan ke-'+gagal+' / 3';
-let box=document.querySelector('#lockScreen > div'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
-if(gagal>=3){terkunciSampai=Date.now()+30000; gagal=0; el.innerText='⛔ Kebanyakan salah! Tunggu 30 detik.';}
-}
-}
-function toggleLihatPass(){
-let i=document.getElementById('inputPass');
-let mata=document.getElementById('btnMata');
-if(i.type==='password'){ i.type='text'; mata.innerText='👁️'; mata.classList.add('kedip'); setTimeout(()=>mata.classList.remove('kedip'),250); }
-else { i.type='password'; mata.innerText='🙈'; mata.classList.add('kedip'); setTimeout(()=>mata.classList.remove('kedip'),250); }
-}
-setInterval(()=>{
-let mata=document.getElementById('btnMata');
-let inp=document.getElementById('inputPass');
-if(!mata||!inp) return;
-if(document.getElementById('lockScreen').style.display==='none') return;
-if(inp.type==='password'){
-mata.classList.add('kedip');
-mata.innerText='😴';
-setTimeout(()=>{ if(document.getElementById('inputPass').type==='password'){ mata.innerText='🙈'; mata.classList.remove('kedip'); } }, 220);
-}
-}, 3000);
-function kunciAplikasi(){
-sessionStorage.removeItem('kgb_unlocked');
-document.getElementById('lockScreen').style.display='flex';
-document.getElementById('mainApp').style.display='none';
-document.getElementById('statusKunci').innerText='🔒 Terkunci';
-}
-function resetTimerKunci(){clearTimeout(timerAutoKunci); timerAutoKunci=setTimeout(()=>{if(sessionStorage.getItem('kgb_unlocked')==='1'){alert('⏰ 15 menit gak ada aktivitas, aplikasi dikunci otomatis demi keamanan.'); kunciAplikasi();}}, 15*60*1000);}
-['click','keydown','touchstart'].forEach(e=>document.addEventListener(e, ()=>{if(sessionStorage.getItem('kgb_unlocked')==='1') resetTimerKunci();}));
-if(sessionStorage.getItem('kgb_unlocked')==='1'){document.getElementById('lockScreen').style.display='none';} else {document.getElementById('lockScreen').style.display='flex'; document.getElementById('mainApp').style.display='none';}
-function toggleDark(){let isDark=document.documentElement.classList.toggle('dark');localStorage.setItem('kgb_dark', isDark?'1':'0');updateDarkBtn();}
-function updateDarkBtn(){let isDark=document.documentElement.classList.contains('dark');let b=document.getElementById('btnDark');if(b) b.innerText=isDark?'☀️ Light':'🌙 Dark';}
-if(localStorage.getItem('kgb_dark')==='1'){document.documentElement.classList.add('dark');}
-const pangkatMap={'I/a':'Juru Muda','I/b':'Juru Muda Tingkat I','I/c':'Juru','I/d':'Juru Tingkat I','II/a':'Pengatur Muda','II/b':'Pengatur Muda Tingkat I','II/c':'Pengatur','II/d':'Pengatur Tingkat I','III/a':'Penata Muda','III/b':'Penata Muda Tingkat I','III/c':'Penata','III/d':'Penata Tingkat I','IV/a':'Pembina','IV/b':'Pembina Tingkat I','IV/c':'Pembina Utama Muda','IV/d':'Pembina Utama Madya','IV/e':'Pembina Utama'};
-const pejabatData={'KABKD':{nama:'NORYADI, SE, M.Si',nip:'197301271998031002',pangkat:'Pembina Tk.I',jabatan:'Kepala Badan Kepegawaian Daerah,'},'SEKDA':{nama:'MUHAMMAD SYARIFUDDIN, M.Pd',nip:'196710301994121003',pangkat:'Pembina Utama',jabatan:'Sekretaris Daerah,'}};
-const tabel={'I/a':[1685700,1738800,1793500,1850000,1908300,1968400,2030400,2094300,2160300,2228300,2298500,2370900,2445500,2522600,2600000,2680000,2780000],'I/b':[1770000,1820000,1880000,1940000,2000000,2060000,2120000,2190000,2260000,2330000,2400000,2470000,2550000,2630000,2670700,2750000,2830000],'I/c':[1907900,1973800,2042000,2112400,2185200,2260500,2338300,2418900,2502300,2588600,2677900,2770300,2865800,2964100,3066100,3171600,3280900],'I/d':[1986600,2055300,2126300,2199800,2275600,2354100,2435200,2519100,2606100,2696200,2789300,2885500,2985100,3088100,3194700,3305000,3418900],'II/a':[2184000,2252400,2323000,2396000,2471000,2548000,2628000,2710000,2795000,2882000,2972000,3065000,3161000,3260000,3361000,3467000,3576000],'II/b':[2270000,2340000,2410000,2490000,2560000,2640000,2720000,2810000,2900000,2990000,3080000,3180000,3280000,3380000,3490000,3600000,3710000],'II/c':[2321900,2402000,2484900,2570400,2658900,2750300,2844800,2942900,3044200,3149000,3257400,3369300,3485200,3604800,3728600,3856900,3989900],'II/d':[2430800,2514600,2601000,2690300,2783200,2878900,2978000,3080800,3187100,3296800,3410600,3528200,3649800,3775600,3906000,4040600,4179700],'III/a':[2785700,2873500,2964000,3057300,3153600,3252900,3355400,3461100,3570100,3682500,3798500,3918100,4041500,4168800,4300100,4435500,4575200],'III/b':[2903600,2995000,3089300,3186600,3287000,3390500,3497300,3607500,3721100,3838300,3959200,4083900,4212600,4345100,4482000,4623200,4768800],'III/c':[3026400,3121700,3220000,3321400,3426000,3533900,3645200,3760100,3878500,4000600,4126600,4256600,4390700,4528900,4671600,4818700,4970500],'III/d':[3154400,3253700,3356200,3461900,3571000,3683400,3799400,3919100,4042500,4169900,4301200,4436700,4576400,4720500,4869200,5022500,5180700],'IV/a':[3287800,3391400,3498200,3608400,3722000,3839200,3960200,4084900,4213500,4346000,4483100,4624300,4770000,4920200,5075200,5235000,5399900],'IV/b':[3426900,3534800,3646200,3761000,3879500,4001600,4127700,4257700,4391800,4530100,4672800,4819900,4971600,5128300,5289800,5456400,5628300],'IV/c':[3571900,3684400,3800400,3920100,4043600,4170900,4302300,4437800,4577500,4721700,4870500,5023800,5182000,5345200,5513600,5687200,5866400],'IV/d':[3723000,3840200,3961200,4085900,4214600,4347300,4484300,4625500,4771200,4921700,5076400,5236300,5401200,5571400,5746800,5927800,6114500],'IV/e':[3880400,4002700,4128700,4258700,4393000,4531200,4673900,4821100,4973000,5129600,5291200,5457800,5629700,5807000,5989900,6178600,6373200]};
-function getData(){return JSON.parse(localStorage.getItem('kgb_v15')||'[]');}
-function saveData(l){localStorage.setItem('kgb_v15',JSON.stringify(l));}
-// ===== BARU: BACKUP & RESTORE 💾 =====
-function backupData(){
-let list=getData();
-if(!list.length){alert('Data masih kosong ngab, gak ada yang di-backup!');return;}
-let backup={app:'KGB-BKD-Kalsel',versi:'18.2',tanggalBackup:new Date().toISOString(),total:list.length,data:list};
-let blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
-let a=document.createElement('a');a.href=URL.createObjectURL(blob);
-let tgl=new Date().toISOString().slice(0,10);
-a.download='BACKUP-KGB-'+tgl+'-'+list.length+'-pegawai.json';a.click();
-alert('✅ Backup berhasil! '+list.length+' pegawai tersimpan.\n\nSimpan file-nya di Google Drive / WA ngab, biar aman!');
-}
-function restoreData(event){
-let file=event.target.files[0]; if(!file) return;
-let reader=new FileReader();
-reader.onload=function(e){
-try{
-let j=JSON.parse(e.target.result);
-let dataBaru = Array.isArray(j) ? j : (j.data || null);
-if(!dataBaru || !Array.isArray(dataBaru)) throw new Error('Format file salah');
-if(!dataBaru.length) throw new Error('File backup kosong');
-let lama=getData().length;
-let pilih=confirm('File backup ketemu! Isinya '+dataBaru.length+' pegawai.\nData lama di HP ini: '+lama+' pegawai.\n\nKlik OK = GABUNG (data lama + baru, yang dobel NIP di-skip)\nKlik Cancel = BATAL');
-if(!pilih) return;
-let gabung=[...getData()];
-let nambah=0, skip=0;
-dataBaru.forEach(d=>{ if(!gabung.some(x=>x.nip===d.nip && x.nip)){ gabung.push(d); nambah++; } else skip++; });
-saveData(gabung); tampilRiwayat();
-alert('✅ Restore berhasil ngab!\nNambah: '+nambah+' pegawai\nDi-skip (dobel): '+skip+'\nTotal sekarang: '+gabung.length+' pegawai');
-}catch(err){ alert('❌ Gagal restore ngab! File-nya bukan file backup KGB.\nPastiin lu pilih file yang namanya BACKUP-KGB-....json'); }
-event.target.value='';
-};
-reader.readAsText(file);
-}
-function hitungStatus(d){
-if(!d.tmtBaru) return {label:'-', kelas:'bg-slate-100 text-slate-600', kode:'AMAN', sisa:9999, teks:'-'};
-let today=new Date(); today.setHours(0,0,0,0);
-let tmt=new Date(d.tmtBaru); tmt.setHours(0,0,0,0);
-let diff=Math.ceil((tmt-today)/(1000*60*60*24));
-if(diff<0) return {label:'🔴 TERLEWAT '+Math.abs(diff)+' hari', kelas:'bg-red-100 text-red-700 border-red-300', kode:'TERLEWAT', sisa:diff, teks:'TERLEWAT'};
-if(diff<=90) return {label:'🟡 '+diff+' hari lagi', kelas:'bg-amber-100 text-amber-700 border-amber-300', kode:'SEGERA', sisa:diff, teks:'SEGERA'};
-return {label:'🟢 '+diff+' hari lagi', kelas:'bg-green-100 text-green-700 border-green-300', kode:'AMAN', sisa:diff, teks:'AMAN'};
-}
-function getTahunKGB(d){ if(!d.tmtBaru) return ''; return new Date(d.tmtBaru).getFullYear().toString(); }
-function updateDashboard(){
-let list=getData();let terlewat=0, segera=0, aman=0;
-list.forEach(d=>{let s=hitungStatus(d); if(s.kode==='TERLEWAT') terlewat++; else if(s.kode==='SEGERA') segera++; else aman++;});
-document.getElementById('statTotal').innerText=list.length;document.getElementById('statTerlewat').innerText=terlewat;document.getElementById('statSegera').innerText=segera;document.getElementById('statAman').innerText=aman;document.getElementById('totalHeader').innerText=list.length;
-let now=new Date(); let opts={day:'numeric',month:'long',year:'numeric'}; document.getElementById('tglHariIni').innerText='📅 Hari ini: '+now.toLocaleDateString('id-ID',opts);
-let tahunSet=new Set(list.map(d=>getTahunKGB(d)).filter(x=>x));let sel=document.getElementById('filterTahun'); let cur=sel.value;let base='<option value="">📅 Semua Tahun KGB</option>';let sorted=[...tahunSet].sort();sel.innerHTML=base+sorted.map(t=>'<option value="'+t+'">KGB Tahun '+t+' ('+list.filter(d=>getTahunKGB(d)===t).length+' orang)</option>').join('');['2026','2027','2028','2029','2030','2031'].forEach(t=>{ if(!tahunSet.has(t)) sel.innerHTML+='<option value="'+t+'">KGB Tahun '+t+' (0 orang)</option>'; });if(cur) sel.value=cur;
-}
-function cetakRekapTahun(semua=false){
-let list=getData();if(!list.length){alert('Data masih kosong ngab, input dulu!');return;}
-let tahun=document.getElementById('filterTahun').value;
-let judul='REKAP KENAIKAN GAJI BERKALA (KGB) - SEMUA TAHUN';let data=list;
-if(!semua){if(!tahun){let t=prompt('Mau cetak rekap tahun berapa ngab? Contoh: 2027','2027'); if(!t) return; tahun=t; document.getElementById('filterTahun').value=tahun; tampilRiwayat();}
-data=list.filter(d=>getTahunKGB(d)===tahun);judul='REKAP KENAIKAN GAJI BERKALA (KGB) TAHUN '+tahun;if(!data.length){alert('Belum ada yang KGB tahun '+tahun+' ngab!');return;}}
-data=[...data].sort((a,b)=> new Date(a.tmtBaru)-new Date(b.tmtBaru));
-let terlewat=data.filter(d=>hitungStatus(d).kode==='TERLEWAT').length;let segera=data.filter(d=>hitungStatus(d).kode==='SEGERA').length;let aman=data.filter(d=>hitungStatus(d).kode==='AMAN').length;
-let rows=data.map((d,i)=>{let s=hitungStatus(d);return '<tr><td style="text-align:center">'+(i+1)+'</td><td><b>'+(d.nama||'')+'</b><br><span style="font-size:9pt;color:#555">NIP. '+(d.nip||'')+'</span></td><td style="text-align:center">'+(d.pangkat||'')+'<br>('+ (d.gol||'')+')</td><td>'+(d.jabatan||'')+'<br><span style="font-size:9pt;color:#555">'+(d.unit||'')+'</span></td><td style="text-align:right">Rp. '+Number(d.gajiLama||0).toLocaleString('id-ID')+'</td><td style="text-align:right"><b>Rp. '+Number(d.gajiBaru||0).toLocaleString('id-ID')+'</b></td><td style="text-align:center">'+tglIndo(d.tmtBaru)+'<br><span style="font-size:9pt">Masa '+(d.masaBaru||'')+' Th</span></td><td style="text-align:center;font-weight:bold">'+s.teks+'</td></tr>';}).join('');
-let tglCetak=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-let html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+judul+'</title><style>body{font-family:"Times New Roman",serif;font-size:11pt;margin:12mm} h2,h3,p{margin:2px 0;text-align:center} table{width:100%;border-collapse:collapse;margin-top:12px} th,td{border:1px solid #000;padding:5px 6px;vertical-align:top;font-size:10.5pt} th{background:#e5e7eb} .kop{border-bottom:3px double #000;padding-bottom:6px;margin-bottom:8px} .info{display:flex;justify-content:space-between;font-size:10pt;margin-top:8px} .ttd{margin-top:22px;display:flex;justify-content:space-between} @media print{button{display:none}} </style></head><body><div class="kop"><h2>PEMERINTAH PROVINSI KALIMANTAN SELATAN</h2><h3>BADAN KEPEGAWAIAN DAERAH</h3><p>Jalan Panglima Antasari Nomor 5 Banjarbaru - Telp (0511) 4772059</p></div><h3 style="margin-top:10px">'+judul+'</h3><p>Periode: '+(semua?'Semua Tahun':('Tahun '+tahun))+' | Dicetak: '+tglCetak+'</p><div class="info"><span>Total: <b>'+data.length+' orang</b></span><span>Terlewat: <b>'+terlewat+'</b> | Segera: <b>'+segera+'</b> | Aman: <b>'+aman+'</b></span></div><table><thead><tr><th style="width:30px">No</th><th>Nama / NIP</th><th style="width:110px">Pangkat / Gol</th><th>Jabatan / Unit</th><th style="width:110px">Gaji Lama</th><th style="width:110px">Gaji Baru</th><th style="width:110px">TMT KGB</th><th style="width:75px">Status</th></tr></thead><tbody>'+rows+'</tbody></table><div class="ttd"><div><p>Mengetahui,</p><p>Kepala Badan Kepegawaian Daerah</p><br><br><br><p><b><u>NORYADI, SE, M.Si</u></b></p><p>Pembina Tk.I - NIP 197301271998031002</p></div><div style="text-align:left"><p>Banjarbaru, '+tglCetak+'</p><p>Petugas Kepegawaian,</p><br><br><br><p><b><u>________________________</u></b></p><p>NIP. __________________</p></div></div><br><button onclick="window.print()" style="padding:10px 20px;font-size:14px;font-weight:bold;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer">PRINT / SAVE PDF</button><script>window.onload=function(){window.print();}<\/script></body></html>';
-let w=window.open('','_blank'); w.document.write(html); w.document.close();
-}
-function filterCepat(status){document.getElementById('filterStatus').value=status; document.getElementById('filterTahun').value=''; tampilRiwayat();}
-function filterTahunCepat(th){document.getElementById('filterTahun').value=th; document.getElementById('filterStatus').value=''; tampilRiwayat(); document.getElementById('listRiwayat').scrollIntoView({behavior:'smooth'});}
-function resetFilterDashboard(){document.getElementById('filterTahun').value=''; document.getElementById('filterStatus').value=''; document.getElementById('filterGol').value=''; document.getElementById('cariRiwayat').value=''; tampilRiwayat();}
-function autoTTD(){let k=document.getElementById('pejabatTTD').value;if(!k){document.getElementById('namaPejabat').value='';document.getElementById('nipPejabat').value='';document.getElementById('pangkatPejabat').value='';return;}let p=pejabatData[k];document.getElementById('namaPejabat').value=p.nama;document.getElementById('nipPejabat').value=p.nip;document.getElementById('pangkatPejabat').value=p.pangkat;document.getElementById('infoTTD').innerText='✅ Terpilih: '+p.jabatan+' '+p.nama+' - NIP '+p.nip+' - '+p.pangkat;}
-function autoPangkat(){let g=document.getElementById('gol').value;document.getElementById('pangkat').value=g?pangkatMap[g]:'';if(g) document.getElementById('dalamGol').value=g;}
-function autoHitung(){let g=document.getElementById('gol').value;let masaLama=document.getElementById('masaLama').value;if(!g||masaLama==='') return;let masaBaru=parseInt(masaLama)+2;document.getElementById('masaBaru').value=masaBaru;let gaji=tabel[g]?tabel[g][masaBaru/2]:'';if(gaji) document.getElementById('gajiBaru').value=gaji;let tmtLama=document.getElementById('tmtLama').value;if(tmtLama){let d=new Date(tmtLama);d.setFullYear(d.getFullYear()+2);document.getElementById('tmtBaru').value=d.toISOString().slice(0,10);}document.getElementById('infoHitung').innerText='✅ Gol '+g+' • Masa '+masaLama+' → '+masaBaru+' • Gaji Baru Rp '+(gaji?gaji.toLocaleString('id-ID'):'-');}
-function resetSemua(){['nama','tglLahir','nip','gol','pangkat','jabatan','unit','gajiLama','masaLama','tmtLama','pejabatLama','tglSuratLama','noSuratLama','kepada','up','noSurat','tglSurat','sifat','lampiran','pejabatTTD','namaPejabat','nipPejabat','pangkatPejabat','gajiBaru','masaBaru','dalamGol','tmtBaru'].forEach(id=>{let e=document.getElementById(id);if(e) e.value='';});document.getElementById('hasil').classList.add('hidden');}
-function rpLama(n){return 'Rp. '+Number(n||0).toLocaleString('id-ID')+',-';}
-function rpBaru(n){return 'Rp. '+Number(n||0).toLocaleString('id-ID');}
-function tglIndo(d){if(!d)return '';let t=new Date(d);let b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];return String(t.getDate()).padStart(2,'0')+' '+b[t.getMonth()]+' '+t.getFullYear();}
-function getFormData(){let v=id=>document.getElementById(id).value;return {nama:v('nama'),tglLahir:v('tglLahir'),nip:v('nip'),gol:v('gol'),pangkat:v('pangkat'),jabatan:v('jabatan'),unit:v('unit'),gajiLama:v('gajiLama'),masaLama:v('masaLama'),gajiBaru:v('gajiBaru'),masaBaru:v('masaBaru'),dalamGol:v('dalamGol'),tmtLama:v('tmtLama'),tmtBaru:v('tmtBaru'),pejabatLama:v('pejabatLama'),tglSuratLama:v('tglSuratLama'),noSuratLama:v('noSuratLama'),kepada:v('kepada'),up:v('up'),noSurat:v('noSurat'),tglSurat:v('tglSurat'),sifat:v('sifat'),lampiran:v('lampiran'),pejabatTTD:v('pejabatTTD'),namaPejabat:v('namaPejabat'),nipPejabat:v('nipPejabat'),pangkatPejabat:v('pangkatPejabat')};}
-function renderSurat(d){
-let p=pejabatData[d.pejabatTTD]||pejabatData['KABKD'];let h=document.getElementById('hasil');h.classList.remove('hidden');
-let tglNoLama=d.tglSuratLama? tglIndo(d.tglSuratLama)+' / '+(d.noSuratLama||'') : (d.noSuratLama||'-');
-h.innerHTML='<div style="display:flex; align-items:center"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Coat_of_arms_of_South_Kalimantan.svg/200px-Coat_of_arms_of_South_Kalimantan.svg.png" style="width:68px" alt="Logo"><div style="flex:1; text-align:center; line-height:1.25; margin-left:8px"><p style="font-weight:bold; font-size:15.5px">PEMERINTAH PROVINSI KALIMANTAN SELATAN</p><p style="font-weight:bold; font-size:14px">BADAN KEPEGAWAIAN DAERAH</p><p style="font-size:11.5px">Alamat Kantor : Jalan Panglima Antasari Nomor 5 Banjarbaru</p><p style="font-size:11.5px">Telp (0511) 4772059 Fax. (0511) 4774970</p><p style="font-size:11.5px">Website : bkd.kalselprov.go.id - E-mail : bkdprovinsikalsel@gmail.com</p></div><div style="width:68px"></div></div><div style="border-top:2.8px solid #000; margin-top:6px"></div><div style="border-top:0.8px solid #000; margin-top:1.5px"></div><p style="text-align:right; margin-top:8px">Banjarbaru, '+tglIndo(d.tglSurat)+'</p><div style="height:4px"></div><div style="display:flex"><div style="width:50%; margin-top:19.5px"><table class="data"><tr><td style="width:70px">Nomor</td><td>: '+(d.noSurat||'................')+'</td></tr><tr><td>Sifat</td><td>: '+(d.sifat||'Biasa')+'</td></tr><tr><td>Lampiran</td><td>: '+(d.lampiran||'-')+'</td></tr><tr><td>Hal</td><td>: Kenaikan Gaji Berkala PNS a.n :</td></tr><tr><td></td><td>&nbsp;&nbsp;&nbsp;('+(d.nama||'nama')+')</td></tr></table></div><div style="width:50%; padding-left:48px"><p>Kepada Yth.</p><p>'+(d.kepada||'Kepala Badan Pengelolaan Keuangan dan Aset Daerah Provinsi Kalsel.')+'</p><p>u.p. '+(d.up||'Kepala Bidang Perbendaharaan,')+'</p><p>Akuntansi dan Pelaporan Keuangan Daerah</p><p style="margin-top:3px">di –</p><p>BANJARBARU.</p></div></div><div style="height:6px"></div><p class="isi">Dengan ini diberitahukan, bahwa berhubung dengan telah dipenuhinya masa kerja dan syarat lainnya kepada :</p><div style="height:6px"></div><table class="data" style="width:100%"><tr><td style="width:26px">1.</td><td style="width:235px">Nama dan tanggal lahir</td><td>: &nbsp;'+d.nama+' ('+tglIndo(d.tglLahir)+')</td></tr><tr><td>2.</td><td>N I P</td><td>: &nbsp;'+d.nip+'</td></tr><tr><td>3.</td><td>Pangkat (Gol. ruang) / Jabatan</td><td>: &nbsp;'+d.pangkat+' ('+d.gol+') / '+(d.jabatan||'')+'</td></tr><tr><td>4.</td><td>Kantor / Tempat</td><td>: &nbsp;'+(d.unit||'')+'</td></tr><tr><td>5.</td><td>Gaji pokok lama</td><td>: &nbsp;'+rpLama(d.gajiLama)+'</td></tr></table><p style="margin:2px 0">(atas dasar surat / Keputusan terakhir tentang gaji/pangkat yang ditetapkan)</p><table class="data" style="width:100%"><tr><td style="width:26px">a.</td><td style="width:235px">Oleh Pejabat</td><td>: &nbsp;'+(d.pejabatLama||'Gubernur Kalimantan Selatan')+'</td></tr><tr><td>b.</td><td>Tanggal / Nomor</td><td>: &nbsp;'+tglNoLama+'</td></tr><tr><td>c.</td><td>Tanggal Mulai Berlakunya<br>Gaji Tersebut</td><td>: &nbsp;'+tglIndo(d.tmtLama)+'</td></tr><tr><td>d.</td><td>Masa Kerja Golongan</td><td>: &nbsp;'+d.masaLama+' tahun 00 bulan</td></tr></table><div style="height:6px"></div><p>Diberikan kenaikan gaji berkala hingga memperoleh :</p><div style="height:4px"></div><table class="data" style="width:100%"><tr><td style="width:26px">6.</td><td style="width:235px">Gaji Pokok Baru</td><td>: &nbsp;'+rpBaru(d.gajiBaru)+'</td></tr><tr><td>7.</td><td>Berdasarkan Masa Kerja</td><td>: &nbsp;'+d.masaBaru+' tahun 00 bulan</td></tr><tr><td>8.</td><td>Dalam Golongan</td><td>: &nbsp;'+(d.dalamGol||'')+'</td></tr><tr><td>9.</td><td>Terhitung Mulai Tanggal</td><td>: &nbsp;'+tglIndo(d.tmtBaru)+'</td></tr></table><div style="height:6px"></div><p class="isi">Diharapkan agar sesuai dengan Peraturan Pemerintah yang berlaku dan Keputusan Presiden berikutnya, maka sesuai Anggaran Pendapatan dan Belanja Daerah tahun yang bersangkutan, kepada pegawai tersebut dapat dibayarkan penghasilannya berdasarkan gaji pokoknya yang baru.</p><div style="height:8px"></div><div style="display:flex"><div style="width:50%"></div><div style="width:50%; padding-left:48px; text-align:left"><p>a.n. GUBERNUR KALIMANTAN SELATAN</p><p>'+p.jabatan+'</p><div style="height:38px"></div><p style="font-weight:bold">'+(d.namaPejabat||p.nama)+'</p><p>'+(d.pangkatPejabat||p.pangkat)+'</p><p>NIP '+(d.nipPejabat||p.nip)+'</p></div></div><div style="height:6px"></div><div style="font-size:12.5px"><p>TEMBUSAN Yth :</p><p>1. &nbsp; Kepala Badan Kepegawaian Daerah di Banjarbaru</p><p>2. &nbsp; Kepala Cabang PT. Taspen Banjarmasin di Banjarmasin</p><p>3. &nbsp; Bendaharawan Gaji PNS yang Bersangkutan</p><p>4. &nbsp; Sdr. '+d.nama+'</p></div>';
-window.scrollTo({top:h.offsetTop,behavior:'smooth'});
-}
-function buatSurat(){let d=getFormData();if(!d.nama||!d.nip||!d.gol){alert('Isi dulu Nama, NIP & Golongan ngab!');return;}if(!d.pejabatTTD){alert('Pilih dulu Pejabat TTD ngab!');return;}let list=getData();list.unshift(d);saveData(list);renderSurat(d);tampilRiwayat();}
-async function downloadDocx(){
-let d=getFormData();if(!d.nama||!d.nip||!d.gol){alert('Isi dulu Nama, NIP & Golongan ngab!');return;}if(!d.pejabatTTD){alert('Pilih dulu Pejabat TTD ngab!');return;}if(!d.gajiBaru){autoHitung(); d=getFormData();}
-let p=pejabatData[d.pejabatTTD]||pejabatData['KABKD'];let tglNoLama=d.tglSuratLama? tglIndo(d.tglSuratLama)+' / '+(d.noSuratLama||'') : (d.noSuratLama||'-');let fileName='KGB - '+(d.nama||'Surat');
-try{
-let lib=(typeof window!=='undefined'&&window.docx)?window.docx:(typeof docx!=='undefined'?docx:null);if(!lib) throw new Error('lib belum ke-load');
-const {Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, AlignmentType, BorderStyle, WidthType}=lib;const F='Times New Roman',SZ=24;const noB={style:BorderStyle.NONE,size:0,space:0,color:'FFFFFF'};const cellB={top:noB,left:noB,bottom:noB,right:noB};
-function P(text,opt={}){return new Paragraph({alignment:opt.align||AlignmentType.LEFT,spacing:{after:opt.after??60,before:0,line:276},indent:opt.indent,children:[new TextRun({text:text||'',font:F,size:opt.size||SZ,bold:opt.bold||false})]});}
-function row2(a,b,c){return new TableRow({children:[new TableCell({width:{size:6,type:WidthType.PERCENTAGE},borders:cellB,children:[P(a)]}),new TableCell({width:{size:38,type:WidthType.PERCENTAGE},borders:cellB,children:[P(b)]}),new TableCell({width:{size:56,type:WidthType.PERCENTAGE},borders:cellB,children:[P(c)]})]});}
-function rowKiriKanan(kiri,kanan){return new TableRow({children:[new TableCell({width:{size:50,type:WidthType.PERCENTAGE},borders:cellB,children:kiri}),new TableCell({width:{size:50,type:WidthType.PERCENTAGE},borders:cellB,children:kanan})]});}
-let doc=new Document({sections:[{properties:{page:{margin:{top:720,bottom:720,left:900,right:900}}},children:[P('PEMERINTAH PROVINSI KALIMANTAN SELATAN',{align:AlignmentType.CENTER,bold:true,size:28,after:0}),P('BADAN KEPEGAWAIAN DAERAH',{align:AlignmentType.CENTER,bold:true,size:26,after:0}),P('Alamat Kantor : Jalan Panglima Antasari Nomor 5 Banjarbaru',{align:AlignmentType.CENTER,size:22,after:0}),P('Telp (0511) 4772059  Fax. (0511) 4774970',{align:AlignmentType.CENTER,size:22,after:0}),P('Website : bkd.kalselprov.go.id - E-mail : bkdprovinsikalsel@gmail.com',{align:AlignmentType.CENTER,size:22,after:60}),P('________________________________________________________________________',{align:AlignmentType.CENTER,after:0,size:20}),P('________________________________________________________________________',{align:AlignmentType.CENTER,after:120,size:20}),P('Banjarbaru, '+tglIndo(d.tglSurat),{align:AlignmentType.RIGHT,after:120}),new Table({width:{size:100,type:WidthType.PERCENTAGE},borders:{top:noB,left:noB,bottom:noB,right:noB},rows:[rowKiriKanan([P('Nomor     : '+(d.noSurat||''),{after:0}),P('Sifat       : '+(d.sifat||'Biasa'),{after:0}),P('Lampiran : '+(d.lampiran||'-'),{after:0}),P('Hal         : Kenaikan Gaji Berkala PNS a.n :',{after:0}),P('               ('+d.nama+')',{after:0})],[P('Kepada Yth.',{after:0}),P(d.kepada||'',{after:0}),P('u.p. '+(d.up||''),{after:0}),P('Akuntansi dan Pelaporan Keuangan Daerah',{after:0}),P('di –',{after:0}),P('BANJARBARU.',{after:0})])]}),P('',{after:120}),P('Dengan ini diberitahukan, bahwa berhubung dengan telah dipenuhinya masa kerja dan syarat lainnya kepada :',{align:AlignmentType.JUSTIFY,indent:{firstLine:720},after:120}),new Table({width:{size:100,type:WidthType.PERCENTAGE},borders:{top:noB,left:noB,bottom:noB,right:noB},rows:[row2('1.','Nama dan tanggal lahir',':  '+d.nama+' ('+tglIndo(d.tglLahir)+')'),row2('2.','N I P',':  '+d.nip),row2('3.','Pangkat (Gol. ruang) / Jabatan',':  '+(d.pangkat||'')+' ('+(d.gol||'')+') / '+(d.jabatan||'')),row2('4.','Kantor / Tempat',':  '+(d.unit||'')),row2('5.','Gaji pokok lama',':  '+rpLama(d.gajiLama))]}),P('(atas dasar surat / Keputusan terakhir tentang gaji/pangkat yang ditetapkan)',{after:60}),new Table({width:{size:100,type:WidthType.PERCENTAGE},borders:{top:noB,left:noB,bottom:noB,right:noB},rows:[row2('a.','Oleh Pejabat',':  '+(d.pejabatLama||'Gubernur Kalimantan Selatan')),row2('b.','Tanggal / Nomor',':  '+tglNoLama),row2('c.','Tanggal Mulai Berlakunya Gaji Tersebut',':  '+tglIndo(d.tmtLama)),row2('d.','Masa Kerja Golongan',':  '+(d.masaLama||'')+' tahun 00 bulan')]}),P('',{after:60}),P('Diberikan kenaikan gaji berkala hingga memperoleh :',{after:60}),new Table({width:{size:100,type:WidthType.PERCENTAGE},borders:{top:noB,left:noB,bottom:noB,right:noB},rows:[row2('6.','Gaji Pokok Baru',':  '+rpBaru(d.gajiBaru)),row2('7.','Berdasarkan Masa Kerja',':  '+(d.masaBaru||'')+' tahun 00 bulan'),row2('8.','Dalam Golongan',':  '+(d.dalamGol||'')),row2('9.','Terhitung Mulai Tanggal',':  '+tglIndo(d.tmtBaru))]}),P('',{after:60}),P('Diharapkan agar sesuai dengan Peraturan Pemerintah yang berlaku dan Keputusan Presiden berikutnya, maka sesuai Anggaran Pendapatan dan Belanja Daerah tahun yang bersangkutan, kepada pegawai tersebut dapat dibayarkan penghasilannya berdasarkan gaji pokoknya yang baru.',{align:AlignmentType.JUSTIFY,indent:{firstLine:720},after:180}),new Table({width:{size:100,type:WidthType.PERCENTAGE},borders:{top:noB,left:noB,bottom:noB,right:noB},rows:[rowKiriKanan([P('',{after:0})],[P('a.n. GUBERNUR KALIMANTAN SELATAN',{after:0}),P(p.jabatan,{after:0}),P('',{after:600}),P(d.namaPejabat||p.nama,{bold:true,after:0}),P(d.pangkatPejabat||p.pangkat,{after:0}),P('NIP '+(d.nipPejabat||p.nip),{after:0})])]}),P('',{after:120}),P('TEMBUSAN Yth :',{after:0}),P('1.   Kepala Badan Kepegawaian Daerah di Banjarbaru',{after:0}),P('2.   Kepala Cabang PT. Taspen Banjarmasin di Banjarmasin',{after:0}),P('3.   Bendaharawan Gaji PNS yang Bersangkutan',{after:0}),P('4.   Sdr. '+d.nama,{after:0}),]}]});
-let blob=await Packer.toBlob(doc);let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fileName+'.docx';a.click();let list=getData();list.unshift(d);saveData(list);tampilRiwayat();return;
-}catch(e){console.log('DOCX lib gagal, fallback .DOC',e);}
-try{
-let html='<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:"Times New Roman";font-size:12pt} p{margin:2px 0} .c{text-align:center} .r{text-align:right} .j{text-align:justify;text-indent:35px} table{width:100%;border-collapse:collapse} td{vertical-align:top}</style></head><body><p class="c"><b>PEMERINTAH PROVINSI KALIMANTAN SELATAN</b></p><p class="c"><b>BADAN KEPEGAWAIAN DAERAH</b></p><p class="c">Alamat Kantor : Jalan Panglima Antasari Nomor 5 Banjarbaru</p><p class="c">Telp (0511) 4772059 Fax. (0511) 4774970</p><p class="c">Website : bkd.kalselprov.go.id - E-mail : bkdprovinsikalsel@gmail.com</p><hr style="border:2px solid #000"><hr style="border:1px solid #000"><p class="r">Banjarbaru, '+tglIndo(d.tglSurat)+'</p><br><table><tr><td style="width:50%">Nomor : '+(d.noSurat||'')+'<br>Sifat : '+(d.sifat||'Biasa')+'<br>Lampiran : '+(d.lampiran||'-')+'<br>Hal : Kenaikan Gaji Berkala PNS a.n :<br>&nbsp;&nbsp;&nbsp;('+d.nama+')</td><td style="width:50%;padding-left:30px">Kepada Yth.<br>'+(d.kepada||'')+'<br>u.p. '+(d.up||'')+'<br>Akuntansi dan Pelaporan Keuangan Daerah<br>di –<br>BANJARBARU.</td></tr></table><br><p class="j">Dengan ini diberitahukan, bahwa berhubung dengan telah dipenuhinya masa kerja dan syarat lainnya kepada :</p><br><table><tr><td>1.</td><td>Nama dan tanggal lahir</td><td>: '+d.nama+' ('+tglIndo(d.tglLahir)+')</td></tr><tr><td>2.</td><td>N I P</td><td>: '+d.nip+'</td></tr><tr><td>3.</td><td>Pangkat (Gol. ruang) / Jabatan</td><td>: '+(d.pangkat||'')+' ('+(d.gol||'')+') / '+(d.jabatan||'')+'</td></tr><tr><td>4.</td><td>Kantor / Tempat</td><td>: '+(d.unit||'')+'</td></tr><tr><td>5.</td><td>Gaji pokok lama</td><td>: '+rpLama(d.gajiLama)+'</td></tr></table><p>(atas dasar surat / Keputusan terakhir tentang gaji/pangkat yang ditetapkan)</p><table><tr><td>a.</td><td>Oleh Pejabat</td><td>: '+(d.pejabatLama||'Gubernur Kalimantan Selatan')+'</td></tr><tr><td>b.</td><td>Tanggal / Nomor</td><td>: '+tglNoLama+'</td></tr><tr><td>c.</td><td>Tanggal Mulai Berlakunya Gaji Tersebut</td><td>: '+tglIndo(d.tmtLama)+'</td></tr><tr><td>d.</td><td>Masa Kerja Golongan</td><td>: '+(d.masaLama||'')+' tahun 00 bulan</td></tr></table><br><p>Diberikan kenaikan gaji berkala hingga memperoleh :</p><table><tr><td>6.</td><td>Gaji Pokok Baru</td><td>: '+rpBaru(d.gajiBaru)+'</td></tr><tr><td>7.</td><td>Berdasarkan Masa Kerja</td><td>: '+(d.masaBaru||'')+' tahun 00 bulan</td></tr><tr><td>8.</td><td>Dalam Golongan</td><td>: '+(d.dalamGol||'')+'</td></tr><tr><td>9.</td><td>Terhitung Mulai Tanggal</td><td>: '+tglIndo(d.tmtBaru)+'</td></tr></table><br><p class="j">Diharapkan agar sesuai dengan Peraturan Pemerintah yang berlaku dan Keputusan Presiden berikutnya, maka sesuai Anggaran Pendapatan dan Belanja Daerah tahun yang bersangkutan, kepada pegawai tersebut dapat dibayarkan penghasilannya berdasarkan gaji pokoknya yang baru.</p><br><table><tr><td style="width:50%"></td><td style="width:50%;padding-left:30px">a.n. GUBERNUR KALIMANTAN SELATAN<br>'+p.jabatan+'<br><br><br><br><b>'+(d.namaPejabat||p.nama)+'</b><br>'+(d.pangkatPejabat||p.pangkat)+'<br>NIP '+(d.nipPejabat||p.nip)+'</td></tr></table><br><p>TEMBUSAN Yth :</p><p>1. Kepala Badan Kepegawaian Daerah di Banjarbaru</p><p>2. Kepala Cabang PT. Taspen Banjarmasin di Banjarmasin</p><p>3. Bendaharawan Gaji PNS yang Bersangkutan</p><p>4. Sdr. '+d.nama+'</p></body></html>';
-let blob=new Blob(['\ufeff',html],{type:'application/msword'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fileName+'.doc';a.click();let list=getData();list.unshift(d);saveData(list);tampilRiwayat();alert('Library DOCX ke-block, gue download versi .DOC ya ngab. Tetep bisa diedit di Word / WPS.');
-}catch(e2){alert('Gagal total ngab: '+e2.message);}
-}
-function tampilRiwayat(){
-updateDashboard();
-let list=getData();let cari=(document.getElementById('cariRiwayat').value||'').toLowerCase();let fGol=document.getElementById('filterGol').value;let fTahun=document.getElementById('filterTahun').value;let fStatus=document.getElementById('filterStatus').value;
-let filtered=list.map((d,i)=>({...d,idx:i, status:hitungStatus(d), tahun:getTahunKGB(d)})).filter(d=>(!fGol||d.gol==fGol)&&(!fTahun||d.tahun==fTahun)&&(!fStatus||d.status.kode==fStatus)&&((d.nama||'').toLowerCase().includes(cari)||(d.nip||'').includes(cari)));
-filtered.sort((a,b)=>a.status.sisa-b.status.sisa);
-document.getElementById('totalRiwayat').innerText=list.length;
-let el=document.getElementById('listRiwayat');let info=document.getElementById('infoFilter');
-if(fTahun||fStatus){ info.innerText='🔎 Filter aktif: '+(fTahun?'Tahun KGB '+fTahun+' ':'')+(fStatus?'Status '+fStatus+' ':'')+'• Ditemukan '+filtered.length+' orang • Urutan dari yang paling mepet.'; } else { info.innerText='💡 Tips: Klik KGB 2027 buat liat siapa aja yang KGB tahun depan. Klik ⏰ buat liat yang mepet.'; }
-if(!filtered.length){el.innerHTML='<div class="text-center py-8 border border-dashed rounded-xl"><p class="text-4xl">📂</p><p class="font-bold">Tidak Ada Data</p><p class="text-xs text-slate-400">'+(fTahun?'Belum ada yang KGB tahun '+fTahun+'.':'Buat surat pertama lu, nanti muncul di sini.')+'</p></div>';return;}
-el.innerHTML=filtered.map(d=>'<div class="border rounded-xl p-3 mb-2 bg-slate-50"><div class="flex justify-between gap-2 flex-wrap"><button onclick="isiUlang('+d.idx+')" class="font-bold text-blue-700 text-left">'+d.nama+'</button><span class="text-xs px-2 py-1 rounded-full font-bold border '+d.status.kelas+'">'+d.status.label+'</span></div><p class="text-xs text-slate-500">NIP: '+d.nip+' • '+(d.jabatan||'')+' • '+d.pangkat+' / '+d.gol+'</p><p class="text-xs mt-1">TMT KGB Berikutnya: <b>'+tglIndo(d.tmtBaru)+'</b> • KGB Tahun <b>'+(d.tahun||'-')+'</b> • Masa '+d.masaLama+' → <b>'+d.masaBaru+'</b> • '+rpLama(d.gajiLama)+' → <b>'+rpBaru(d.gajiBaru)+'</b></p><div class="flex gap-2 mt-2 flex-wrap"><button onclick="lihatSurat('+d.idx+')" class="bg-blue-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold">👁️ Lihat</button><button onclick="isiUlang('+d.idx+')" class="bg-amber-400 text-xs px-3 py-1.5 rounded-lg font-bold">✏️ Pakai Lagi</button><button onclick="downloadDocxDariRiwayat('+d.idx+')" class="bg-green-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold">📄 DOCX</button><button onclick="hapusSatu('+d.idx+')" class="bg-red-100 text-red-600 text-xs px-3 py-1.5 rounded-lg font-bold">🗑️ Hapus</button></div></div>').join('');
-}
-function downloadDocxDariRiwayat(i){let d=getData()[i];if(!d) return;Object.keys(d).forEach(k=>{let e=document.getElementById(k);if(e) e.value=d[k];});autoTTD();downloadDocx();}
-function lihatSurat(i){let d=getData()[i];if(d) renderSurat(d);}
-function isiUlang(i){let d=getData()[i];if(!d) return;Object.keys(d).forEach(k=>{let e=document.getElementById(k);if(e) e.value=d[k];});autoTTD();renderSurat(d);window.scrollTo({top:0,behavior:'smooth'});}
-function hapusSatu(i){if(!confirm('Hapus?')) return;let l=getData();l.splice(i,1);saveData(l);tampilRiwayat();}
-function hapusSemua(){if(!confirm('Hapus semua?')) return;saveData([]);tampilRiwayat();}
-function downloadCSV(){let list=getData();if(!list.length){alert('Riwayat kosong');return;}let csv='Nama,Tgl Lahir,NIP,Gol,Pangkat,Jabatan,Unit,Gaji Lama,Masa Lama,TMT Lama,Gaji Baru,Masa Baru,Dalam Gol,TMT Baru,Tahun KGB,Status,Sisa Hari,TTD\n'+list.map(d=>{let s=hitungStatus(d);return '"'+d.nama+'","'+d.tglLahir+'",'+d.nip+','+d.gol+',"'+d.pangkat+'","'+d.jabatan+'","'+d.unit+'",'+d.gajiLama+','+d.masaLama+','+d.tmtLama+','+d.gajiBaru+','+d.masaBaru+','+d.dalamGol+','+d.tmtBaru+','+getTahunKGB(d)+',"'+s.kode+'",'+s.sisa+',"'+d.namaPejabat+'"';}).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Rekap_KGB_Pengingat.csv';a.click();}
-updateDarkBtn();
-tampilRiwayat();
-</script>
+  <!-- Layar Kunci -->
+  <div id="lockScreen">
+    <div class="bg-white rounded-3xl shadow-2xl p-6 w-full max-w-sm text-center">
+      <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-3xl mx-auto">🏛️</div>
+      <h1 class="font-extrabold text-xl mt-3 text-slate-800">Sistem KGB - BKD Kalsel</h1>
+      <p class="text-xs text-slate-500 mt-1">
+        Aplikasi Terkunci 🔒<br>
+        Khusus Petugas Kepegawaian
+      </p>
+
+      <div class="mt-5 text-left">
+        <label class="text-xs" for="inputPass">🔑 Masukkan Password</label>
+        <div class="flex gap-2 mt-1">
+          <input
+            id="inputPass"
+            type="password"
+            placeholder="Password..."
+            class="flex-1 border rounded-xl p-3 font-bold tracking-widest"
+            onkeydown="if(event.key==='Enter') cekPassword()"
+          >
+          <button
+            type="button"
+            onclick="toggleLihatPass()"
+            id="btnMata"
+            class="bg-slate-100 px-3 rounded-xl text-2xl"
+          >🙈</button>
+        </div>
+        <p id="pesanPass" class="text-xs font-bold mt-2 text-red-500 hidden">❌ Password salah ngab! Coba lagi.</p>
+        <p class="text-[11px] text-slate-400 mt-2">💡 Matanya lagi merem 🙈, klik buat ngintip 👁️</p>
+      </div>
+
+      <button
+        type="button"
+        onclick="cekPassword()"
+        class="w-full bg-blue-600 text-white font-extrabold py-3.5 rounded-xl mt-4 shadow"
+      >🔓 Buka Aplikasi</button>
+      <p class="text-[11px] text-slate-400 mt-3">Jika 3x salah, tunggu 30 detik. • Data aman di perangkat ini.</p>
+    </div>
+  </div>
+
+  <!-- Aplikasi Utama -->
+  <div class="max-w-4xl mx-auto" id="mainApp">
+    <!-- Header -->
+    <div class="no-print bg-white rounded-2xl shadow overflow-hidden">
+      <div class="bg-gradient-to-r from-[#0b3d91] via-blue-700 to-sky-500 text-white p-6 flex items-center gap-4">
+        <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-2xl shrink-0">🏛️</div>
+        <div>
+          <p class="text-[11px] tracking-widest opacity-80">PEMERINTAH PROVINSI KALIMANTAN SELATAN</p>
+          <h1 class="text-xl md:text-2xl font-extrabold leading-tight">Sistem Kenaikan Gaji Berkala</h1>
+          <p class="text-xs opacity-90">Badan Kepegawaian Daerah • V18.2 - Backup &amp; Restore 💾</p>
+        </div>
+        <div class="ml-auto flex flex-col items-end gap-2 shrink-0">
+          <div class="flex gap-1">
+            <button
+              type="button"
+              onclick="toggleDark()"
+              id="btnDark"
+              class="bg-white/20 hover:bg-white/30 text-white text-xs px-3 py-2 rounded-full font-bold border border-white/30"
+            >🌙 Dark</button>
+            <button
+              type="button"
+              onclick="kunciAplikasi()"
+              class="bg-red-500 text-white text-xs px-3 py-2 rounded-full font-bold"
+            >🔒 Kunci</button>
+          </div>
+          <p class="text-[11px] opacity-80 hidden md:block">
+            Total: <b id="totalHeader">0</b> • <span id="statusKunci">🔓 Terbuka</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex gap-2 p-3 bg-slate-50 text-[12px] font-bold text-slate-600 flex-wrap">
+        <span class="bg-green-100 text-green-700 border border-green-300 px-3 py-1 rounded-full">🔒 Mode Aman Aktif</span>
+        <span class="px-3 py-1">🚨 Pengingat KGB</span>
+        <span class="px-3 py-1">🖨️ Cetak Rekap</span>
+        <span class="px-3 py-1">📄 DOCX</span>
+        <span class="px-3 py-1">💾 Backup</span>
+      </div>
+    </div>
+
+    <!-- Dashboard Pengingat -->
+    <div class="no-print bg-white rounded-2xl p-5 mt-4 shadow">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-extrabold text-slate-800 text-lg">🚨 Dashboard Pengingat KGB - Biar Gak Kelewat!</h2>
+        <span id="tglHariIni" class="text-xs bg-slate-100 px-3 py-1 rounded-full font-bold"></span>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center">
+          <p class="text-2xl font-extrabold text-blue-700" id="statTotal">0</p>
+          <p class="text-[11px] font-bold text-blue-600">Total Pegawai</p>
+        </div>
+        <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-center">
+          <p class="text-2xl font-extrabold text-red-600" id="statTerlewat">0</p>
+          <p class="text-[11px] font-bold text-red-600">🔴 TERLEWAT! Buruan!</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+          <p class="text-2xl font-extrabold text-amber-600" id="statSegera">0</p>
+          <p class="text-[11px] font-bold text-amber-600">🟡 ≤ 3 Bulan Lagi</p>
+        </div>
+        <div class="bg-green-50 border border-green-200 rounded-xl p-3 text-center">
+          <p class="text-2xl font-extrabold text-green-600" id="statAman">0</p>
+          <p class="text-[11px] font-bold text-green-600">🟢 Masih Aman</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-4">
+        <select id="filterTahun" onchange="tampilRiwayat()" class="border rounded-xl p-3 font-bold bg-blue-50">
+          <option value="">📅 Semua Tahun KGB</option>
+        </select>
+        <select id="filterStatus" onchange="tampilRiwayat()" class="border rounded-xl p-3 font-bold">
+          <option value="">📊 Semua Status</option>
+          <option value="TERLEWAT">🔴 Terlewat Saja</option>
+          <option value="SEGERA">🟡 Segera (≤ 3 Bln)</option>
+          <option value="AMAN">🟢 Aman Saja</option>
+        </select>
+        <button type="button" onclick="filterCepat('SEGERA')" class="bg-amber-400 font-bold py-3 rounded-xl text-sm">
+          ⏰ Lihat Yang Mau KGB 3 Bln Lagi
+        </button>
+      </div>
+
+      <div class="flex gap-2 mt-2 flex-wrap">
+        <button type="button" onclick="filterTahunCepat('2026')" class="bg-slate-100 text-xs px-3 py-1.5 rounded-full font-bold">KGB 2026</button>
+        <button type="button" onclick="filterTahunCepat('2027')" class="bg-blue-100 text-blue-700 text-xs px-3 py-1.5 rounded-full font-bold">KGB 2027</button>
+        <button type="button" onclick="filterTahunCepat('2028')" class="bg-purple-100 text-purple-700 text-xs px-3 py-1.5 rounded-full font-bold">KGB 2028</button>
+        <button type="button" onclick="filterTahunCepat('2029')" class="bg-green-100 text-green-700 text-xs px-3 py-1.5 rounded-full font-bold">KGB 2029</button>
+        <button type="button" onclick="filterTahunCepat('2030')" class="bg-orange-100 text-orange-700 text-xs px-3 py-1.5 rounded-full font-bold">KGB 2030</button>
+        <button type="button" onclick="resetFilterDashboard()" class="bg-red-100 text-red-600 text-xs px-3 py-1.5 rounded-full font-bold">❌ Reset Filter</button>
+      </div>
+
+      <div class="mt-4 bg-slate-900 rounded-2xl p-4 flex flex-col md:flex-row items-center gap-3">
+        <div class="flex-1 text-left">
+          <p class="text-white font-extrabold text-sm">🖨️ Cetak Rekap KGB Per Tahun</p>
+          <p class="text-white/70 text-xs">Pilih tahun dulu di atas, terus klik cetak. Langsung jadi laporan rapi buat atasan.</p>
+        </div>
+        <button type="button" onclick="cetakRekapTahun()" class="bg-white text-slate-900 font-extrabold px-5 py-3 rounded-xl text-sm w-full md:w-auto">
+          🖨️ Cetak Rekap Tahun Ini
+        </button>
+        <button type="button" onclick="cetakRekapTahun(true)" class="bg-green-500 text-white font-extrabold px-5 py-3 rounded-xl text-sm w-full md:w-auto">
+          📄 Rekap Semua Tahun
+        </button>
+      </div>
+
+      <p id="infoFilter" class="text-xs text-slate-500 mt-2 font-bold">
+        💡 Tips: Klik KGB 2027 buat liat siapa aja yang KGB tahun depan. Klik ⏰ buat liat yang mepet.
+      </p>
+    </div>
+
+    <!-- Form Pengajuan KGB -->
+    <div class="no-print bg-white rounded-2xl p-5 md:p-6 mt-4 shadow">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-extrabold text-slate-800 text-lg">📋 Form Pengajuan KGB</h2>
+        <button type="button" onclick="resetSemua()" class="text-xs bg-slate-100 px-3 py-1.5 rounded-full font-bold">
+          🔄 Kosongkan Form
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="md:col-span-2">
+          <label for="nama">Nama Lengkap &amp; Gelar</label>
+          <input id="nama" placeholder="Contoh: BAMBANG ANDRIYATNO WIBISONO, A.Md" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div>
+          <label for="tglLahir">Tanggal Lahir</label>
+          <input id="tglLahir" type="date" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div>
+          <label for="nip">NIP</label>
+          <input id="nip" placeholder="18 digit" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div>
+          <label for="gol">Golongan Ruang</label>
+          <select id="gol" onchange="autoPangkat();autoHitung()" class="w-full border rounded-xl p-3 mt-1 bg-white">
+            <option value="">-- Pilih Golongan --</option>
+            <option>I/a</option><option>I/b</option><option>I/c</option><option>I/d</option>
+            <option>II/a</option><option>II/b</option><option>II/c</option><option>II/d</option>
+            <option>III/a</option><option>III/b</option><option>III/c</option><option>III/d</option>
+            <option>IV/a</option><option>IV/b</option><option>IV/c</option><option>IV/d</option><option>IV/e</option>
+          </select>
+        </div>
+        <div>
+          <label for="pangkat">Pangkat • Otomatis</label>
+          <input id="pangkat" readonly placeholder="Otomatis" class="w-full border rounded-xl p-3 mt-1 bg-blue-50">
+        </div>
+        <div class="md:col-span-2">
+          <label for="jabatan">Jabatan</label>
+          <input id="jabatan" placeholder="Contoh: Pranata Komputer Penyelia" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div class="md:col-span-2">
+          <label for="unit">Kantor / Tempat</label>
+          <input id="unit" placeholder="Contoh: Badan Kepegawaian Daerah" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div>
+          <label for="gajiLama">Gaji Pokok Lama (Rp)</label>
+          <input id="gajiLama" type="number" placeholder="Contoh: 3375300" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div>
+          <label for="masaLama">Masa Kerja Golongan Lama (Tahun)</label>
+          <input id="masaLama" type="number" placeholder="Contoh: 12" class="w-full border rounded-xl p-3 mt-1" oninput="autoHitung()">
+        </div>
+        <div class="md:col-span-2">
+          <label for="tmtLama">Tanggal Mulai Berlakunya Gaji Lama</label>
+          <input id="tmtLama" type="date" class="w-full border rounded-xl p-3 mt-1" onchange="autoHitung()">
+        </div>
+        <div>
+          <label for="pejabatLama">Oleh Pejabat (Surat Lama)</label>
+          <input id="pejabatLama" placeholder="Gubernur Kalimantan Selatan" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div>
+          <label for="tglSuratLama">📅 Tanggal Surat Lama</label>
+          <input id="tglSuratLama" type="date" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div>
+          <label for="noSuratLama">🔢 Nomor Surat Lama</label>
+          <input id="noSuratLama" placeholder="Contoh: 800.1.11.13/178/BKD/2023" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div class="md:col-span-2">
+          <label for="kepada">Surat Ditujukan Kepada</label>
+          <input id="kepada" placeholder="Kepala Badan Pengelolaan Keuangan dan Aset Daerah Provinsi Kalsel." class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div class="md:col-span-2">
+          <label for="up">u.p.</label>
+          <input id="up" placeholder="Kepala Bidang Perbendaharaan, Akuntansi dan Pelaporan Keuangan Daerah" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div>
+          <label for="noSurat">Nomor Surat Baru</label>
+          <input id="noSurat" placeholder="Contoh: 800.1.11.13/41/BKD/2025" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div>
+          <label for="tglSurat">Tanggal Surat Baru</label>
+          <input id="tglSurat" type="date" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+        <div>
+          <label for="sifat">Sifat Surat</label>
+          <select id="sifat" class="w-full border rounded-xl p-3 mt-1">
+            <option>Biasa</option>
+            <option>Segera</option>
+            <option>Sangat Segera</option>
+            <option>Rahasia</option>
+          </select>
+        </div>
+        <div>
+          <label for="lampiran">Lampiran</label>
+          <input id="lampiran" placeholder="-" class="w-full border rounded-xl p-3 mt-1">
+        </div>
+      </div>
+
+      <!-- Pejabat Penandatangan -->
+      <div class="mt-5 bg-amber-50 border border-amber-200 rounded-2xl p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="bg-amber-500 text-white text-xs px-2 py-1 rounded-full font-bold">✍️ TTD</span>
+          <h3 class="font-extrabold text-slate-800 text-sm">Pejabat Penandatangan</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="md:col-span-2">
+            <label for="pejabatTTD">📌 Pilih Pejabat TTD</label>
+            <select id="pejabatTTD" onchange="autoTTD()" class="w-full border rounded-xl p-3 mt-1 bg-white font-bold">
+              <option value="">-- Pilih Pejabat --</option>
+              <option value="KABKD">1. KEPALA BADAN KEPEGAWAIAN DAERAH - NORYADI, SE, M.Si</option>
+              <option value="SEKDA">2. SEKRETARIS DAERAH PROV. KALSEL - MUHAMMAD SYARIFUDDIN, M.Pd</option>
+            </select>
+          </div>
+          <div>
+            <label for="namaPejabat">Nama Pejabat TTD • Otomatis</label>
+            <input id="namaPejabat" readonly placeholder="Otomatis" class="w-full border rounded-xl p-3 mt-1 bg-blue-50 font-bold">
+          </div>
+          <div>
+            <label for="nipPejabat">NIP Pejabat TTD • Otomatis</label>
+            <input id="nipPejabat" readonly placeholder="Otomatis" class="w-full border rounded-xl p-3 mt-1 bg-blue-50 font-bold">
+          </div>
+          <div class="md:col-span-2">
+            <label for="pangkatPejabat">Pangkat Pejabat TTD</label>
+            <input id="pangkatPejabat" readonly placeholder="Otomatis" class="w-full border rounded-xl p-3 mt-1 bg-blue-50">
+          </div>
+        </div>
+        <p id="infoTTD" class="text-xs text-amber-700 mt-2 font-bold">
+          ℹ️ Default: Kepala BKD - NORYADI, SE, M.Si - Pembina Tk.I
+        </p>
+      </div>
+
+      <!-- Perhitungan Otomatis -->
+      <div class="mt-5 bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-200 rounded-2xl p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="bg-blue-600 text-white text-xs px-2 py-1 rounded-full font-bold">OTOMATIS</span>
+          <h3 class="font-extrabold text-slate-800 text-sm">Hasil Perhitungan - PP 5/2024</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="gajiBaru">Gaji Pokok Baru • Otomatis</label>
+            <input id="gajiBaru" readonly placeholder="—" class="w-full border rounded-xl p-3 mt-1 auto">
+          </div>
+          <div>
+            <label for="masaBaru">Masa Kerja Baru • Otomatis +2 Th</label>
+            <input id="masaBaru" readonly placeholder="—" class="w-full border rounded-xl p-3 mt-1 auto">
+          </div>
+          <div>
+            <label for="dalamGol">Dalam Golongan</label>
+            <select id="dalamGol" class="w-full border rounded-xl p-3 mt-1 bg-amber-50 font-bold">
+              <option value="">-- Pilih Golongan --</option>
+              <option>I/a</option><option>I/b</option><option>I/c</option><option>I/d</option>
+              <option>II/a</option><option>II/b</option><option>II/c</option><option>II/d</option>
+              <option>III/a</option><option>III/b</option><option>III/c</option><option>III/d</option>
+              <option>IV/a</option><option>IV/b</option><option>IV/c</option><option>IV/d</option><option>IV/e</option>
+            </select>
+          </div>
+          <div>
+            <label for="tmtBaru">Terhitung Mulai Tanggal • Otomatis +2 Th</label>
+            <input id="tmtBaru" readonly type="date" class="w-full border rounded-xl p-3 mt-1 auto">
+          </div>
+        </div>
+        <p id="infoHitung" class="text-xs text-blue-700 mt-3 font-bold bg-white border border-blue-100 rounded-lg p-2.5">
+          ℹ️ Isi Golongan, Masa Kerja Lama &amp; TMT Lama untuk hitung otomatis.
+        </p>
+      </div>
+
+      <!-- Tombol Aksi -->
+      <div class="flex flex-col md:flex-row gap-2 mt-5">
+        <button type="button" onclick="buatSurat()" class="flex-1 bg-blue-600 text-white font-bold py-3.5 rounded-xl shadow">
+          👁️ Buat &amp; Simpan
+        </button>
+        <button type="button" onclick="bukaSuratTabBaru()" class="flex-1 bg-indigo-600 text-white font-bold py-3.5 rounded-xl shadow">
+          🗗 Buka Tab Baru (PDF F4)
+        </button>
+        <button type="button" onclick="downloadDocx()" class="flex-1 bg-green-600 text-white font-bold py-3.5 rounded-xl shadow">
+          📄 Download DOCX
+        </button>
+        <button type="button" onclick="window.print()" class="bg-slate-800 text-white px-6 py-3.5 rounded-xl font-bold">
+          🖨️ Cetak Langsung
+        </button>
+      </div>
+    </div>
+
+    <!-- Preview Surat -->
+    <div id="hasil" class="bg-white rounded-2xl p-6 mt-4 shadow surat hidden"></div>
+
+    <!-- Riwayat & Backup/Restore -->
+    <div class="no-print bg-white rounded-2xl p-5 md:p-6 mt-4 shadow">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="font-extrabold text-slate-800 text-lg">📚 Riwayat &amp; Daftar KGB</h2>
+        <div class="flex gap-2 flex-wrap">
+          <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1.5 rounded-full font-bold">
+            Total: <span id="totalRiwayat">0</span>
+          </span>
+          <button type="button" onclick="downloadCSV()" class="bg-green-600 text-white text-xs px-3 py-1.5 rounded-full font-bold">
+            ⬇️ Excel
+          </button>
+          <button type="button" onclick="hapusSemua()" class="bg-red-100 text-red-600 text-xs px-3 py-1.5 rounded-full font-bold">
+            🗑️ Hapus Semua
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-3 flex flex-col md:flex-row gap-2 items-center">
+        <div class="flex-1 text-left">
+          <p class="font-extrabold text-sm text-blue-800">💾 Backup &amp; Restore - Anti Data Hilang!</p>
+          <p class="text-xs text-blue-600">
+            Data tersimpan di perangkat ini. Wajib backup tiap minggu! Kalau ganti perangkat / kehapus, tinggal Restore.
+          </p>
+        </div>
+        <button type="button" onclick="backupData()" class="bg-blue-600 text-white font-extrabold px-4 py-2.5 rounded-xl text-sm w-full md:w-auto">
+          💾 Backup Sekarang
+        </button>
+        <button type="button" onclick="document.getElementById('fileRestore').click()" class="bg-amber-400 font-extrabold px-4 py-2.5 rounded-xl text-sm w-full md:w-auto">
+          📥 Restore Data
+        </button>
+        <input type="file" id="fileRestore" accept=".json,.txt,application/json" class="hidden" onchange="restoreData(event)">
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-2 mb-3">
+        <input id="cariRiwayat" oninput="tampilRiwayat()" placeholder="🔍 Cari Nama / NIP..." class="flex-1 border rounded-xl p-2.5">
+        <select id="filterGol" onchange="tampilRiwayat()" class="border rounded-xl p-2.5">
+          <option value="">Semua Golongan</option>
+          <option>I/a</option><option>I/b</option><option>I/c</option><option>I/d</option>
+          <option>II/a</option><option>II/b</option><option>II/c</option><option>II/d</option>
+          <option>III/a</option><option>III/b</option><option>III/c</option><option>III/d</option>
+          <option>IV/a</option><option>IV/b</option><option>IV/c</option><option>IV/d</option><option>IV/e</option>
+        </select>
+      </div>
+
+      <div id="listRiwayat"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. KUNCI KEAMANAN & TEMA
+    // ==========================================
+    const KODE_PASS = [66, 107, 100, 50, 48, 50, 55];
+    let gagal = 0;
+    let terkunciSampai = 0;
+    let timerAutoKunci;
+
+    function getPassAsli() {
+      return String.fromCharCode(...KODE_PASS);
+    }
+
+    function cekPassword() {
+      const now = Date.now();
+      if (now < terkunciSampai) {
+        const sisaDetik = Math.ceil((terkunciSampai - now) / 1000);
+        alert(`Kebanyakan salah! Tunggu ${sisaDetik} detik lagi ngab.`);
+        return;
+      }
+
+      const inputEl = document.getElementById('inputPass');
+      const pesanEl = document.getElementById('pesanPass');
+
+      if (inputEl.value === getPassAsli()) {
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('mainApp').style.display = 'block';
+        sessionStorage.setItem('kgb_unlocked', '1');
+        document.getElementById('statusKunci').innerText = '🔓 Terbuka';
+        pesanEl.classList.add('hidden');
+        inputEl.value = '';
+        gagal = 0;
+        resetTimerKunci();
+      } else {
+        gagal++;
+        pesanEl.classList.remove('hidden');
+        pesanEl.innerText = `❌ Password salah! Percobaan ke-${gagal} / 3`;
+
+        const box = document.querySelector('#lockScreen > div');
+        box.classList.remove('shake');
+        void box.offsetWidth;
+        box.classList.add('shake');
+
+        if (gagal >= 3) {
+          terkunciSampai = Date.now() + 30000;
+          gagal = 0;
+          pesanEl.innerText = '⛔ Kebanyakan salah! Tunggu 30 detik.';
+        }
+      }
+    }
+
+    function toggleLihatPass() {
+      const inp = document.getElementById('inputPass');
+      const mata = document.getElementById('btnMata');
+
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        mata.innerText = '👁️';
+      } else {
+        inp.type = 'password';
+        mata.innerText = '🙈';
+      }
+
+      mata.classList.add('kedip');
+      setTimeout(() => mata.classList.remove('kedip'), 250);
+    }
+
+    setInterval(() => {
+      const mata = document.getElementById('btnMata');
+      const inp = document.getElementById('inputPass');
+      const lockScreen = document.getElementById('lockScreen');
+
+      if (!mata || !inp || !lockScreen || lockScreen.style.display === 'none') return;
+
+      if (inp.type === 'password') {
+        mata.classList.add('kedip');
+        mata.innerText = '😴';
+        setTimeout(() => {
+          if (document.getElementById('inputPass').type === 'password') {
+            mata.innerText = '🙈';
+            mata.classList.remove('kedip');
+          }
+        }, 220);
+      }
+    }, 3000);
+
+    function kunciAplikasi() {
+      sessionStorage.removeItem('kgb_unlocked');
+      document.getElementById('lockScreen').style.display = 'flex';
+      document.getElementById('mainApp').style.display = 'none';
+      document.getElementById('statusKunci').innerText = '🔒 Terkunci';
+    }
+
+    function resetTimerKunci() {
+      clearTimeout(timerAutoKunci);
+      timerAutoKunci = setTimeout(() => {
+        if (sessionStorage.getItem('kgb_unlocked') === '1') {
+          alert('⏰ 15 menit gak ada aktivitas, aplikasi dikunci otomatis demi keamanan.');
+          kunciAplikasi();
+        }
+      }, 15 * 60 * 1000);
+    }
+
+    ['click', 'keydown', 'touchstart'].forEach((evt) => {
+      document.addEventListener(evt, () => {
+        if (sessionStorage.getItem('kgb_unlocked') === '1') {
+          resetTimerKunci();
+        }
+      });
+    });
+
+    if (sessionStorage.getItem('kgb_unlocked') === '1') {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('mainApp').style.display = 'block';
+    } else {
+      document.getElementById('lockScreen').style.display = 'flex';
+      document.getElementById('mainApp').style.display = 'none';
+    }
+
+    function toggleDark() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('kgb_dark', isDark ? '1' : '0');
+      updateDarkBtn();
+    }
+
+    function updateDarkBtn() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const btn = document.getElementById('btnDark');
+      if (btn) btn.innerText = isDark ? '☀️ Light' : '🌙 Dark';
+    }
+
+    if (localStorage.getItem('kgb_dark') === '1') {
+      document.documentElement.classList.add('dark');
+    }
+
+    // ==========================================
+    // 2. DATA REFERENSI & PENYIMPANAN LOKAL
+    // ==========================================
+    const pangkatMap = {
+      'I/a': 'Juru Muda',
+      'I/b': 'Juru Muda Tingkat I',
+      'I/c': 'Juru',
+      'I/d': 'Juru Tingkat I',
+      'II/a': 'Pengatur Muda',
+      'II/b': 'Pengatur Muda Tingkat I',
+      'II/c': 'Pengatur',
+      'II/d': 'Pengatur Tingkat I',
+      'III/a': 'Penata Muda',
+      'III/b': 'Penata Muda Tingkat I',
+      'III/c': 'Penata',
+      'III/d': 'Penata Tingkat I',
+      'IV/a': 'Pembina',
+      'IV/b': 'Pembina Tingkat I',
+      'IV/c': 'Pembina Utama Muda',
+      'IV/d': 'Pembina Utama Madya',
+      'IV/e': 'Pembina Utama'
+    };
+
+    const pejabatData = {
+      KABKD: {
+        nama: 'NORYADI, SE, M.Si',
+        nip: '197301271998031002',
+        pangkat: 'Pembina Tk.I',
+        jabatan: 'Kepala Badan Kepegawaian Daerah,'
+      },
+      SEKDA: {
+        nama: 'MUHAMMAD SYARIFUDDIN, M.Pd',
+        nip: '196710301994121003',
+        pangkat: 'Pembina Utama',
+        jabatan: 'Sekretaris Daerah,'
+      }
+    };
+
+    const tabel = {
+      'I/a': [1685700, 1738800, 1793500, 1850000, 1908300, 1968400, 2030400, 2094300, 2160300, 2228300, 2298500, 2370900, 2445500, 2522600, 2600000, 2680000, 2780000],
+      'I/b': [1770000, 1820000, 1880000, 1940000, 2000000, 2060000, 2120000, 2190000, 2260000, 2330000, 2400000, 2470000, 2550000, 2630000, 2670700, 2750000, 2830000],
+      'I/c': [1907900, 1973800, 2042000, 2112400, 2185200, 2260500, 2338300, 2418900, 2502300, 2588600, 2677900, 2770300, 2865800, 2964100, 3066100, 3171600, 3280900],
+      'I/d': [1986600, 2055300, 2126300, 2199800, 2275600, 2354100, 2435200, 2519100, 2606100, 2696200, 2789300, 2885500, 2985100, 3088100, 3194700, 3305000, 3418900],
+      'II/a': [2184000, 2252400, 2323000, 2396000, 2471000, 2548000, 2628000, 2710000, 2795000, 2882000, 2972000, 3065000, 3161000, 3260000, 3361000, 3467000, 3576000],
+      'II/b': [2270000, 2340000, 2410000, 2490000, 2560000, 2640000, 2720000, 2810000, 2900000, 2990000, 3080000, 3180000, 3280000, 3380000, 3490000, 3600000, 3710000],
+      'II/c': [2321900, 2402000, 2484900, 2570400, 2658900, 2750300, 2844800, 2942900, 3044200, 3149000, 3257400, 3369300, 3485200, 3604800, 3728600, 3856900, 3989900],
+      'II/d': [2430800, 2514600, 2601000, 2690300, 2783200, 2878900, 2978000, 3080800, 3187100, 3296800, 3410600, 3528200, 3649800, 3775600, 3906000, 4040600, 4179700],
+      'III/a': [2785700, 2873500, 2964000, 3057300, 3153600, 3252900, 3355400, 3461100, 3570100, 3682500, 3798500, 3918100, 4041500, 4168800, 4300100, 4435500, 4575200],
+      'III/b': [2903600, 2995000, 3089300, 3186600, 3287000, 3390500, 3497300, 3607500, 3721100, 3838300, 3959200, 4083900, 4212600, 4345100, 4482000, 4623200, 4768800],
+      'III/c': [3026400, 3121700, 3220000, 3321400, 3426000, 3533900, 3645200, 3760100, 3878500, 4000600, 4126600, 4256600, 4390700, 4528900, 4671600, 4818700, 4970500],
+      'III/d': [3154400, 3253700, 3356200, 3461900, 3571000, 3683400, 3799400, 3919100, 4042500, 4169900, 4301200, 4436700, 4576400, 4720500, 4869200, 5022500, 5180700],
+      'IV/a': [3287800, 3391400, 3498200, 3608400, 3722000, 3839200, 3960200, 4084900, 4213500, 4346000, 4483100, 4624300, 4770000, 4920200, 5075200, 5235000, 5399900],
+      'IV/b': [3426900, 3534800, 3646200, 3761000, 3879500, 4001600, 4127700, 4257700, 4391800, 4530100, 4672800, 4819900, 4971600, 5128300, 5289800, 5456400, 5628300],
+      'IV/c': [3571900, 3684400, 3800400, 3920100, 4043600, 4170900, 4302300, 4437800, 4577500, 4721700, 4870500, 5023800, 5182000, 5345200, 5513600, 5687200, 5866400],
+      'IV/d': [3723000, 3840200, 3961200, 4085900, 4214600, 4347300, 4484300, 4625500, 4771200, 4921700, 5076400, 5236300, 5401200, 5571400, 5746800, 5927800, 6114500],
+      'IV/e': [3880400, 4002700, 4128700, 4258700, 4393000, 4531200, 4673900, 4821100, 4973000, 5129600, 5291200, 5457800, 5629700, 5807000, 5989900, 6178600, 6373200]
+    };
+
+    function getData() {
+      return JSON.parse(localStorage.getItem('kgb_v15') || '[]');
+    }
+
+    function saveData(list) {
+      localStorage.setItem('kgb_v15', JSON.stringify(list));
+    }
+
+    // ==========================================
+    // 3. BACKUP & RESTORE
+    // ==========================================
+    function backupData() {
+      const list = getData();
+      if (!list.length) {
+        alert('Data masih kosong ngab, gak ada yang di-backup!');
+        return;
+      }
+
+      const backup = {
+        app: 'KGB-BKD-Kalsel',
+        versi: '18.2',
+        tanggalBackup: new Date().toISOString(),
+        total: list.length,
+        data: list
+      };
+
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const tgl = new Date().toISOString().slice(0, 10);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `BACKUP-KGB-${tgl}-${list.length}-pegawai.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+
+      alert(`✅ Backup berhasil! ${list.length} pegawai tersimpan.\n\nSimpan file-nya di Google Drive / WA ngab, biar aman!`);
+    }
+
+    function restoreData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const rawText = String(e.target.result || '').replace(/^\uFEFF/, '').trim();
+          const parsed = JSON.parse(rawText);
+          const dataBaru = Array.isArray(parsed)
+            ? parsed
+            : (Array.isArray(parsed?.data) ? parsed.data : null);
+
+          if (!dataBaru) throw new Error('Format file tidak dikenali');
+          if (!dataBaru.length) throw new Error('File backup kosong');
+
+          const dataLama = getData();
+          const konfirmasi = confirm(
+            `File backup ketemu! Isinya ${dataBaru.length} pegawai.\n` +
+            `Data lama di perangkat ini: ${dataLama.length} pegawai.\n\n` +
+            `Klik OK = GABUNG (data lama + baru, yang dobel NIP di-skip)\n` +
+            `Klik Cancel = BATAL`
+          );
+
+          if (!konfirmasi) return;
+
+          const gabung = [...dataLama];
+          let nambah = 0;
+          let skip = 0;
+
+          const normalNip = (val) => String(val ?? '').replace(/\s+/g, '').trim();
+
+          dataBaru.forEach((item) => {
+            if (!item || typeof item !== 'object') return;
+            const nipBaru = normalNip(item.nip);
+
+            const sudahAda = nipBaru
+              ? gabung.some((existing) => normalNip(existing.nip) === nipBaru)
+              : false;
+
+            if (!sudahAda) {
+              gabung.push({ ...item, nip: nipBaru || item.nip || '' });
+              nambah++;
+            } else {
+              skip++;
+            }
+          });
+
+          saveData(gabung);
+
+          // Reset filter agar semua data hasil restore langsung tampil
+          document.getElementById('filterTahun').value = '';
+          document.getElementById('filterStatus').value = '';
+          document.getElementById('filterGol').value = '';
+          document.getElementById('cariRiwayat').value = '';
+
+          tampilRiwayat();
+
+          alert(
+            `✅ Restore berhasil ngab!\n` +
+            `Nambah: ${nambah} pegawai\n` +
+            `Di-skip (dobel NIP): ${skip}\n` +
+            `Total sekarang: ${gabung.length} pegawai`
+          );
+        } catch (err) {
+          alert(
+            `❌ Gagal restore ngab! Pastikan file berformat JSON valid dari backup KGB.\n` +
+            `Detail: ${err.message}`
+          );
+        } finally {
+          event.target.value = '';
+        }
+      };
+
+      reader.readAsText(file);
+    }
+
+    // ==========================================
+    // 4. DASHBOARD, FILTER & REKAP CETAK
+    // ==========================================
+    function hitungStatus(item) {
+      if (!item.tmtBaru) {
+        return { label: '-', kelas: 'bg-slate-100 text-slate-600', kode: 'AMAN', sisa: 9999, teks: '-' };
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const tmt = new Date(item.tmtBaru);
+      tmt.setHours(0, 0, 0, 0);
+
+      const diff = Math.ceil((tmt - today) / (1000 * 60 * 60 * 24));
+
+      if (diff < 0) {
+        return {
+          label: `🔴 TERLEWAT ${Math.abs(diff)} hari`,
+          kelas: 'bg-red-100 text-red-700 border-red-300',
+          kode: 'TERLEWAT',
+          sisa: diff,
+          teks: 'TERLEWAT'
+        };
+      }
+
+      if (diff <= 90) {
+        return {
+          label: `🟡 ${diff} hari lagi`,
+          kelas: 'bg-amber-100 text-amber-700 border-amber-300',
+          kode: 'SEGERA',
+          sisa: diff,
+          teks: 'SEGERA'
+        };
+      }
+
+      return {
+        label: `🟢 ${diff} hari lagi`,
+        kelas: 'bg-green-100 text-green-700 border-green-300',
+        kode: 'AMAN',
+        sisa: diff,
+        teks: 'AMAN'
+      };
+    }
+
+    function getTahunKGB(item) {
+      if (!item.tmtBaru) return '';
+      return new Date(item.tmtBaru).getFullYear().toString();
+    }
+
+    function updateDashboard() {
+      const list = getData();
+      let terlewat = 0;
+      let segera = 0;
+      let aman = 0;
+
+      list.forEach((item) => {
+        const status = hitungStatus(item);
+        if (status.kode === 'TERLEWAT') terlewat++;
+        else if (status.kode === 'SEGERA') segera++;
+        else aman++;
+      });
+
+      document.getElementById('statTotal').innerText = list.length;
+      document.getElementById('statTerlewat').innerText = terlewat;
+      document.getElementById('statSegera').innerText = segera;
+      document.getElementById('statAman').innerText = aman;
+      document.getElementById('totalHeader').innerText = list.length;
+
+      const now = new Date();
+      const opts = { day: 'numeric', month: 'long', year: 'numeric' };
+      document.getElementById('tglHariIni').innerText = `📅 Hari ini: ${now.toLocaleDateString('id-ID', opts)}`;
+
+      const tahunSet = new Set(list.map((d) => getTahunKGB(d)).filter(Boolean));
+      const sel = document.getElementById('filterTahun');
+      const cur = sel.value;
+      const sorted = [...tahunSet].sort();
+
+      let optionsHtml = '<option value="">📅 Semua Tahun KGB</option>';
+      optionsHtml += sorted
+        .map((t) => `<option value="${t}">KGB Tahun ${t} (${list.filter((d) => getTahunKGB(d) === t).length} orang)</option>`)
+        .join('');
+
+      ['2026', '2027', '2028', '2029', '2030', '2031'].forEach((t) => {
+        if (!tahunSet.has(t)) {
+          optionsHtml += `<option value="${t}">KGB Tahun ${t} (0 orang)</option>`;
+        }
+      });
+
+      sel.innerHTML = optionsHtml;
+      if (cur) sel.value = cur;
+    }
+
+    function cetakRekapTahun(semua = false) {
+      const list = getData();
+      if (!list.length) {
+        alert('Data masih kosong ngab, input dulu!');
+        return;
+      }
+
+      let tahun = document.getElementById('filterTahun').value;
+      let judul = 'REKAP KENAIKAN GAJI BERKALA (KGB) - SEMUA TAHUN';
+      let data = list;
+
+      if (!semua) {
+        if (!tahun) {
+          const inputTahun = prompt('Mau cetak rekap tahun berapa ngab? Contoh: 2027', '2027');
+          if (!inputTahun) return;
+          tahun = inputTahun;
+          document.getElementById('filterTahun').value = tahun;
+          tampilRiwayat();
+        }
+        data = list.filter((d) => getTahunKGB(d) === tahun);
+        judul = `REKAP KENAIKAN GAJI BERKALA (KGB) TAHUN ${tahun}`;
+
+        if (!data.length) {
+          alert(`Belum ada yang KGB tahun ${tahun} ngab!`);
+          return;
+        }
+      }
+
+      data = [...data].sort((a, b) => new Date(a.tmtBaru) - new Date(b.tmtBaru));
+
+      const terlewat = data.filter((d) => hitungStatus(d).kode === 'TERLEWAT').length;
+      const segera = data.filter((d) => hitungStatus(d).kode === 'SEGERA').length;
+      const aman = data.filter((d) => hitungStatus(d).kode === 'AMAN').length;
+
+      const rows = data.map((d, i) => {
+        const s = hitungStatus(d);
+        return `
+          <tr>
+            <td style="text-align:center">${i + 1}</td>
+            <td><b>${d.nama || ''}</b><br><span style="font-size:9pt;color:#555">NIP. ${d.nip || ''}</span></td>
+            <td style="text-align:center">${d.pangkat || ''}<br>(${d.gol || ''})</td>
+            <td>${d.jabatan || ''}<br><span style="font-size:9pt;color:#555">${d.unit || ''}</span></td>
+            <td style="text-align:right">Rp. ${Number(d.gajiLama || 0).toLocaleString('id-ID')}</td>
+            <td style="text-align:right"><b>Rp. ${Number(d.gajiBaru || 0).toLocaleString('id-ID')}</b></td>
+            <td style="text-align:center">${tglIndo(d.tmtBaru)}<br><span style="font-size:9pt">Masa ${d.masaBaru || ''} Th</span></td>
+            <td style="text-align:center;font-weight:bold">${s.teks}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const tglCetak = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const periodeText = semua ? 'Semua Tahun' : `Tahun ${tahun}`;
+
+      const html = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="utf-8">
+          <title>${judul}</title>
+          <style>
+            @page { size: 330mm 215mm; margin: 10mm; }
+            body { font-family: "Times New Roman", serif; font-size: 11pt; margin: 0; }
+            h2, h3, p { margin: 2px 0; text-align: center; }
+            table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+            th, td { border: 1px solid #000; padding: 5px 6px; vertical-align: top; font-size: 10.5pt; }
+            th { background: #e5e7eb; }
+            .kop { border-bottom: 3px double #000; padding-bottom: 6px; margin-bottom: 8px; }
+            .info { display: flex; justify-content: space-between; font-size: 10pt; margin-top: 8px; }
+            .ttd { margin-top: 22px; display: flex; justify-content: space-between; }
+            @media print { button { display: none; } }
+          </style>
+        </head>
+        <body>
+          <div class="kop">
+            <h2>PEMERINTAH PROVINSI KALIMANTAN SELATAN</h2>
+            <h3>BADAN KEPEGAWAIAN DAERAH</h3>
+            <p>Jalan Pangeran Antasari Nomor 5 Banjarbaru - Telp (0511) 4772059</p>
+          </div>
+          <h3 style="margin-top:10px">${judul}</h3>
+          <p>Periode: ${periodeText} | Dicetak: ${tglCetak}</p>
+          <div class="info">
+            <span>Total: <b>${data.length} orang</b></span>
+            <span>Terlewat: <b>${terlewat}</b> | Segera: <b>${segera}</b> | Aman: <b>${aman}</b></span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:30px">No</th>
+                <th>Nama / NIP</th>
+                <th style="width:110px">Pangkat / Gol</th>
+                <th>Jabatan / Unit</th>
+                <th style="width:110px">Gaji Lama</th>
+                <th style="width:110px">Gaji Baru</th>
+                <th style="width:110px">TMT KGB</th>
+                <th style="width:75px">Status</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div class="ttd">
+            <div>
+              <p>Mengetahui,</p>
+              <p>Kepala Badan Kepegawaian Daerah</p>
+              <br><br><br>
+              <p><b><u>NORYADI, SE, M.Si</u></b></p>
+              <p>Pembina Tk.I - NIP 197301271998031002</p>
+            </div>
+            <div style="text-align:left">
+              <p>Banjarbaru, ${tglCetak}</p>
+              <p>Petugas Kepegawaian,</p>
+              <br><br><br>
+              <p><b><u>________________________</u></b></p>
+              <p>NIP. __________________</p>
+            </div>
+          </div>
+          <br>
+          <button onclick="window.print()" style="padding:10px 20px;font-size:14px;font-weight:bold;background:#2563eb;color:#fff;border:none;border-radius:8px;cursor:pointer">
+            PRINT / SAVE PDF
+          </button>
+          <script>window.onload = function() { window.print(); };<\/script>
+        </body>
+        </html>
+      `;
+
+      const win = window.open('', '_blank');
+      if (!win) {
+        alert('Popup diblokir browser. Izinkan pop-up untuk mencetak rekap.');
+        return;
+      }
+      win.document.write(html);
+      win.document.close();
+    }
+
+    function filterCepat(status) {
+      document.getElementById('filterStatus').value = status;
+      document.getElementById('filterTahun').value = '';
+      tampilRiwayat();
+    }
+
+    function filterTahunCepat(tahun) {
+      document.getElementById('filterTahun').value = tahun;
+      document.getElementById('filterStatus').value = '';
+      tampilRiwayat();
+      document.getElementById('listRiwayat').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetFilterDashboard() {
+      document.getElementById('filterTahun').value = '';
+      document.getElementById('filterStatus').value = '';
+      document.getElementById('filterGol').value = '';
+      document.getElementById('cariRiwayat').value = '';
+      tampilRiwayat();
+    }
+
+    // ==========================================
+    // 5. FORM, PERHITUNGAN OTOMATIS & FORMATTER
+    // ==========================================
+    function autoTTD() {
+      const key = document.getElementById('pejabatTTD').value;
+      if (!key) {
+        document.getElementById('namaPejabat').value = '';
+        document.getElementById('nipPejabat').value = '';
+        document.getElementById('pangkatPejabat').value = '';
+        return;
+      }
+
+      const p = pejabatData[key];
+      document.getElementById('namaPejabat').value = p.nama;
+      document.getElementById('nipPejabat').value = p.nip;
+      document.getElementById('pangkatPejabat').value = p.pangkat;
+      document.getElementById('infoTTD').innerText = `✅ Terpilih: ${p.jabatan} ${p.nama} - NIP ${p.nip} - ${p.pangkat}`;
+    }
+
+    function autoPangkat() {
+      const gol = document.getElementById('gol').value;
+      document.getElementById('pangkat').value = gol ? pangkatMap[gol] : '';
+      if (gol) {
+        document.getElementById('dalamGol').value = gol;
+      }
+    }
+
+    function autoHitung() {
+      const gol = document.getElementById('gol').value;
+      const masaLama = document.getElementById('masaLama').value;
+      if (!gol || masaLama === '') return;
+
+      const masaBaru = parseInt(masaLama, 10) + 2;
+      document.getElementById('masaBaru').value = masaBaru;
+
+      const gaji = tabel[gol] ? tabel[gol][masaBaru / 2] : '';
+      if (gaji) {
+        document.getElementById('gajiBaru').value = gaji;
+      }
+
+      const tmtLama = document.getElementById('tmtLama').value;
+      if (tmtLama) {
+        const d = new Date(tmtLama);
+        d.setFullYear(d.getFullYear() + 2);
+        document.getElementById('tmtBaru').value = d.toISOString().slice(0, 10);
+      }
+
+      const gajiText = gaji ? gaji.toLocaleString('id-ID') : '-';
+      document.getElementById('infoHitung').innerText = `✅ Gol ${gol} • Masa ${masaLama} → ${masaBaru} • Gaji Baru Rp ${gajiText}`;
+    }
+
+    function resetSemua() {
+      const fields = [
+        'nama', 'tglLahir', 'nip', 'gol', 'pangkat', 'jabatan', 'unit',
+        'gajiLama', 'masaLama', 'tmtLama', 'pejabatLama', 'tglSuratLama',
+        'noSuratLama', 'kepada', 'up', 'noSurat', 'tglSurat', 'sifat',
+        'lampiran', 'pejabatTTD', 'namaPejabat', 'nipPejabat', 'pangkatPejabat',
+        'gajiBaru', 'masaBaru', 'dalamGol', 'tmtBaru'
+      ];
+
+      fields.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+
+      document.getElementById('hasil').classList.add('hidden');
+    }
+
+    function rpLama(n) {
+      return `Rp. ${Number(n || 0).toLocaleString('id-ID')},-`;
+    }
+
+    function rpBaru(n) {
+      return `Rp. ${Number(n || 0).toLocaleString('id-ID')}`;
+    }
+
+    function tglIndo(d) {
+      if (!d) return '';
+      const t = new Date(d);
+      const bulan = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      return `${String(t.getDate()).padStart(2, '0')} ${bulan[t.getMonth()]} ${t.getFullYear()}`;
+    }
+
+    function getFormData() {
+      const val = (id) => document.getElementById(id).value;
+      return {
+        nama: val('nama'),
+        tglLahir: val('tglLahir'),
+        nip: val('nip'),
+        gol: val('gol'),
+        pangkat: val('pangkat'),
+        jabatan: val('jabatan'),
+        unit: val('unit'),
+        gajiLama: val('gajiLama'),
+        masaLama: val('masaLama'),
+        gajiBaru: val('gajiBaru'),
+        masaBaru: val('masaBaru'),
+        dalamGol: val('dalamGol'),
+        tmtLama: val('tmtLama'),
+        tmtBaru: val('tmtBaru'),
+        pejabatLama: val('pejabatLama'),
+        tglSuratLama: val('tglSuratLama'),
+        noSuratLama: val('noSuratLama'),
+        kepada: val('kepada'),
+        up: val('up'),
+        noSurat: val('noSurat'),
+        tglSurat: val('tglSurat'),
+        sifat: val('sifat'),
+        lampiran: val('lampiran'),
+        pejabatTTD: val('pejabatTTD'),
+        namaPejabat: val('namaPejabat'),
+        nipPejabat: val('nipPejabat'),
+        pangkatPejabat: val('pangkatPejabat')
+      };
+    }
+
+    // ==========================================
+    // 6. RENDER SURAT (F4 1 HALAMAN), TAB BARU & DOCX
+    // ==========================================
+    function buildSuratHtml(d) {
+      const p = pejabatData[d.pejabatTTD] || pejabatData.KABKD;
+      const tglNoLama = d.tglSuratLama
+        ? `${tglIndo(d.tglSuratLama)} / ${d.noSuratLama || ''}`
+        : (d.noSuratLama || '-');
+
+      return `
+        <div style="display:flex; align-items:center">
+          <img
+            src="https://bkd.kalselprov.go.id/uploads/settings/1779675170_55fb4b4c7d7e8f25cb29.png"
+            style="width:120px"
+            alt="Logo"
+          >
+          <div style="flex:1; text-align:center; line-height:1.2; margin-left:8px">
+            <p style="font-weight:bold; font-size:14.5pt">PEMERINTAH PROVINSI KALIMANTAN SELATAN</p>
+            <p style="font-weight:bold; font-size:17pt">BADAN KEPEGAWAIAN DAERAH</p>
+            <p style="font-size:10.5pt">Alamat Kantor : Jalan Pangeran Antasari Nomor 5 Banjarbaru</p>
+            <p style="font-size:10.5pt">Telp (0511) 4772059 Fax. (0511) 4774970</p>
+            <p style="font-size:10.5pt">Website : bkd.kalselprov.go.id - E-mail : bkdprovinsikalsel@gmail.com</p>
+          </div>
+          <div style="width:60px"></div>
+        </div>
+
+        <div style="border-top:2.5px solid #000; margin-top:4px"></div>
+        <div style="border-top:0.8px solid #000; margin-top:1.5px"></div>
+
+        <p style="text-align:right; margin-top:20px">Banjarbaru, ${tglIndo(d.tglSurat)}</p>
+
+        <div style="display:flex; margin-top:6px">
+          <div style="width:50%">
+            <table class="data">
+			<tr><td style="width:70px"> &nbsp </td><td> </td></tr>
+			
+			<tr><td style="width:70px"> </td><td> </td></tr>
+              <tr><td style="width:70px">Nomor</td><td>: ${d.noSurat || '................'}</td></tr>
+              <tr><td>Sifat</td><td>: ${d.sifat || 'Biasa'}</td></tr>
+              <tr><td>Lampiran</td><td>: ${d.lampiran || '-'}</td></tr>
+              <tr><td>Hal</td><td>: Kenaikan Gaji Berkala PNS a.n :</td></tr>
+              <tr><td></td><td>&nbsp;&nbsp;&nbsp;(${d.nama || 'nama'})</td></tr>
+            </table>
+          </div>
+          <div style="width:50%; padding-left:40px">
+            <p>Kepada Yth.</p>
+            <p>${d.kepada || 'Kepala Badan Pengelolaan Keuangan dan Aset Daerah Provinsi Kalsel.'}</p>
+            <p>u.p. ${d.up || 'Kepala Bidang Perbendaharaan,'}</p>
+            <p>Akuntansi dan Pelaporan Keuangan Daerah</p>
+            <p style="margin-top:2px">di –</p>
+            <p>BANJARBARU.</p>
+          </div>
+        </div>
+		</br>
+        <div style="margin-left: 65px;">
+        <p class="isi" style="margin-top:8px">
+          Dengan ini diberitahukan, bahwa berhubung dengan telah dipenuhinya masa kerja dan syarat lainnya kepada :
+        </p>
+
+        <table class="data" style="width:100%; margin-top:4px">
+          <tr><td style="width:26px">1.</td><td style="width:235px">Nama dan tanggal lahir</td><td>: &nbsp;${d.nama} (${tglIndo(d.tglLahir)})</td></tr>
+          <tr><td>2.</td><td>N I P</td><td>: &nbsp;${d.nip}</td></tr>
+          <tr><td>3.</td><td>Pangkat (Gol. ruang) / Jabatan</td><td>: &nbsp;${d.pangkat} (${d.gol}) / ${d.jabatan || ''}</td></tr>
+          <tr><td>4.</td><td>Kantor / Tempat</td><td>: &nbsp;${d.unit || ''}</td></tr>
+          <tr><td>5.</td><td>Gaji pokok lama</td><td>: &nbsp;${rpLama(d.gajiLama)}</td></tr>
+        </table>
+
+        <p style="margin:3px 0 2px">(atas dasar surat / Keputusan terakhir tentang gaji/pangkat yang ditetapkan)</p>
+
+        <table class="data" style="width:100%">
+          <tr><td style="width:26px">a.</td><td style="width:235px">Oleh Pejabat</td><td>: &nbsp;${d.pejabatLama || 'Gubernur Kalimantan Selatan'}</td></tr>
+          <tr><td>b.</td><td>Tanggal / Nomor</td><td>: &nbsp;${tglNoLama}</td></tr>
+          <tr><td>c.</td><td>Tanggal Mulai Berlakunya<br>Gaji Tersebut</td><td>: &nbsp;${tglIndo(d.tmtLama)}</td></tr>
+          <tr><td>d.</td><td>Masa Kerja Golongan</td><td>: &nbsp;${d.masaLama} tahun 00 bulan</td></tr>
+        </table>
+
+        <p style="margin-top:6px">Diberikan kenaikan gaji berkala hingga memperoleh :</p>
+
+        <table class="data" style="width:100%; margin-top:3px">
+          <tr><td style="width:26px">6.</td><td style="width:235px">Gaji Pokok Baru</td><td>: &nbsp;${rpBaru(d.gajiBaru)}</td></tr>
+          <tr><td>7.</td><td>Berdasarkan Masa Kerja</td><td>: &nbsp;${d.masaBaru} tahun 00 bulan</td></tr>
+          <tr><td>8.</td><td>Dalam Golongan</td><td>: &nbsp;${d.dalamGol || ''}</td></tr>
+          <tr><td>9.</td><td>Terhitung Mulai Tanggal</td><td>: &nbsp;${tglIndo(d.tmtBaru)}</td></tr>
+        </table>
+
+        <p class="isi" style="margin-top:6px">
+          Diharapkan agar sesuai dengan Peraturan Pemerintah yang berlaku dan Keputusan Presiden berikutnya, maka sesuai Anggaran Pendapatan dan Belanja Daerah tahun yang bersangkutan, kepada pegawai tersebut dapat dibayarkan penghasilannya berdasarkan gaji pokoknya yang baru.
+        </p>
+        </div>
+
+        <div style="display:flex; margin-top:8px">
+          <div style="width:50%"></div>
+          <div style="width:50%; padding-left:40px; text-align:left">
+            <p>a.n. GUBERNUR KALIMANTAN SELATAN</p>
+            <p>${p.jabatan}</p></br>
+            <div style="height:26px"></div>
+            <p style="font-weight:bold">${d.namaPejabat || p.nama}</p>
+            <p>${d.pangkatPejabat || p.pangkat}</p>
+            <p>NIP ${d.nipPejabat || p.nip}</p>
+          </div>
+        </div>
+
+        <div style="font-size:11pt; line-height:1.2; margin-top:6px">
+          <p>TEMBUSAN Yth :</p>
+          <p>1. &nbsp; Kepala Badan Kepegawaian Daerah di Banjarbaru</p>
+          <p>2. &nbsp; Kepala Cabang PT. Taspen Banjarmasin di Banjarmasin</p>
+          <p>3. &nbsp; Bendaharawan Gaji PNS yang Bersangkutan</p>
+          <p>4. &nbsp; Sdr. ${d.nama}</p>
+        </div>
+      `;
+    }
+
+    function renderSurat(d) {
+      const hasilEl = document.getElementById('hasil');
+      hasilEl.classList.remove('hidden');
+      hasilEl.innerHTML = buildSuratHtml(d);
+      window.scrollTo({ top: hasilEl.offsetTop, behavior: 'smooth' });
+    }
+
+    function bukaSuratTabBaru(d) {
+      let dataSurat = d || getFormData();
+      if (!dataSurat.nama || !dataSurat.nip || !dataSurat.gol) {
+        alert('Isi dulu Nama, NIP & Golongan sebelum membuka tab baru!');
+        return;
+      }
+      if (!d && !dataSurat.gajiBaru) {
+        autoHitung();
+        dataSurat = getFormData();
+      }
+
+      const judul = `Surat KGB - ${dataSurat.nama}`;
+      const isiSurat = buildSuratHtml(dataSurat);
+
+      const htmlPage = `
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8">
+          <title>${judul}</title>
+          <style>
+            @page {
+              size: 215mm 330mm;
+              margin: 8mm 10mm 8mm 10mm;
+            }
+            * {
+              box-sizing: border-box;
+            }
+            body {
+              font-family: 'Times New Roman', serif;
+              font-size: 11.5pt;
+              line-height: 1.24;
+              color: #000;
+              margin: 0;
+              padding: 16px;
+              background: #f1f5f9;
+            }
+            .toolbar {
+              max-width: 215mm;
+              margin: 0 auto 12px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 8px;
+              font-family: system-ui, sans-serif;
+            }
+            .toolbar-note {
+              font-size: 12px;
+              color: #334155;
+            }
+            .toolbar-actions {
+              display: flex;
+              gap: 8px;
+            }
+            .btn {
+              border: none;
+              border-radius: 8px;
+              padding: 8px 14px;
+              font-size: 13px;
+              font-weight: bold;
+              cursor: pointer;
+              color: #fff;
+              background: #2563eb;
+            }
+            .btn-close {
+              background: #475569;
+            }
+            .surat-wrap {
+              width: 215mm;
+              min-height: 314mm;
+              margin: 0 auto;
+              background: #fff;
+              padding: 8mm 10mm;
+              box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .surat-wrap p {
+              margin: 0;
+            }
+            .surat-wrap p.isi {
+              text-align: justify;
+              text-indent: 35px;
+            }
+            .surat-wrap table.data {
+              border-collapse: collapse;
+            }
+            .surat-wrap table.data td {
+              vertical-align: top;
+              padding: 0.5px 0;
+            }
+            @media print {
+              html,
+              body {
+                width: 215mm;
+                height: auto;
+                background: #fff;
+                padding: 0;
+                margin: 0;
+              }
+              .toolbar {
+                display: none !important;
+              }
+              .surat-wrap {
+                width: 100%;
+                min-height: auto;
+                padding: 0;
+                margin: 0;
+                box-shadow: none;
+                page-break-inside: avoid;
+                break-inside: avoid;
+              }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="toolbar">
+            <span class="toolbar-note">💡 Ukuran kertas: <b>F4 (215 × 330 mm)</b> — 1 Halaman Penuh</span>
+            <div class="toolbar-actions">
+              <button type="button" class="btn" onclick="window.print()">🖨️ Cetak / Simpan PDF F4</button>
+              <button type="button" class="btn btn-close" onclick="window.close()">✖ Tutup</button>
+            </div>
+          </div>
+          <div class="surat-wrap">${isiSurat}</div>
+        </body>
+        </html>
+      `;
+
+      const tabBaru = window.open('', '_blank');
+      if (!tabBaru) {
+        alert('Popup diblokir browser. Izinkan pop-up untuk membuka surat di tab baru.');
+        return;
+      }
+      tabBaru.document.write(htmlPage);
+      tabBaru.document.close();
+    }
+
+    function buatSurat() {
+      const d = getFormData();
+      if (!d.nama || !d.nip || !d.gol) {
+        alert('Isi dulu Nama, NIP & Golongan ngab!');
+        return;
+      }
+      if (!d.pejabatTTD) {
+        alert('Pilih dulu Pejabat TTD ngab!');
+        return;
+      }
+
+      const list = getData();
+      list.unshift(d);
+      saveData(list);
+      renderSurat(d);
+      tampilRiwayat();
+    }
+
+    async function downloadDocx() {
+      let d = getFormData();
+      if (!d.nama || !d.nip || !d.gol) {
+        alert('Isi dulu Nama, NIP & Golongan ngab!');
+        return;
+      }
+      if (!d.pejabatTTD) {
+        alert('Pilih dulu Pejabat TTD ngab!');
+        return;
+      }
+      if (!d.gajiBaru) {
+        autoHitung();
+        d = getFormData();
+      }
+
+      const p = pejabatData[d.pejabatTTD] || pejabatData.KABKD;
+      const tglNoLama = d.tglSuratLama
+        ? `${tglIndo(d.tglSuratLama)} / ${d.noSuratLama || ''}`
+        : (d.noSuratLama || '-');
+      const fileName = `KGB - ${d.nama || 'Surat'}`;
+
+      try {
+        const lib = (typeof window !== 'undefined' && window.docx)
+          ? window.docx
+          : (typeof docx !== 'undefined' ? docx : null);
+        if (!lib) throw new Error('lib belum ke-load');
+
+        const {
+          Document, Packer, Paragraph, TextRun, Table, TableRow,
+          TableCell, AlignmentType, BorderStyle, WidthType
+        } = lib;
+
+        const FONT = 'Times New Roman';
+        const SIZE = 24;
+        const noBorder = { style: BorderStyle.NONE, size: 0, space: 0, color: 'FFFFFF' };
+        const cellBorder = { top: noBorder, left: noBorder, bottom: noBorder, right: noBorder };
+
+        const createP = (text, opt = {}) => new Paragraph({
+          alignment: opt.align || AlignmentType.LEFT,
+          spacing: { after: opt.after ?? 60, before: 0, line: 276 },
+          indent: opt.indent,
+          children: [
+            new TextRun({
+              text: text || '',
+              font: FONT,
+              size: opt.size || SIZE,
+              bold: opt.bold || false
+            })
+          ]
+        });
+
+        const row2 = (a, b, c) => new TableRow({
+          children: [
+            new TableCell({ width: { size: 6, type: WidthType.PERCENTAGE }, borders: cellBorder, children: [createP(a)] }),
+            new TableCell({ width: { size: 38, type: WidthType.PERCENTAGE }, borders: cellBorder, children: [createP(b)] }),
+            new TableCell({ width: { size: 56, type: WidthType.PERCENTAGE }, borders: cellBorder, children: [createP(c)] })
+          ]
+        });
+
+        const rowKiriKanan = (kiri, kanan) => new TableRow({
+          children: [
+            new TableCell({ width: { size: 50, type: WidthType.PERCENTAGE }, borders: cellBorder, children: kiri }),
+            new TableCell({ width: { size: 50, type: WidthType.PERCENTAGE }, borders: cellBorder, children: kanan })
+          ]
+        });
+
+        const doc = new Document({
+          sections: [{
+            properties: {
+              page: {
+                size: { width: 12190, height: 18710 },
+                margin: { top: 720, bottom: 720, left: 900, right: 900 }
+              }
+            },
+            children: [
+              createP('PEMERINTAH PROVINSI KALIMANTAN SELATAN', { align: AlignmentType.CENTER, bold: true, size: 28, after: 0 }),
+              createP('BADAN KEPEGAWAIAN DAERAH', { align: AlignmentType.CENTER, bold: true, size: 26, after: 0 }),
+              createP('Alamat Kantor : Jalan Pangeran Antasari Nomor 5 Banjarbaru', { align: AlignmentType.CENTER, size: 22, after: 0 }),
+              createP('Telp (0511) 4772059  Fax. (0511) 4774970', { align: AlignmentType.CENTER, size: 22, after: 0 }),
+              createP('Website : bkd.kalselprov.go.id - E-mail : bkdprovinsikalsel@gmail.com', { align: AlignmentType.CENTER, size: 22, after: 60 }),
+              createP('________________________________________________________________________', { align: AlignmentType.CENTER, after: 0, size: 20 }),
+              createP('________________________________________________________________________', { align: AlignmentType.CENTER, after: 120, size: 20 }),
+              createP(`Banjarbaru, ${tglIndo(d.tglSurat)}`, { align: AlignmentType.RIGHT, after: 120 }),
+              new Table({
+                width: { size: 100, type: WidthType.PERCENTAGE },
+                borders: cellBorder,
+                rows: [
+                  rowKiriKanan(
+                    [
+                      createP(`Nomor     : ${d.noSurat || ''}`, { after: 0 }),
+                      createP(`Sifat       : ${d.sifat || 'Biasa'}`, { after: 0 }),
+                      createP(`Lampiran : ${d.lampiran || '-'}`, { after: 0 }),
+                      createP('Hal         : Kenaikan Gaji Berkala PNS a.n :', { after: 0 }),
+                      createP(`               (${d.nama})`, { after: 0 })
+                    ],
+                    [
+                      createP('Kepada Yth.', { after: 0 }),
+                      createP(d.kepada || '', { after: 0 }),
+                      createP(`u.p. ${d.up || ''}`, { after: 0 }),
+                      createP('Akuntansi dan Pelaporan Keuangan Daerah', { after: 0 }),
+                      createP('di –', { after: 0 }),
+                      createP('BANJARBARU.', { after: 0 })
+                    ]
+                  )
+                ]
+              }),
+              createP('', { after: 120 }),
+              createP(
+                'Dengan ini diberitahukan, bahwa berhubung dengan telah dipenuhinya masa kerja dan syarat lainnya kepada :',
+                { align: AlignmentType.JUSTIFY, indent: { firstLine: 720 }, after: 120 }
+              ),
+              new Table({
+                width: { size: 100, type: WidthType.PERCENTAGE },
+                borders: cellBorder,
+                rows: [
+                  row2('1.', 'Nama dan tanggal lahir', `:  ${d.nama} (${tglIndo(d.tglLahir)})`),
+                  row2('2.', 'N I P', `:  ${d.nip}`),
+                  row2('3.', 'Pangkat (Gol. ruang) / Jabatan', `:  ${d.pangkat || ''} (${d.gol || ''}) / ${d.jabatan || ''}`),
+                  row2('4.', 'Kantor / Tempat', `:  ${d.unit || ''}`),
+                  row2('5.', 'Gaji pokok lama', `:  ${rpLama(d.gajiLama)}`)
+                ]
+              }),
+              createP('(atas dasar surat / Keputusan terakhir tentang gaji/pangkat yang ditetapkan)', { after: 60 }),
+              new Table({
+                width: { size: 100, type: WidthType.PERCENTAGE },
+                borders: cellBorder,
+                rows: [
+                  row2('a.', 'Oleh Pejabat', `:  ${d.pejabatLama || 'Gubernur Kalimantan Selatan'}`),
+                  row2('b.', 'Tanggal / Nomor', `:  ${tglNoLama}`),
+                  row2('c.', 'Tanggal Mulai Berlakunya Gaji Tersebut', `:  ${tglIndo(d.tmtLama)}`),
+                  row2('d.', 'Masa Kerja Golongan', `:  ${d.masaLama || ''} tahun 00 bulan`)
+                ]
+              }),
+              createP('', { after: 60 }),
+              createP('Diberikan kenaikan gaji berkala hingga memperoleh :', { after: 60 }),
+              new Table({
+                width: { size: 100, type: WidthType.PERCENTAGE },
+                borders: cellBorder,
+                rows: [
+                  row2('6.', 'Gaji Pokok Baru', `:  ${rpBaru(d.gajiBaru)}`),
+                  row2('7.', 'Berdasarkan Masa Kerja', `:  ${d.masaBaru || ''} tahun 00 bulan`),
+                  row2('8.', 'Dalam Golongan', `:  ${d.dalamGol || ''}`),
+                  row2('9.', 'Terhitung Mulai Tanggal', `:  ${tglIndo(d.tmtBaru)}`)
+                ]
+              }),
+              createP('', { after: 60 }),
+              createP(
+                'Diharapkan agar sesuai dengan Peraturan Pemerintah yang berlaku dan Keputusan Presiden berikutnya, maka sesuai Anggaran Pendapatan dan Belanja Daerah tahun yang bersangkutan, kepada pegawai tersebut dapat dibayarkan penghasilannya berdasarkan gaji pokoknya yang baru.',
+                { align: AlignmentType.JUSTIFY, indent: { firstLine: 720 }, after: 180 }
+              ),
+              new Table({
+                width: { size: 100, type: WidthType.PERCENTAGE },
+                borders: cellBorder,
+                rows: [
+                  rowKiriKanan(
+                    [createP('', { after: 0 })],
+                    [
+                      createP('a.n. GUBERNUR KALIMANTAN SELATAN', { after: 0 }),
+                      createP(p.jabatan, { after: 0 }),
+                      createP('', { after: 600 }),
+                      createP(d.namaPejabat || p.nama, { bold: true, after: 0 }),
+                      createP(d.pangkatPejabat || p.pangkat, { after: 0 }),
+                      createP(`NIP ${d.nipPejabat || p.nip}`, { after: 0 })
+                    ]
+                  )
+                ]
+              }),
+              createP('', { after: 120 }),
+              createP('TEMBUSAN Yth :', { after: 0 }),
+              createP('1.   Kepala Badan Kepegawaian Daerah di Banjarbaru', { after: 0 }),
+              createP('2.   Kepala Cabang PT. Taspen Banjarmasin di Banjarmasin', { after: 0 }),
+              createP('3.   Bendaharawan Gaji PNS yang Bersangkutan', { after: 0 }),
+              createP(`4.   Sdr. ${d.nama}`, { after: 0 })
+            ]
+          }]
+        });
+
+        const blob = await Packer.toBlob(doc);
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${fileName}.docx`;
+        link.click();
+        URL.revokeObjectURL(url);
+
+        const list = getData();
+        list.unshift(d);
+        saveData(list);
+        tampilRiwayat();
+      } catch (err) {
+        console.log('DOCX lib gagal, fallback .DOC', err);
+        try {
+          const html = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+              <meta charset="utf-8">
+              <style>
+                body { font-family: "Times New Roman"; font-size: 12pt; }
+                p { margin: 2px 0; }
+                .c { text-align: center; }
+                .r { text-align: right; }
+                .j { text-align: justify; text-indent: 35px; }
+                table { width: 100%; border-collapse: collapse; }
+                td { vertical-align: top; }
+              </style>
+            </head>
+            <body>
+              <p class="c"><b>PEMERINTAH PROVINSI KALIMANTAN SELATAN</b></p>
+              <p class="c"><b>BADAN KEPEGAWAIAN DAERAH</b></p>
+              <p class="c">Alamat Kantor : Jalan Pangeran Antasari Nomor 5 Banjarbaru</p>
+              <p class="c">Telp (0511) 4772059 Fax. (0511) 4774970</p>
+              <p class="c">Website : bkd.kalselprov.go.id - E-mail : bkdprovinsikalsel@gmail.com</p>
+              <hr style="border:2px solid #000"><hr style="border:1px solid #000">
+              <p class="r">Banjarbaru, ${tglIndo(d.tglSurat)}</p><br>
+              <table>
+                <tr>
+                  <td style="width:50%">
+                    Nomor : ${d.noSurat || ''}<br>
+                    Sifat : ${d.sifat || 'Biasa'}<br>
+                    Lampiran : ${d.lampiran || '-'}<br>
+                    Hal : Kenaikan Gaji Berkala PNS a.n :<br>
+                    &nbsp;&nbsp;&nbsp;(${d.nama})
+                  </td>
+                  <td style="width:50%;padding-left:30px">
+                    Kepada Yth.<br>
+                    ${d.kepada || ''}<br>
+                    u.p. ${d.up || ''}<br>
+                    Akuntansi dan Pelaporan Keuangan Daerah<br>
+                    di –<br>
+                    BANJARBARU.
+                  </td>
+                </tr>
+              </table><br>
+              <p class="j">Dengan ini diberitahukan, bahwa berhubung dengan telah dipenuhinya masa kerja dan syarat lainnya kepada :</p><br>
+              <table>
+                <tr><td>1.</td><td>Nama dan tanggal lahir</td><td>: ${d.nama} (${tglIndo(d.tglLahir)})</td></tr>
+                <tr><td>2.</td><td>N I P</td><td>: ${d.nip}</td></tr>
+                <tr><td>3.</td><td>Pangkat (Gol. ruang) / Jabatan</td><td>: ${d.pangkat || ''} (${d.gol || ''}) / ${d.jabatan || ''}</td></tr>
+                <tr><td>4.</td><td>Kantor / Tempat</td><td>: ${d.unit || ''}</td></tr>
+                <tr><td>5.</td><td>Gaji pokok lama</td><td>: ${rpLama(d.gajiLama)}</td></tr>
+              </table>
+              <p>(atas dasar surat / Keputusan terakhir tentang gaji/pangkat yang ditetapkan)</p>
+              <table>
+                <tr><td>a.</td><td>Oleh Pejabat</td><td>: ${d.pejabatLama || 'Gubernur Kalimantan Selatan'}</td></tr>
+                <tr><td>b.</td><td>Tanggal / Nomor</td><td>: ${tglNoLama}</td></tr>
+                <tr><td>c.</td><td>Tanggal Mulai Berlakunya Gaji Tersebut</td><td>: ${tglIndo(d.tmtLama)}</td></tr>
+                <tr><td>d.</td><td>Masa Kerja Golongan</td><td>: ${d.masaLama || ''} tahun 00 bulan</td></tr>
+              </table><br>
+              <p>Diberikan kenaikan gaji berkala hingga memperoleh :</p>
+              <table>
+                <tr><td>6.</td><td>Gaji Pokok Baru</td><td>: ${rpBaru(d.gajiBaru)}</td></tr>
+                <tr><td>7.</td><td>Berdasarkan Masa Kerja</td><td>: ${d.masaBaru || ''} tahun 00 bulan</td></tr>
+                <tr><td>8.</td><td>Dalam Golongan</td><td>: ${d.dalamGol || ''}</td></tr>
+                <tr><td>9.</td><td>Terhitung Mulai Tanggal</td><td>: ${tglIndo(d.tmtBaru)}</td></tr>
+              </table><br>
+              <p class="j">Diharapkan agar sesuai dengan Peraturan Pemerintah yang berlaku dan Keputusan Presiden berikutnya, maka sesuai Anggaran Pendapatan dan Belanja Daerah tahun yang bersangkutan, kepada pegawai tersebut dapat dibayarkan penghasilannya berdasarkan gaji pokoknya yang baru.</p><br>
+              <table>
+                <tr>
+                  <td style="width:50%"></td>
+                  <td style="width:50%;padding-left:30px">
+                    a.n. GUBERNUR KALIMANTAN SELATAN<br>
+                    ${p.jabatan}<br><br><br><br>
+                    <b>${d.namaPejabat || p.nama}</b><br>
+                    ${d.pangkatPejabat || p.pangkat}<br>
+                    NIP ${d.nipPejabat || p.nip}
+                  </td>
+                </tr>
+              </table><br>
+              <p>TEMBUSAN Yth :</p>
+              <p>1. Kepala Badan Kepegawaian Daerah di Banjarbaru</p>
+              <p>2. Kepala Cabang PT. Taspen Banjarmasin di Banjarmasin</p>
+              <p>3. Bendaharawan Gaji PNS yang Bersangkutan</p>
+              <p>4. Sdr. ${d.nama}</p>
+            </body>
+            </html>
+          `;
+
+          const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `${fileName}.doc`;
+          link.click();
+          URL.revokeObjectURL(url);
+
+          const list = getData();
+          list.unshift(d);
+          saveData(list);
+          tampilRiwayat();
+          alert('Library DOCX ke-block, gue download versi .DOC ya ngab. Tetep bisa diedit di Word / WPS.');
+        } catch (err2) {
+          alert(`Gagal total ngab: ${err2.message}`);
+        }
+      }
+    }
+
+    function tampilRiwayat() {
+      updateDashboard();
+
+      const list = getData();
+      const cari = (document.getElementById('cariRiwayat').value || '').toLowerCase();
+      const fGol = document.getElementById('filterGol').value;
+      const fTahun = document.getElementById('filterTahun').value;
+      const fStatus = document.getElementById('filterStatus').value;
+
+      const filtered = list
+        .map((d, idx) => ({ ...d, idx, status: hitungStatus(d), tahun: getTahunKGB(d) }))
+        .filter((d) => (
+          (!fGol || d.gol === fGol) &&
+          (!fTahun || d.tahun === fTahun) &&
+          (!fStatus || d.status.kode === fStatus) &&
+          ((d.nama || '').toLowerCase().includes(cari) || (d.nip || '').includes(cari))
+        ))
+        .sort((a, b) => a.status.sisa - b.status.sisa);
+
+      document.getElementById('totalRiwayat').innerText = list.length;
+
+      const el = document.getElementById('listRiwayat');
+      const info = document.getElementById('infoFilter');
+
+      if (fTahun || fStatus) {
+        info.innerText =
+          `🔎 Filter aktif: ${fTahun ? `Tahun KGB ${fTahun} ` : ''}${fStatus ? `Status ${fStatus} ` : ''}` +
+          `• Ditemukan ${filtered.length} orang • Urutan dari yang paling mepet.`;
+      } else {
+        info.innerText = '💡 Tips: Klik KGB 2027 buat liat siapa aja yang KGB tahun depan. Klik ⏰ buat liat yang mepet.';
+      }
+
+      if (!filtered.length) {
+        const emptyDesc = fTahun ? `Belum ada yang KGB tahun ${fTahun}.` : 'Buat surat pertama lu, nanti muncul di sini.';
+        el.innerHTML = `
+          <div class="text-center py-8 border border-dashed rounded-xl">
+            <p class="text-4xl">📂</p>
+            <p class="font-bold">Tidak Ada Data</p>
+            <p class="text-xs text-slate-400">${emptyDesc}</p>
+          </div>
+        `;
+        return;
+      }
+
+      el.innerHTML = filtered.map((d) => `
+        <div class="border rounded-xl p-3 mb-2 bg-slate-50">
+          <div class="flex justify-between gap-2 flex-wrap">
+            <button type="button" onclick="isiUlang(${d.idx})" class="font-bold text-blue-700 text-left">${d.nama}</button>
+            <span class="text-xs px-2 py-1 rounded-full font-bold border ${d.status.kelas}">${d.status.label}</span>
+          </div>
+          <p class="text-xs text-slate-500">NIP: ${d.nip} • ${d.jabatan || ''} • ${d.pangkat} / ${d.gol}</p>
+          <p class="text-xs mt-1">
+            TMT KGB Berikutnya: <b>${tglIndo(d.tmtBaru)}</b> •
+            KGB Tahun <b>${d.tahun || '-'}</b> •
+            Masa ${d.masaLama} → <b>${d.masaBaru}</b> •
+            ${rpLama(d.gajiLama)} → <b>${rpBaru(d.gajiBaru)}</b>
+          </p>
+          <div class="flex gap-2 mt-2 flex-wrap">
+            <button type="button" onclick="lihatSurat(${d.idx})" class="bg-blue-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold">👁️ Lihat</button>
+            <button type="button" onclick="bukaSuratTabBaru(getData()[${d.idx}])" class="bg-indigo-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold">🗗 Tab Baru</button>
+            <button type="button" onclick="isiUlang(${d.idx})" class="bg-amber-400 text-xs px-3 py-1.5 rounded-lg font-bold">✏️ Pakai Lagi</button>
+            <button type="button" onclick="downloadDocxDariRiwayat(${d.idx})" class="bg-green-600 text-white text-xs px-3 py-1.5 rounded-lg font-bold">📄 DOCX</button>
+            <button type="button" onclick="hapusSatu(${d.idx})" class="bg-red-100 text-red-600 text-xs px-3 py-1.5 rounded-lg font-bold">🗑️ Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function downloadDocxDariRiwayat(idx) {
+      const d = getData()[idx];
+      if (!d) return;
+      Object.keys(d).forEach((k) => {
+        const el = document.getElementById(k);
+        if (el) el.value = d[k];
+      });
+      autoTTD();
+      downloadDocx();
+    }
+
+    function lihatSurat(idx) {
+      const d = getData()[idx];
+      if (d) renderSurat(d);
+    }
+
+    function isiUlang(idx) {
+      const d = getData()[idx];
+      if (!d) return;
+      Object.keys(d).forEach((k) => {
+        const el = document.getElementById(k);
+        if (el) el.value = d[k];
+      });
+      autoTTD();
+      renderSurat(d);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hapusSatu(idx) {
+      if (!confirm('Hapus?')) return;
+      const list = getData();
+      list.splice(idx, 1);
+      saveData(list);
+      tampilRiwayat();
+    }
+
+    function hapusSemua() {
+      if (!confirm('Hapus semua?')) return;
+      saveData([]);
+      tampilRiwayat();
+    }
+
+    function downloadCSV() {
+      const list = getData();
+      if (!list.length) {
+        alert('Riwayat kosong');
+        return;
+      }
+
+      const header = 'Nama,Tgl Lahir,NIP,Gol,Pangkat,Jabatan,Unit,Gaji Lama,Masa Lama,TMT Lama,Gaji Baru,Masa Baru,Dalam Gol,TMT Baru,Tahun KGB,Status,Sisa Hari,TTD';
+      const rows = list.map((d) => {
+        const s = hitungStatus(d);
+        return `"${d.nama}","${d.tglLahir}",${d.nip},${d.gol},"${d.pangkat}","${d.jabatan}","${d.unit}",${d.gajiLama},${d.masaLama},${d.tmtLama},${d.gajiBaru},${d.masaBaru},${d.dalamGol},${d.tmtBaru},${getTahunKGB(d)},"${s.kode}",${s.sisa},"${d.namaPejabat}"`;
+      });
+
+      const csv = [header, ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Rekap_KGB_Pengingat.csv';
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ==========================================
+    // 7. INISIALISASI AWAL
+    // ==========================================
+    updateDarkBtn();
+    tampilRiwayat();
+  </script>
 </body>
 </html>
